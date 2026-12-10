@@ -63,10 +63,11 @@ Suggested settings for a 0.4 mm nozzle: 0.2 mm layers, 3 walls (4 for the housin
 | `S5-desk-stand.stl` | Desk stand | 1 | Matte PLA, 5 walls, 40%+ infill for weight | Bottom down |
 | `S6-glass-clip-quarter-inch.stl` | Glass panel clip (1/4 in glass) | 1 | PLA or PETG | On its side |
 | `S6b-glass-clip-pad-tpu.stl` | Clip pad | 1 | TPU 95A | Flat |
-| `S7-cubicle-hook-60mm.stl` | Cubicle wall hook (60 mm panel) | 1 | PLA or PETG | On its side |
-| `S7b-cubicle-hook-pad-tpu.stl` | Hook pad | 1 | TPU 95A | Flat |
+| `S7-cubicle-hook-60mm.stl` | Cubicle wall hook, 60 mm (2⅜ in) panel | 1 | PLA or PETG | On its side |
+| `S7-cubicle-hook-3in-76mm.stl` | Cubicle wall hook, 76 mm (3 in) panel | 1 | PLA or PETG | On its side |
+| `S7b-cubicle-hook-pad-tpu.stl` or `S7b-cubicle-hook-pad-3in-tpu.stl` | Hook pad, matching your hook | 1 | TPU 95A | Flat |
 
-Print only the mount you need: S5, S6 and S6b, or S7 and S7b. The parts take about 200 g of filament in total.
+Print only the mount you need: S5, S6 and S6b, or one S7 hook and its S7b pad. Measure your cubicle wall at the top: the 60 mm hook fits 58–60 mm walls and the 3 in hook fits 74–76 mm walls (the TPU pad takes up about 1 mm). For another thickness, edit the `S7-cubicle-hook` STEP: the gap is the distance from the inner face of the short leg to the pad. The parts take about 200 g of filament in total.
 
 What's left is short bridges: screw-hole roofs, the tops of the side slots, and a 10 mm bridge over the cable channel in P2. Every ledge inside the housing is angled at 45°. The display back cover has two 0.2 mm sacrificial layers over each counterbore, so the screw seats print flat. Clear them with a screwdriver tip.
 

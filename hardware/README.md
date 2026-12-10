@@ -17,5 +17,8 @@ Key dimensions:
 - Width with the screen: 116 mm.
 - Height on the desk stand: 182 mm.
 - Display window: 51 x 73.4 mm. The glass is clamped from behind and takes no screw load.
+- Cubicle hooks: S7 fits a 60 mm wall and S7 3 in fits a 76.2 mm (3 in) wall, with 0.6 mm of clearance once the TPU pad is fitted.
+
+![The 3 in cubicle hook over a 3 in wall](renders/08-cubicle-hook-3in-wall.png)
 
 Licensed under CC BY-SA 4.0 ([LICENSE](LICENSE)).
