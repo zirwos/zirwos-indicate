@@ -1,0 +1,26 @@
+# Secrets: never commit these
+*.pem
+*.key
+SECRETS*.json
+!SECRETS.example.json
+.dev.vars
+.cf-token
+.env
+.env.*
+
+# Build output and tooling
+node_modules/
+.wrangler/
+firmware/build/
+build/
+*.bin
+*.elf
+*.map
+*.bak*
+
+# OS and editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

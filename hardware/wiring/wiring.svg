@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 940" width="1400" height="940" font-family="Segoe UI, Arial, sans-serif">
+<rect width="1400" height="940" fill="#ffffff"/>
+<text x="40" y="50" font-size="30" font-weight="700" fill="#1a1a1a">Zirwos Indicate v3b wiring (screen fixed open, no hinge)</text>
+<text x="40" y="80" font-size="16" fill="#555">Five wires leave the display. They stay inside the plastic all the way and nothing passes a hinge.</text>
+
+<!-- Display wing -->
+<rect x="40" y="110" width="400" height="560" rx="14" fill="#eef3f8" stroke="#6b8bad" stroke-width="2"/>
+<text x="60" y="140" font-size="18" font-weight="700" fill="#2b4a6b">DISPLAY POD (fixed open, facing forward)</text>
+<rect x="70" y="160" width="220" height="140" rx="8" fill="#1f2a36"/>
+<text x="180" y="225" font-size="15" fill="#fff" text-anchor="middle">Waveshare</text>
+<text x="180" y="245" font-size="13" fill="#cfd8e3" text-anchor="middle">ESP32-S3-Touch-LCD-2.8</text>
+<text x="180" y="265" font-size="12" fill="#9fb0c3" text-anchor="middle">4x M2.5x6 into back cover</text>
+
+<rect x="70" y="320" width="150" height="330" rx="6" fill="#fff" stroke="#333"/>
+<text x="145" y="342" font-size="14" font-weight="700" text-anchor="middle">12-pin plug</text>
+<g font-size="13">
+<text x="82" y="368">1  GND</text><text x="82" y="392">2  VBUS 5V</text>
+<text x="82" y="416">3  D- (IO19)</text><text x="82" y="440">4  D+ (IO20)</text>
+<text x="82" y="464" fill="#999">5  GND</text><text x="82" y="488" fill="#999">6  3V3</text>
+<text x="82" y="512" fill="#999">7  SCL (IO10)</text><text x="82" y="536" fill="#999">8  SDA (IO11)</text>
+<text x="82" y="560" fill="#999">9  TXD (IO43)</text><text x="82" y="584" fill="#999">10 RXD (IO44)</text>
+<text x="82" y="608">11 IO18</text><text x="82" y="632" fill="#999">12 IO15</text>
+</g>
+<text x="235" y="470" font-size="12" fill="#777">grey pins unused:</text>
+<text x="235" y="486" font-size="12" fill="#777">cut back and insulate</text>
+<text x="235" y="560" font-size="12" fill="#2b4a6b">runs behind the board,</text>
+<text x="235" y="576" font-size="12" fill="#2b4a6b">through the pod channel</text>
+<text x="235" y="592" font-size="12" fill="#2b4a6b">and insert into housing</text>
+
+<!-- Housing -->
+<rect x="480" y="110" width="880" height="760" rx="14" fill="#f6f6f2" stroke="#8a8a7a" stroke-width="2"/>
+<text x="500" y="140" font-size="18" font-weight="700" fill="#4a4a3a">MAIN HOUSING (behind the LED carrier)</text>
+
+<!-- USB-C breakout -->
+<rect x="540" y="690" width="230" height="150" rx="8" fill="#fff" stroke="#333"/>
+<text x="655" y="712" font-size="14" font-weight="700" text-anchor="middle">Adafruit 4090 USB-C</text>
+<g font-size="13" text-anchor="middle"><text x="655" y="740">GND</text><text x="655" y="764">VBUS</text><text x="655" y="788">D-</text><text x="655" y="812">D+</text></g>
+<text x="655" y="832" font-size="11" fill="#666" text-anchor="middle">2x M2.5x10, port points down through floor</text>
+<text x="790" y="830" font-size="12" fill="#444">to a 5 V / 2 A wall charger (never the work PC)</text>
+
+<!-- Lamps -->
+<g font-size="13">
+<rect x="1080" y="170" width="240" height="110" rx="55" fill="#fde5e5" stroke="#c62828" stroke-width="2"/>
+<text x="1200" y="205" text-anchor="middle" font-weight="700">RED lamp, LEDs 0-6</text>
+<text x="1200" y="228" text-anchor="middle">DIN  5V  GND  DOUT</text>
+<rect x="1080" y="400" width="240" height="110" rx="55" fill="#fff1d6" stroke="#ef8f00" stroke-width="2"/>
+<text x="1200" y="435" text-anchor="middle" font-weight="700">AMBER lamp, LEDs 7-13</text>
+<text x="1200" y="458" text-anchor="middle">DIN  5V  GND  DOUT</text>
+<rect x="1080" y="630" width="240" height="110" rx="55" fill="#e2f4e3" stroke="#2e7d32" stroke-width="2"/>
+<text x="1200" y="665" text-anchor="middle" font-weight="700">GREEN lamp, LEDs 14-20</text>
+<text x="1200" y="688" text-anchor="middle">DIN  5V  GND  DOUT</text>
+</g>
+<text x="1200" y="770" font-size="12" fill="#555" text-anchor="middle">WS2812B 7-LED round boards, 23 mm, on the LED carrier</text>
+<text x="1200" y="788" font-size="12" fill="#555" text-anchor="middle">(red at the top, green at the bottom)</text>
+
+<!-- wires -->
+<g fill="none" stroke-width="4" stroke-linecap="round">
+<!-- GND -->
+<path d="M220 364 H470 V736 H540" stroke="#111"/>
+<!-- VBUS -->
+<path d="M220 388 H460 V760 H540" stroke="#d32f2f"/>
+<!-- D- D+ twisted -->
+<path d="M220 412 H450 V784 H540" stroke="#f5f5f5" stroke-width="6"/>
+<path d="M220 412 H450 V784 H540" stroke="#888" stroke-width="2"/>
+<path d="M220 436 H440 V808 H540" stroke="#2e7d32"/>
+<!-- 5V bus -->
+<path d="M770 760 H880 V240 H1080" stroke="#d32f2f"/>
+<path d="M880 470 H1080" stroke="#d32f2f"/>
+<path d="M880 700 H1080" stroke="#d32f2f"/>
+<!-- GND bus -->
+<path d="M770 736 H910 V255 H1080" stroke="#111"/>
+<path d="M910 485 H1080" stroke="#111"/>
+<path d="M910 715 H1080" stroke="#111"/>
+<!-- IO18 data -->
+<path d="M220 604 H420 V600 H600 V200 H1080" stroke="#f9c400"/>
+<!-- chain -->
+<path d="M1320 225 H1345 V375 H1060 V420 H1080" stroke="#f9c400"/>
+<path d="M1320 455 H1345 V605 H1060 V650 H1080" stroke="#f9c400"/>
+</g>
+<rect x="575" y="300" width="50" height="22" rx="4" fill="#fff" stroke="#333"/>
+<text x="600" y="316" font-size="12" text-anchor="middle">330 R</text>
+<text x="635" y="306" font-size="12" fill="#444">in heat-shrink,</text>
+<text x="635" y="322" font-size="12" fill="#444">near the board end</text>
+<text x="922" y="560" font-size="12" fill="#444">5 V and GND buses run</text>
+<text x="922" y="576" font-size="12" fill="#444">up behind the carrier,</text>
+<text x="922" y="592" font-size="12" fill="#444">one short stub per lamp</text>
+<text x="1120" y="395" font-size="12" fill="#444">DOUT to next DIN</text>
+<text x="640" y="400" font-size="12" fill="#444">Optional, at the breakout:</text><text x="640" y="416" font-size="12" fill="#444">1.5 A polyfuse in VBUS,</text>
+<text x="640" y="432" font-size="12" fill="#444">5 V TVS across VBUS/GND,</text><text x="640" y="448" font-size="12" fill="#444">470 uF 10 V cap at red lamp</text>
+
+<!-- legend -->
+<g font-size="13">
+<line x1="40" y1="700" x2="80" y2="700" stroke="#d32f2f" stroke-width="4"/><text x="90" y="705">5 V</text>
+<line x1="40" y1="725" x2="80" y2="725" stroke="#111" stroke-width="4"/><text x="90" y="730">GND</text>
+<line x1="40" y1="750" x2="80" y2="750" stroke="#888" stroke-width="4"/><text x="90" y="755">USB D- (white)</text>
+<line x1="40" y1="775" x2="80" y2="775" stroke="#2e7d32" stroke-width="4"/><text x="90" y="780">USB D+ (green), twist D+/D- together</text>
+<line x1="40" y1="800" x2="80" y2="800" stroke="#f9c400" stroke-width="4"/><text x="90" y="805">LED data (3.3 V logic)</text>
+</g>
+<text x="40" y="905" font-size="12" fill="#555">Screen on the left: the same wing part goes in upside down, so set the screen rotation to 180 in the firmware.</text>
+<text x="40" y="922" font-size="12" fill="#555">The cable then enters the housing near the top instead of the bottom. Leave about 40 mm of slack either way.</text>
+</svg>

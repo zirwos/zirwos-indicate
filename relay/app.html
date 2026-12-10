@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zirwos Indicate setup</title>
+<style>
+  :root {
+    --bg: #0b1730; --card: #14254a; --chip: #16284f; --line: #22365f; --track: #1b2f5a;
+    --text: #ffffff; --muted: #b8c4de; --dim: #7f8fb3; --blue: #1c82ff; --blue-d: #2b4a8a;
+    --busy: #d42a20; --away: #ffb800; --avail: #22c55e; --ooo: #7c3aed; --warn: #ffb800; --bad: #ff6b5e;
+    --r: 14px;
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--bg); }
+  body { margin: 0; color: var(--text); font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 22px 18px 60px; }
+  header { display: flex; align-items: center; gap: 14px; margin-bottom: 22px; }
+  .mark { display: flex; gap: 5px; flex-direction: column; }
+  .mark i { width: 12px; height: 12px; border-radius: 50%; display: block; }
+  .mark i:nth-child(1) { background: var(--busy); } .mark i:nth-child(2) { background: var(--away); } .mark i:nth-child(3) { background: var(--avail); }
+  h1 { font-size: 21px; margin: 0; letter-spacing: .2px; }
+  h1 small { display: block; font-size: 13px; color: var(--muted); font-weight: 400; letter-spacing: 0; }
+  .pill { margin-left: auto; display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; background: var(--chip); color: var(--muted); font-size: 13px; white-space: nowrap; }
+  .pill b { width: 8px; height: 8px; border-radius: 50%; background: var(--dim); display: inline-block; }
+  .pill.on { color: var(--text); } .pill.on b { background: var(--avail); box-shadow: 0 0 8px var(--avail); }
+  section.card { background: var(--card); border-radius: var(--r); padding: 18px 18px 16px; margin-bottom: 14px; }
+  .card h2 { display: flex; align-items: center; gap: 10px; font-size: 16px; margin: 0 0 4px; }
+  .num { width: 24px; height: 24px; border-radius: 50%; background: var(--chip); display: inline-grid; place-items: center; font-size: 12px; font-weight: 600; flex: none; }
+  .card.done .num { background: var(--avail); color: #05240f; }
+  .lead { color: var(--muted); font-size: 13.5px; margin: 0 0 14px 34px; }
+  .body { margin-left: 34px; }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: flex-end; }
+  .row > label { flex: 1 1 200px; }
+  label { display: block; font-size: 12.5px; color: var(--muted); margin-bottom: 10px; }
+  label > span.hint { color: var(--dim); }
+  input[type=text], input[type=password], input[type=url], select {
+    display: block; width: 100%; margin-top: 4px; padding: 9px 11px; border-radius: 9px; border: 1px solid var(--line);
+    background: var(--bg); color: var(--text); font: inherit; font-size: 14.5px; outline: none;
+  }
+  input:focus, select:focus { border-color: var(--blue); }
+  input.code { font-size: 26px; letter-spacing: 6px; text-align: center; max-width: 220px; font-variant-numeric: tabular-nums; }
+  .check { display: flex; align-items: center; gap: 8px; font-size: 13.5px; color: var(--text); margin: 4px 0 12px; }
+  .check input { width: 16px; height: 16px; accent-color: var(--blue); }
+  button { font: inherit; font-size: 14px; border: 0; border-radius: 9px; padding: 9px 15px; cursor: pointer; color: var(--text); background: var(--blue); }
+  button:hover { filter: brightness(1.08); }
+  button:active { background: var(--blue-d); }
+  button.ghost { background: transparent; border: 1px solid #3a5288; }
+  button.small { padding: 5px 10px; font-size: 12.5px; }
+  button:disabled { opacity: .45; cursor: not-allowed; filter: none; }
+  .btns { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
+  .big { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .big button { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: left; padding: 13px 14px; background: var(--chip); border: 1px solid var(--line); }
+  .big button strong { font-size: 15px; }
+  .big button span { font-size: 12.5px; color: var(--muted); }
+  .big button:hover { border-color: var(--blue); }
+  .msg { font-size: 13.5px; margin: 10px 0 0; min-height: 0; }
+  .msg:empty { display: none; }
+  .msg.ok { color: #7ee2a2; } .msg.bad { color: var(--bad); } .msg.warn { color: var(--warn); } .msg.info { color: var(--muted); }
+  .kv { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; font-size: 13.5px; margin: 2px 0 6px; }
+  .kv dt { color: var(--muted); } .kv dd { margin: 0; word-break: break-all; }
+  .status { display: inline-flex; align-items: center; gap: 6px; padding: 1px 9px; border-radius: 999px; font-size: 12.5px; font-weight: 600; }
+  .s-busy { background: var(--busy); } .s-away { background: var(--away); color: #241a00; } .s-available { background: var(--avail); color: #05240f; } .s-ooo { background: var(--ooo); }
+  .muted { color: var(--muted); } .dim { color: var(--dim); }
+  .hide { display: none !important; }
+  .sub { border-top: 1px solid var(--line); margin-top: 14px; padding-top: 12px; }
+  .sub h3 { font-size: 13.5px; margin: 0 0 8px; color: var(--muted); font-weight: 600; }
+  .ep { display: grid; grid-template-columns: 110px 1fr auto; gap: 8px; align-items: center; font-size: 13px; padding: 6px 0; border-bottom: 1px dashed var(--line); }
+  .ep:last-child { border-bottom: 0; }
+  .ep code, code.inline { font: 12.5px ui-monospace, "Cascadia Mono", Consolas, monospace; color: #cfe0ff; word-break: break-all; }
+  .secret { display: flex; gap: 8px; align-items: center; background: var(--bg); border: 1px solid var(--line); border-radius: 9px; padding: 8px 10px; margin: 6px 0; }
+  .secret code { flex: 1; font: 13px ui-monospace, Consolas, monospace; word-break: break-all; }
+  .stbtns button { min-width: 0; }
+  .stbtns .b-available { background: var(--avail); color: #05240f; } .stbtns .b-busy { background: var(--busy); }
+  .stbtns .b-away { background: var(--away); color: #241a00; } .stbtns .b-ooo { background: var(--ooo); }
+  table.src { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 6px; }
+  table.src td { padding: 5px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  table.src td:first-child { color: var(--muted); width: 120px; }
+  details.log { margin-top: 18px; }
+  details.log summary { cursor: pointer; color: var(--muted); font-size: 13px; }
+  #log { margin-top: 8px; background: #071026; border-radius: 10px; padding: 10px; height: 220px; overflow: auto; font: 12px/1.5 ui-monospace, Consolas, monospace; color: #9fb3d9; white-space: pre-wrap; word-break: break-all; }
+  #log .o { color: #8fc0ff; } #log .e { color: var(--bad); }
+  .note { background: var(--chip); border-radius: 10px; padding: 10px 12px; font-size: 13px; color: var(--muted); margin: 8px 0 12px; }
+  .note b { color: var(--text); font-weight: 600; }
+  footer { color: var(--dim); font-size: 12px; text-align: center; margin-top: 24px; }
+  @media (max-width: 560px) { .lead, .body { margin-left: 0; } .big { grid-template-columns: 1fr; } .ep { grid-template-columns: 1fr auto; } .ep > span:first-child { grid-column: 1 / -1; color: var(--muted); } header .pill { display: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="mark"><i></i><i></i><i></i></div>
+    <h1>Zirwos Indicate<small>Setup and accounts</small></h1>
+    <span class="pill" id="pill"><b></b><span id="pillText">Not connected</span></span>
+  </header>
+
+  <!-- 1. Connect -->
+  <section class="card" id="cConnect">
+    <h2><span class="num">1</span>Connect to your Indicate</h2>
+    <p class="lead">Plug it into this computer, or use Bluetooth. Works in Chrome or Edge.</p>
+    <div class="body">
+      <div id="connectChoices">
+        <div class="big">
+          <button id="btnUsb"><strong>USB cable</strong><span>Fastest. No code needed.</span></button>
+          <button id="btnBle"><strong>Bluetooth</strong><span>On the Indicate, hold the screen 3 s first.</span></button>
+        </div>
+        <p class="msg warn" id="support"></p>
+      </div>
+      <div id="codeStep" class="hide">
+        <div class="note">On the Indicate, the <b>Setup mode</b> screen shows a 6-digit pairing code. Type it here.</div>
+        <div class="row">
+          <label style="flex:0 0 auto">Pairing code<input class="code" id="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="7" placeholder="000000"></label>
+        </div>
+        <div class="btns"><button id="btnCode">Pair</button><button class="ghost" id="btnCodeCancel">Cancel</button></div>
+      </div>
+      <div id="devInfo" class="hide">
+        <dl class="kv" id="devKv"></dl>
+        <div class="btns"><button class="ghost small" id="btnRefresh">Refresh</button><button class="ghost small" id="btnDisconnect">Disconnect</button></div>
+      </div>
+      <p class="msg" id="mConnect"></p>
+    </div>
+  </section>
+
+  <!-- 2. Wi-Fi -->
+  <section class="card" id="cWifi">
+    <h2><span class="num">2</span>Wi-Fi</h2>
+    <p class="lead">The Indicate needs a 2.4 GHz network. The password goes straight to the device and is not stored here.</p>
+    <div class="body">
+      <div class="row">
+        <label>Network name<input id="ssid" type="text" autocomplete="off" spellcheck="false"></label>
+        <label>Password<input id="wpass" type="password" autocomplete="off"></label>
+      </div>
+      <label class="check"><input type="checkbox" id="showPass"> Show password</label>
+      <div class="btns">
+        <button id="btnWifi" class="needs-dev">Send to Indicate</button>
+        <button id="btnWifiScreen" class="ghost needs-dev">Pick a network on the Indicate instead</button>
+      </div>
+      <p class="msg" id="mWifi"></p>
+    </div>
+  </section>
+
+  <!-- 3. Relay -->
+  <section class="card" id="cRelay">
+    <h2><span class="num">3</span>Relay account</h2>
+    <p class="lead">The relay is where Teams, Outlook and Slack send your status. The Indicate checks it every few seconds.</p>
+    <div class="body">
+      <div class="row">
+        <label>Relay address<input id="rUrl" type="url" spellcheck="false" placeholder="https://zirwos-indicate-relay.you.workers.dev"></label>
+        <label style="flex:0 1 170px">Device ID<input id="rId" type="text" spellcheck="false" placeholder="indicate-01"></label>
+      </div>
+      <div class="row">
+        <label>Device key <span class="hint">(zdv_…, the Indicate's own key)</span><input id="rDev" type="password" autocomplete="off" spellcheck="false"></label>
+        <label>Ingest key <span class="hint">(zin_…, for Power Automate, Slack, scripts)</span><input id="rIng" type="password" autocomplete="off" spellcheck="false"></label>
+      </div>
+      <label class="check"><input type="checkbox" id="remember"> Remember the ingest key in this browser (for step 5)</label>
+      <div class="btns">
+        <button id="btnRelay" class="needs-dev">Send to Indicate</button>
+        <button id="btnNewKeys" class="ghost">I don't have keys yet</button>
+        <button id="btnForget" class="ghost needs-dev">Remove relay from Indicate</button>
+      </div>
+      <p class="msg" id="mRelay"></p>
+
+      <div id="newKeys" class="sub hide">
+        <h3>Create keys for this device</h3>
+        <p class="muted" style="font-size:13px;margin:0 0 10px">Needs the relay's admin key (ADMIN_KEY, set with <code class="inline">wrangler secret put ADMIN_KEY</code>). It is used once and not stored.</p>
+        <div class="row">
+          <label>Admin key<input id="adminKey" type="password" autocomplete="off"></label>
+        </div>
+        <label class="check"><input type="checkbox" id="rotate"> Replace keys if this device already has some <span class="dim">(old keys stop working; update your flows)</span></label>
+        <div class="btns"><button id="btnCreate">Create keys</button></div>
+        <p class="msg" id="mCreate"></p>
+        <div id="keysOut" class="hide">
+          <div class="note"><b>Shown once.</b> Both keys are filled in above. Copy the ingest key somewhere private now: Power Automate and Slack need it.</div>
+          <div class="secret"><code id="ingOut"></code><button class="small ghost" data-copy="ingOut">Copy</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Preferences -->
+  <section class="card" id="cPrefs">
+    <h2><span class="num">4</span>Preferences</h2>
+    <p class="lead">Saved on the Indicate.</p>
+    <div class="body">
+      <div class="row">
+        <label style="flex:0 1 200px">Your name <span class="hint">(Knock screen)</span><input id="owner" type="text" maxlength="23"></label>
+        <label>Time zone<select id="tz"></select></label>
+      </div>
+      <label id="tzCustomWrap" class="hide">POSIX time zone<input id="tzCustom" type="text" spellcheck="false" maxlength="47" placeholder="PST8PDT,M3.2.0,M11.1.0"></label>
+      <label class="check"><input type="checkbox" id="lock" checked> Visitor lock <span class="dim">(a tap on the colour does nothing; hold to change status)</span></label>
+      <label class="check"><input type="checkbox" id="demo"> Demo mode <span class="dim">(sample meetings and screens)</span></label>
+      <div class="btns"><button id="btnPrefs" class="needs-dev">Save to Indicate</button></div>
+      <p class="msg" id="mPrefs"></p>
+    </div>
+  </section>
+
+  <!-- 5. Sources -->
+  <section class="card" id="cSources">
+    <h2><span class="num">5</span>Sources and test</h2>
+    <p class="lead">Uses the relay address, device ID and ingest key from step 3. No cable needed.</p>
+    <div class="body">
+      <h3 class="muted" style="font-size:13.5px;margin:0 0 6px">Try it</h3>
+      <div class="btns stbtns">
+        <button class="b-available" data-push="available">Available</button>
+        <button class="b-busy" data-push="busy">Busy</button>
+        <button class="b-away" data-push="away">Away</button>
+        <button class="b-ooo" data-push="ooo">Out of office</button>
+        <button class="ghost" data-push="clear">Clear</button>
+      </div>
+      <p class="dim" style="font-size:12.5px;margin:6px 0 10px">A test status holds for 10 minutes, then Teams, Slack or your calendar take over again.</p>
+      <div class="row">
+        <label>Test notification<input id="nText" type="text" maxlength="80" value="Hello from the web app"></label>
+        <div style="margin-bottom:10px"><button id="btnNotify" class="ghost">Send</button></div>
+      </div>
+      <p class="msg" id="mPush"></p>
+
+      <div class="sub">
+        <h3>What the relay sees <button class="ghost small" id="btnDebug" style="margin-left:8px">Check</button></h3>
+        <div id="dbg" class="muted" style="font-size:13px">Press Check.</div>
+      </div>
+
+      <div class="sub">
+        <h3>Addresses for your flows</h3>
+        <p class="muted" style="font-size:13px;margin:0 0 6px">POST JSON to these, with the header <code class="inline">x-zirwos-key: &lt;ingest key&gt;</code>.</p>
+        <div id="eps"></div>
+      </div>
+    </div>
+  </section>
+
+  <details class="log"><summary>Device log</summary><div id="log"></div></details>
+  <footer>Passwords and keys go only to your Indicate and your relay.</footer>
+</div>
+
+<script>
+"use strict";
+const SVC = "6b6f0001-7a69-7277-6f73-696e64696361";
+const RXC = "6b6f0002-7a69-7277-6f73-696e64696361";
+const TXC = "6b6f0003-7a69-7277-6f73-696e64696361";
+const $ = id => document.getElementById(id);
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const enc = new TextEncoder();
+
+// ------------------------------------------------------------------ UI helpers
+function msg(id, text, kind = "info") { const e = $(id); e.textContent = text || ""; e.className = "msg " + kind; }
+function esc(s) { return String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]); }
+function ago(sec) { if (sec == null || sec < 0) return "never"; if (sec < 90) return sec + " s ago"; if (sec < 5400) return Math.round(sec / 60) + " min ago"; if (sec < 172800) return Math.round(sec / 3600) + " h ago"; return Math.round(sec / 86400) + " days ago"; }
+function statusChip(s) { const w = { busy: "Busy", away: "Away", available: "Available", ooo: "Out of office" }[s]; return w ? `<span class="status s-${s}">${w}</span>` : `<span class="dim">none</span>`; }
+const logEl = $("log");
+function redact(line) { return line.replace(/"(pass|key|ingest|code)"\s*:\s*"[^"]*"/g, '"$1":"•••"'); }
+function log(dir, line) {
+  const d = document.createElement("div");
+  d.className = dir === "out" ? "o" : dir === "err" ? "e" : "";
+  d.textContent = (dir === "out" ? "→ " : dir === "err" ? "! " : "← ") + (dir === "out" ? redact(line) : line);
+  logEl.appendChild(d);
+  while (logEl.childNodes.length > 400) logEl.removeChild(logEl.firstChild);
+  logEl.scrollTop = logEl.scrollHeight;
+}
+async function busy(btn, fn) { btn.disabled = true; try { await fn(); } finally { btn.disabled = false; syncDevButtons(); } }
+
+// ------------------------------------------------------------------ device link (USB serial or Bluetooth)
+let link = null;
+const listeners = new Set();
+function onLine(line) {
+  line = line.trim(); if (!line) return;
+  log("in", line);
+  let o; try { o = JSON.parse(line); } catch { return; }
+  for (const f of [...listeners]) f(o);
+  if (o.event === "wifi" || o.event === "setup") refreshSoon();
+}
+function waitFor(pred, ms = 3000) {
+  return new Promise((res, rej) => {
+    const f = o => { if (pred(o)) { listeners.delete(f); clearTimeout(t); res(o); } };
+    const t = setTimeout(() => { listeners.delete(f); rej(new Error("timeout")); }, ms);
+    listeners.add(f);
+  });
+}
+async function send(obj) {
+  if (!link) throw new Error("Connect to the Indicate first (step 1).");
+  const line = JSON.stringify(obj);
+  log("out", line);
+  await link.send(line);
+}
+async function ask(obj, pred, ms = 3000) { const p = waitFor(pred, ms); await send(obj); return p; }
+function lineSplitter() {
+  let buf = "";
+  return chunk => { buf += chunk; let i; while ((i = buf.indexOf("\n")) >= 0) { const l = buf.slice(0, i).replace(/\r$/, ""); buf = buf.slice(i + 1); onLine(l); } if (buf.length > 4096) buf = ""; };
+}
+
+async function connectUsb() {
+  const port = await navigator.serial.requestPort({ filters: [{ usbVendorId: 0x303a }] });
+  await port.open({ baudRate: 115200 });
+  try { await port.setSignals({ dataTerminalReady: true, requestToSend: false }); } catch {}
+  const writer = port.writable.getWriter();
+  const reader = port.readable.getReader();
+  const dec = new TextDecoder(), feed = lineSplitter();
+  let closing = false;
+  const loop = (async () => {
+    try { for (;;) { const { value, done } = await reader.read(); if (done) break; feed(dec.decode(value, { stream: true })); } }
+    catch (e) { if (!closing) log("err", "USB: " + e.message); }
+    finally { try { reader.releaseLock(); } catch {} }
+    if (!closing) dropped("The USB connection closed. Is the cable still plugged in?");
+  })();
+  return {
+    kind: "usb", label: "USB",
+    send: async line => { await writer.write(enc.encode(line + "\n")); },
+    close: async () => { closing = true; try { await reader.cancel(); } catch {} await loop; try { writer.releaseLock(); } catch {} try { await port.close(); } catch {} },
+  };
+}
+
+async function connectBle() {
+  const dev = await navigator.bluetooth.requestDevice({ filters: [{ services: [SVC] }, { namePrefix: "Indicate" }], optionalServices: [SVC] });
+  msg("mConnect", "Connecting to " + (dev.name || "Indicate") + "…");
+  const gatt = await dev.gatt.connect();
+  const svc = await gatt.getPrimaryService(SVC);
+  const rx = await svc.getCharacteristic(RXC), tx = await svc.getCharacteristic(TXC);
+  const dec = new TextDecoder(), feed = lineSplitter();
+  tx.addEventListener("characteristicvaluechanged", e => feed(dec.decode(e.target.value, { stream: true })));
+  await tx.startNotifications();
+  let closing = false, q = Promise.resolve();
+  dev.addEventListener("gattserverdisconnected", () => { if (!closing) dropped("Bluetooth disconnected. Setup mode closes after 5 minutes; hold the screen 3 s to open it again."); });
+  return {
+    kind: "ble", label: "Bluetooth · " + (dev.name || "Indicate"),
+    send: line => {
+      const bytes = enc.encode(line + "\n");
+      q = q.then(async () => { for (let i = 0; i < bytes.length; i += 20) await rx.writeValueWithResponse(bytes.slice(i, i + 20)); });
+      return q;
+    },
+    close: async () => { closing = true; try { dev.gatt.disconnect(); } catch {} },
+  };
+}
+
+function setPill(on, text) { $("pill").classList.toggle("on", on); $("pillText").textContent = text; }
+function syncDevButtons() { document.querySelectorAll(".needs-dev").forEach(b => { b.disabled = !link || !!pendingBle; }); }
+function showConnected(yes) {
+  $("connectChoices").classList.toggle("hide", yes);
+  $("devInfo").classList.toggle("hide", !yes);
+  $("codeStep").classList.add("hide");
+  $("cConnect").classList.toggle("done", yes);
+  syncDevButtons();
+}
+function dropped(why) {
+  link = null; pendingBle = null; state = {}; relaySt = null;
+  showConnected(false); setPill(false, "Not connected");
+  msg("mConnect", why, "warn");
+}
+
+let state = {}, relaySt = null;
+async function refresh() {
+  if (!link) return;
+  try { state = await ask({ get: "state" }, o => typeof o.fw === "string" && "status" in o, 3000); } catch {}
+  try { relaySt = (await ask({ get: "relay" }, o => o.relay && typeof o.relay === "object", 3000)).relay; } catch {}
+  renderDev();
+}
+let refreshTimer = 0;
+function refreshSoon() { clearTimeout(refreshTimer); refreshTimer = setTimeout(refresh, 1500); }
+function renderDev() {
+  const r = relaySt || {};
+  const rows = [
+    ["Firmware", state.fw ? esc(state.fw) : "<span class='dim'>…</span>"],
+    ["Showing", statusChip(state.status) + (state.src ? ` <span class="muted">from ${esc(state.src)}</span>` : "") + (state.demo ? ` <span class="warn" style="color:var(--warn)">· demo</span>` : "")],
+    ["Wi-Fi", r.wifi ? `Connected <span class="muted">${esc(r.ip || "")}</span>` : (state.wifi ? "Connected" : "<span style='color:var(--warn)'>Not connected</span>")],
+    ["Relay", !r.url ? "<span class='dim'>Not set</span>" : `${esc(r.id || "?")} <span class="muted">· ${r.last_code === 200 || r.last_code === 304 ? "answering, last " + ago(r.last_ok_s_ago) : r.last_code ? "HTTP " + esc(r.last_code) + (r.last_err ? " · " + esc(r.last_err) : "") : "waiting"}</span>`],
+  ];
+  $("devKv").innerHTML = rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("");
+  if (r.url && !$("rUrl").value) $("rUrl").value = r.url;
+  if (r.id && !$("rId").value) $("rId").value = r.id;
+  if (typeof state.lock === "boolean") $("lock").checked = state.lock;
+  if (typeof state.demo === "boolean") $("demo").checked = state.demo;
+  $("cWifi").classList.toggle("done", !!(r.wifi || state.wifi));
+  $("cRelay").classList.toggle("done", !!(r.url && (r.last_code === 200 || r.last_code === 304)));
+  renderEndpoints();
+}
+
+async function afterConnect(l) {
+  link = l;
+  showConnected(true); setPill(true, l.label);
+  msg("mConnect", "Connected. Reading the Indicate…", "info");
+  // The board can reboot when the USB port opens; give it a few tries.
+  for (let i = 0; i < 4 && link; i++) {
+    try { state = await ask({ get: "state" }, o => typeof o.fw === "string" && "status" in o, 2500); break; } catch { if (i === 3) { msg("mConnect", "Connected, but the Indicate is not answering. Try Refresh, or unplug and reconnect.", "warn"); return; } }
+  }
+  await refresh();
+  msg("mConnect", "", "info");
+}
+
+$("btnUsb").onclick = () => busy($("btnUsb"), async () => {
+  if (!("serial" in navigator)) return msg("mConnect", "This browser can't use USB devices. Use Chrome or Edge on a computer.", "bad");
+  try { await afterConnect(await connectUsb()); }
+  catch (e) {
+    if (e.name === "NotFoundError") return msg("mConnect", "No port picked.", "info");
+    msg("mConnect", /open|busy|access/i.test(e.message) ? "The port is busy. Close Arduino IDE's Serial Monitor or any other program using it, then try again." : "USB: " + e.message, "bad");
+  }
+});
+
+let pendingBle = null;
+$("btnBle").onclick = () => busy($("btnBle"), async () => {
+  if (!navigator.bluetooth) return msg("mConnect", "This browser can't use Bluetooth. Use Chrome or Edge (desktop or Android).", "bad");
+  try {
+    pendingBle = await connectBle();
+    link = pendingBle;   // needed to send the code; not shown as connected until paired
+    $("connectChoices").classList.add("hide"); $("codeStep").classList.remove("hide");
+    msg("mConnect", "", "info"); $("code").value = ""; $("code").focus();
+  } catch (e) {
+    link = null;
+    if (e.name === "NotFoundError") return msg("mConnect", "No Indicate picked. On the Indicate, hold the screen for 3 s until Setup mode opens, then try again.", "info");
+    msg("mConnect", "Bluetooth: " + e.message, "bad");
+  }
+});
+$("btnCode").onclick = () => busy($("btnCode"), async () => {
+  const code = $("code").value.replace(/\D/g, "");
+  if (code.length !== 6) return msg("mConnect", "The code has 6 digits.", "warn");
+  try { await ask({ code }, o => o.event === "paired", 4000); }
+  catch { return msg("mConnect", "That code didn't work. Check the Setup mode screen; the code changes each time it opens.", "bad"); }
+  const l = pendingBle; pendingBle = null;
+  await afterConnect(l);
+});
+$("code").addEventListener("keydown", e => { if (e.key === "Enter") $("btnCode").click(); });
+$("btnCodeCancel").onclick = async () => { const l = pendingBle; pendingBle = null; link = null; if (l) await l.close(); $("codeStep").classList.add("hide"); $("connectChoices").classList.remove("hide"); msg("mConnect", ""); };
+$("btnRefresh").onclick = () => busy($("btnRefresh"), refresh);
+$("btnDisconnect").onclick = async () => { const l = link; link = null; if (l) await l.close(); dropped("Disconnected."); msg("mConnect", "Disconnected.", "info"); };
+
+// ------------------------------------------------------------------ 2. Wi-Fi
+$("showPass").onchange = e => { $("wpass").type = e.target.checked ? "text" : "password"; };
+$("btnWifi").onclick = () => busy($("btnWifi"), async () => {
+  const ssid = $("ssid").value.trim(), pass = $("wpass").value;
+  if (!ssid) return msg("mWifi", "Type the network name.", "warn");
+  try { await send({ wifi: { ssid, pass } }); } catch (e) { return msg("mWifi", e.message, "bad"); }
+  $("wpass").value = "";
+  msg("mWifi", "Sent. Waiting for the Indicate to join " + ssid + "…", "info");
+  for (let i = 0; i < 12 && link; i++) {
+    await sleep(2500);
+    try { relaySt = (await ask({ get: "relay" }, o => o.relay && typeof o.relay === "object", 2500)).relay; } catch { continue; }
+    if (relaySt.wifi) { renderDev(); return msg("mWifi", "Connected to " + ssid + (relaySt.ip ? " (" + relaySt.ip + ")" : "") + ".", "ok"); }
+  }
+  refresh();
+  msg("mWifi", "Not connected yet. Check the name and password (2.4 GHz only). The Indicate keeps trying.", "warn");
+});
+$("btnWifiScreen").onclick = () => busy($("btnWifiScreen"), async () => {
+  try { await send({ show: "wifi" }); msg("mWifi", "The Wi-Fi screen is open on the Indicate: pick your network and type the password there.", "info"); }
+  catch (e) { msg("mWifi", e.message, "bad"); }
+});
+
+// ------------------------------------------------------------------ 3. Relay
+const LS = "zirwosIndicate";
+function loadSaved() {
+  let s = {}; try { s = JSON.parse(localStorage.getItem(LS) || "{}"); } catch {}
+  $("rUrl").value = s.url || (/^https?:$/.test(location.protocol) ? location.origin : "");
+  $("rId").value = s.id || "";
+  if (s.ingest) { $("rIng").value = s.ingest; $("remember").checked = true; }
+  else { try { const t = sessionStorage.getItem(LS + ".ingest"); if (t) $("rIng").value = t; } catch {} }
+}
+function saveCfg() {
+  const s = { url: relayUrl(), id: $("rId").value.trim() };
+  if ($("remember").checked && $("rIng").value.trim()) s.ingest = $("rIng").value.trim();
+  try { localStorage.setItem(LS, JSON.stringify(s)); sessionStorage.setItem(LS + ".ingest", $("rIng").value.trim()); } catch {}
+  renderEndpoints();
+}
+["rUrl", "rId", "rIng"].forEach(id => $(id).addEventListener("change", saveCfg));
+$("remember").onchange = saveCfg;
+function relayUrl() { return $("rUrl").value.trim().replace(/\/+$/, ""); }
+function idOk(id) { return /^[a-z0-9-]{3,40}$/i.test(id); }
+
+$("btnRelay").onclick = () => busy($("btnRelay"), async () => {
+  const url = relayUrl(), id = $("rId").value.trim().toLowerCase(), key = $("rDev").value.trim(), ingest = $("rIng").value.trim();
+  if (!/^https?:\/\/[^/]+/.test(url)) return msg("mRelay", "The relay address should look like https://….workers.dev", "warn");
+  if (!idOk(id)) return msg("mRelay", "Device ID: 3 to 40 letters, numbers or dashes.", "warn");
+  if (!key && !(relaySt && relaySt.key && relaySt.id === id)) return msg("mRelay", "Paste the device key (zdv_…), or create keys below.", "warn");
+  const r = { url, id };
+  if (key) r.key = key;
+  if (ingest) r.ingest = ingest;
+  saveCfg();
+  try { relaySt = (await ask({ relay: r }, o => o.relay && typeof o.relay === "object", 4000)).relay; } catch (e) { return msg("mRelay", e.message === "timeout" ? "The Indicate didn't answer. Try again." : e.message, "bad"); }
+  $("rDev").value = "";
+  renderDev();
+  if (!relaySt.wifi) return msg("mRelay", "Saved on the Indicate. It will reach the relay once Wi-Fi is connected (step 2).", "warn");
+  msg("mRelay", "Saved. Checking that the relay accepts the key…", "info");
+  for (let i = 0; i < 10 && link; i++) {
+    await sleep(2500);
+    try { relaySt = (await ask({ get: "relay" }, o => o.relay && typeof o.relay === "object", 2500)).relay; } catch { continue; }
+    renderDev();
+    if (relaySt.last_code === 200 || relaySt.last_code === 304) return msg("mRelay", "The relay accepted the Indicate. You're set up.", "ok");
+    if (relaySt.last_code === 401) return msg("mRelay", "The relay refused the device key (401). Check it matches this device ID.", "bad");
+    if (relaySt.last_code === 404) return msg("mRelay", "The relay doesn't know device \"" + id + "\" (404). Create keys below.", "bad");
+  }
+  msg("mRelay", "No answer from the relay yet" + (relaySt.last_err ? " (" + relaySt.last_err + ")" : "") + ". Check the address.", "warn");
+});
+$("btnForget").onclick = () => busy($("btnForget"), async () => {
+  if (!confirm("Remove the relay settings from the Indicate? It will stop showing Teams, Outlook and Slack until you set them again.")) return;
+  try { relaySt = (await ask({ relay: null }, o => o.relay && typeof o.relay === "object", 4000)).relay; renderDev(); msg("mRelay", "Removed from the Indicate.", "info"); }
+  catch (e) { msg("mRelay", e.message, "bad"); }
+});
+$("btnNewKeys").onclick = () => { $("newKeys").classList.toggle("hide"); if (!$("newKeys").classList.contains("hide")) $("adminKey").focus(); };
+$("btnCreate").onclick = () => busy($("btnCreate"), async () => {
+  const url = relayUrl(), id = $("rId").value.trim().toLowerCase(), admin = $("adminKey").value.trim();
+  if (!/^https?:\/\/[^/]+/.test(url)) return msg("mCreate", "Fill in the relay address above.", "warn");
+  if (!idOk(id)) return msg("mCreate", "Fill in a device ID above (3 to 40 letters, numbers or dashes).", "warn");
+  if (!admin) return msg("mCreate", "Paste the admin key.", "warn");
+  if ($("rotate").checked && !confirm("Replace the keys for " + id + "? The old device key and ingest key stop working right away.")) return;
+  let res, body;
+  try {
+    res = await fetch(`${url}/v1/admin/devices/${encodeURIComponent(id)}${$("rotate").checked ? "?rotate=1" : ""}`, { method: "POST", headers: { "x-zirwos-admin": admin } });
+    body = await res.json().catch(() => ({}));
+  } catch (e) { return msg("mCreate", "Couldn't reach the relay: " + e.message, "bad"); }
+  if (res.status === 401) return msg("mCreate", "Wrong admin key.", "bad");
+  if (res.status === 409) return msg("mCreate", "Device \"" + id + "\" already has keys. Use the keys you saved, or tick Replace.", "warn");
+  if (!res.ok || !body.device_key) return msg("mCreate", "The relay said: " + (body.error || "HTTP " + res.status), "bad");
+  $("adminKey").value = "";
+  $("rDev").value = body.device_key; $("rIng").value = body.ingest_key; $("rId").value = id;
+  $("ingOut").textContent = body.ingest_key; $("keysOut").classList.remove("hide");
+  saveCfg();
+  msg("mCreate", link ? "Keys created. Now press Send to Indicate above." : "Keys created. Connect the Indicate (step 1), then press Send to Indicate above.", "ok");
+});
+
+// ------------------------------------------------------------------ 4. Preferences
+const TZ = [
+  ["America/Los_Angeles", "Pacific (Los Angeles)", "PST8PDT,M3.2.0,M11.1.0"],
+  ["America/Denver", "Mountain (Denver)", "MST7MDT,M3.2.0,M11.1.0"],
+  ["America/Phoenix", "Arizona (Phoenix)", "MST7"],
+  ["America/Chicago", "Central (Chicago)", "CST6CDT,M3.2.0,M11.1.0"],
+  ["America/New_York", "Eastern (New York)", "EST5EDT,M3.2.0,M11.1.0"],
+  ["America/Halifax", "Atlantic (Halifax)", "AST4ADT,M3.2.0,M11.1.0"],
+  ["America/Anchorage", "Alaska", "AKST9AKDT,M3.2.0,M11.1.0"],
+  ["Pacific/Honolulu", "Hawaii", "HST10"],
+  ["America/Sao_Paulo", "São Paulo", "<-03>3"],
+  ["Europe/London", "London, Dublin, Lisbon", "GMT0BST,M3.5.0/1,M10.5.0"],
+  ["Europe/Berlin", "Central Europe (Berlin, Paris)", "CET-1CEST,M3.5.0,M10.5.0/3"],
+  ["Europe/Athens", "Eastern Europe (Athens, Helsinki)", "EET-2EEST,M3.5.0/3,M10.5.0/4"],
+  ["Europe/Istanbul", "Istanbul", "<+03>-3"],
+  ["Asia/Dubai", "Dubai", "<+04>-4"],
+  ["Asia/Karachi", "Pakistan (Karachi)", "PKT-5"],
+  ["Asia/Kolkata", "India", "IST-5:30"],
+  ["Asia/Dhaka", "Bangladesh", "<+06>-6"],
+  ["Asia/Bangkok", "Bangkok, Jakarta", "<+07>-7"],
+  ["Asia/Singapore", "Singapore, Kuala Lumpur", "<+08>-8"],
+  ["Asia/Shanghai", "China", "CST-8"],
+  ["Asia/Tokyo", "Japan", "JST-9"],
+  ["Asia/Seoul", "Korea", "KST-9"],
+  ["Australia/Sydney", "Sydney, Melbourne", "AEST-10AEDT,M10.1.0,M4.1.0/3"],
+  ["Australia/Brisbane", "Brisbane", "AEST-10"],
+  ["Pacific/Auckland", "New Zealand", "NZST-12NZDT,M9.5.0,M4.1.0/3"],
+  ["UTC", "UTC", "UTC0"],
+];
+(function fillTz() {
+  const sel = $("tz");
+  let here = ""; try { here = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch {}
+  sel.innerHTML = TZ.map(([iana, label, posix]) => `<option value="${esc(posix)}"${iana === here ? " selected" : ""}>${esc(label)}</option>`).join("") + `<option value="custom">Other (POSIX string)…</option>`;
+  if (!TZ.some(t => t[0] === here)) sel.value = "PST8PDT,M3.2.0,M11.1.0";
+  sel.onchange = () => $("tzCustomWrap").classList.toggle("hide", sel.value !== "custom");
+})();
+$("btnPrefs").onclick = () => busy($("btnPrefs"), async () => {
+  const o = { lock: $("lock").checked, demo: $("demo").checked, time: Math.floor(Date.now() / 1000) };
+  const name = $("owner").value.trim(); if (name) o.owner = name;
+  const tz = $("tz").value === "custom" ? $("tzCustom").value.trim() : $("tz").value;
+  if (tz) o.tz = tz;
+  try { await send(o); } catch (e) { return msg("mPrefs", e.message, "bad"); }
+  await sleep(400); await refresh();
+  $("cPrefs").classList.add("done");
+  msg("mPrefs", "Saved on the Indicate.", "ok");
+});
+
+// ------------------------------------------------------------------ 5. Sources (relay only)
+function relayCreds() {
+  const url = relayUrl(), id = $("rId").value.trim().toLowerCase(), key = $("rIng").value.trim();
+  if (!/^https?:\/\/[^/]+/.test(url) || !idOk(id)) throw new Error("Fill in the relay address and device ID in step 3.");
+  if (!key) throw new Error("Paste the ingest key (zin_…) in step 3.");
+  return { base: `${url}/v1/d/${id}`, key };
+}
+async function relayCall(path, body) {
+  const { base, key } = relayCreds();
+  const res = await fetch(base + path, body ? { method: "POST", headers: { "x-zirwos-key": key, "content-type": "application/json" }, body: JSON.stringify(body) } : { headers: { "x-zirwos-key": key } });
+  const j = await res.json().catch(() => ({}));
+  if (res.status === 401) throw new Error("The relay refused the ingest key.");
+  if (res.status === 404 && j.error === "unknown device") throw new Error("The relay doesn't know this device ID.");
+  if (!res.ok) throw new Error(j.error || "HTTP " + res.status);
+  return j;
+}
+document.querySelectorAll("[data-push]").forEach(b => b.onclick = () => busy(b, async () => {
+  const s = b.dataset.push;
+  try {
+    await relayCall("/push", s === "clear" ? { status: "clear" } : { status: s, src: "Web app", until: Math.floor(Date.now() / 1000) + 600 });
+    msg("mPush", s === "clear" ? "Cleared. Your sources are in charge again." : "Sent. The Indicate picks it up within a few seconds.", "ok");
+    setTimeout(debug, 1200);
+  } catch (e) { msg("mPush", e.message, "bad"); }
+}));
+$("btnNotify").onclick = () => busy($("btnNotify"), async () => {
+  const text = $("nText").value.trim(); if (!text) return;
+  try { await relayCall("/push", { notify: { src: "App", from: "Web app", text } }); msg("mPush", "Notification sent.", "ok"); }
+  catch (e) { msg("mPush", e.message, "bad"); }
+});
+async function debug() {
+  const el = $("dbg");
+  let d; try { d = await relayCall("/debug"); } catch (e) { el.innerHTML = `<span style="color:var(--bad)">${esc(e.message)}</span>`; return; }
+  const now = d.now, s = d.stored || {}, c = d.computed || {};
+  const lp = s.lastPoll;
+  const rows = [];
+  rows.push(["Indicate", lp ? `checked in ${ago(now - lp.at)}${lp.fw ? " · fw " + esc(lp.fw) : ""}${lp.rssi ? " · Wi-Fi " + esc(lp.rssi) + " dBm" : ""}` : "<span style='color:var(--warn)'>has not checked in yet</span>"]);
+  rows.push(["Showing", statusChip(c.status) + (c.src ? ` <span class="muted">from ${esc(c.src)}</span>` : "") + (c.note ? ` <span class="muted">· ${esc(c.note)}</span>` : "")]);
+  if (c.meeting) rows.push(["Meeting now", esc(c.meeting.title) + ` <span class="muted">until ${new Date(c.meeting.end * 1000).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}</span>`]);
+  if (c.next) rows.push(["Next", esc(c.next.title) + ` <span class="muted">at ${new Date(c.next.start * 1000).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}</span>`]);
+  rows.push(["Test / manual", s.manual && now < s.manual.until ? statusChip(s.manual.status) + ` <span class="muted">until ${new Date(s.manual.until * 1000).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}</span>` : "<span class='dim'>none</span>"]);
+  rows.push(["Teams", s.teams ? `${statusChip(s.teams.status)} <span class="muted">${ago(now - s.teams.at)}${now - s.teams.at > 300 ? " · stale (over 5 min)" : ""}</span>` : "<span class='dim'>nothing received</span>"]);
+  rows.push(["Outlook", s.calendar ? `${s.calendar.events.length} events <span class="muted">· pushed ${ago(now - s.calendar.at)}</span>` : "<span class='dim'>nothing received</span>"]);
+  rows.push(["Slack", s.slack ? `${statusChip(s.slack.status)} <span class="muted">${ago(now - s.slack.at)}</span>` : "<span class='dim'>nothing received</span>"]);
+  el.innerHTML = `<table class="src">${rows.map(([k, v]) => `<tr><td>${k}</td><td>${v}</td></tr>`).join("")}</table>`;
+}
+$("btnDebug").onclick = () => busy($("btnDebug"), debug);
+
+function renderEndpoints() {
+  const url = relayUrl(), id = $("rId").value.trim().toLowerCase();
+  const el = $("eps");
+  if (!/^https?:\/\/[^/]+/.test(url) || !idOk(id)) { el.innerHTML = `<span class="dim" style="font-size:13px">Fill in the relay address and device ID in step 3.</span>`; return; }
+  const base = `${url}/v1/d/${id}`;
+  const list = [
+    ["Teams presence", base + "/teams", "Power Automate: {\"availability\":\"Busy\",\"activity\":\"InACall\"}"],
+    ["Outlook calendar", base + "/calendar", "Power Automate: the calendar view's value array"],
+    ["Slack", base + "/slack", "{\"presence\":\"active\",\"status_text\":\"\",\"status_emoji\":\"\"}"],
+    ["Anything else", base + "/push", "{\"status\":\"busy\",\"src\":\"CI\"} or {\"notify\":{\"text\":\"…\"}}"],
+  ];
+  el.innerHTML = list.map(([name, u, hint], i) => `<div class="ep"><span>${name}</span><div><code id="ep${i}">${esc(u)}</code><div class="dim" style="font-size:12px">${esc(hint)}</div></div><button class="small ghost" data-copy="ep${i}">Copy</button></div>`).join("");
+}
+document.addEventListener("click", async e => {
+  const b = e.target.closest("[data-copy]"); if (!b) return;
+  try { await navigator.clipboard.writeText($(b.dataset.copy).textContent); const t = b.textContent; b.textContent = "Copied"; setTimeout(() => b.textContent = t, 1200); } catch {}
+});
+
+// ------------------------------------------------------------------ start
+(function init() {
+  const no = [];
+  if (!("serial" in navigator)) no.push("USB");
+  if (!navigator.bluetooth) no.push("Bluetooth");
+  if (no.length) msg("support", (no.length === 2 ? "This browser can't talk to the Indicate directly. " : no[0] + " isn't available in this browser. ") + "Use Chrome or Edge" + (no.length === 2 ? " on a computer. Step 5 works anywhere." : "."), "warn");
+  if (!window.isSecureContext) msg("support", "Open this page over https (or localhost) to use USB and Bluetooth.", "warn");
+  loadSaved(); renderEndpoints(); syncDevButtons();
+  window.addEventListener("beforeunload", () => { if (link) link.close(); });
+})();
+</script>
+</body>
+</html>

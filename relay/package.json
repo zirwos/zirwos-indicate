@@ -1,0 +1,17 @@
+{
+  "name": "zirwos-indicate-relay",
+  "version": "2.1.1",
+  "private": true,
+  "description": "Cloudflare Worker relay and setup web app for the Zirwos Indicate status light",
+  "main": "worker.js",
+  "scripts": {
+    "build:app": "node webapp-src/build.js",
+    "deploy": "node webapp-src/build.js && wrangler deploy",
+    "dev": "wrangler dev",
+    "publish-firmware": "node publish-firmware.js"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "wrangler": "^4.170.0"
+  }
+}

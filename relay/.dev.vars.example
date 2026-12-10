@@ -1,0 +1,5 @@
+# For local testing with: npx wrangler dev
+# Copy to .dev.vars (git-ignored). In production use: npx wrangler secret put <NAME>
+ADMIN_KEY=change-me
+APP_PASSWORD=change-me
+APP_SESSION_SECRET=change-me
