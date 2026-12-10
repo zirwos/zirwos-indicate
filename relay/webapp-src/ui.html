@@ -49,10 +49,8 @@ code,.mono{font-family:ui-monospace,SFMono-Regular,"Cascadia Mono",Consolas,mono
 .brand .bt{min-width:0}
 .zw{display:block;color:var(--ink);height:auto}
 .byz{display:flex;align-items:center;gap:7px;padding:6px 4px 0;font-size:11px;color:var(--mute)}
-.byz .zlogo{opacity:.9}
-.zlogo{display:inline-block;flex:none;background:url({{Z_LOGO_ON_DARK}}) left center/contain no-repeat}
-:root[data-theme=light] .zlogo{background-image:url({{Z_LOGO_ON_LIGHT}})}
-@media (prefers-color-scheme:light){:root:not([data-theme=dark]) .zlogo{background-image:url({{Z_LOGO_ON_LIGHT}})}}
+.byz .zrobow{opacity:.85}
+.zrobo,.zrobow{display:block;flex:none;color:var(--ink)}
 .lbrand{display:flex;justify-content:center;padding:2px 0 20px;margin-bottom:20px;border-bottom:1px solid var(--line)}
 
 .lprod{display:flex;align-items:center;gap:10px}
@@ -323,12 +321,14 @@ pre{background:#060a14;color:#cfe0ff;border:1px solid var(--line);border-radius:
   <symbol id="i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l5-5-5-5M15 12H3"/></symbol>
   {{Z_MARK_SYMBOL}}
   {{Z_WORD_SYMBOL}}
+  {{Z_ROBO_SYMBOL}}
+  {{Z_ROBOW_SYMBOL}}
 </svg>
 
 <!-- ============================================================ LOGIN -->
 <div id="login" class="login hidden">
   <div class="card">
-    <div class="lbrand"><span class="zlogo" role="img" aria-label="Zirwos Robotics" style="height:38px;width:197px"></span></div>
+    <div class="lbrand"><svg class="zrobo" width="82" height="96" role="img" aria-label="Zirwos Robotics"><use href="#z-robo" width="100%" height="100%"/></svg></div>
     <div class="lprod"><svg class="zm" width="30" height="29" aria-hidden="true"><use href="#i-logo" width="100%" height="100%"/></svg><div><svg class="zw" width="150" height="16.7" role="img" aria-label="Zirwos Indicate"><use href="#z-word" width="100%" height="100%"/></svg><small>Relay control</small></div></div>
     <h2>Welcome back</h2>
     <p class="muted small" style="margin:0 0 6px">Sign in with the app password you chose for this relay.</p>
@@ -352,13 +352,13 @@ pre{background:#060a14;color:#cfe0ff;border:1px solid var(--line);border-radius:
         <button class="ib" id="themeBtn" title="Theme: follow system"><svg><use href="#i-theme"/></svg><span id="themeLbl">Auto</span></button>
         <button class="ib" id="logoutBtn" title="Sign out" style="margin-left:auto"><svg><use href="#i-out"/></svg></button>
       </div>
-      <div class="byz"><span>by</span><span class="zlogo" role="img" aria-label="Zirwos Robotics" style="height:17px;width:88px"></span></div>
+      <div class="byz"><span>by</span><svg class="zrobow" width="121" height="15" role="img" aria-label="Zirwos Robotics"><use href="#z-robow" width="100%" height="100%"/></svg></div>
     </div>
   </aside>
 
   <div class="mainwrap">
     <header class="top" id="top">
-      <div class="mobbrand"><svg class="zm" width="30" height="29" aria-hidden="true"><use href="#i-logo" width="100%" height="100%"/></svg><svg class="zw" width="150" height="16.7" role="img" aria-label="Zirwos Indicate"><use href="#z-word" width="100%" height="100%"/></svg><div class="byz"><span>by</span><span class="zlogo" role="img" aria-label="Zirwos Robotics" style="height:15px;width:78px"></span></div></div>
+      <div class="mobbrand"><svg class="zm" width="30" height="29" aria-hidden="true"><use href="#i-logo" width="100%" height="100%"/></svg><svg class="zw" width="150" height="16.7" role="img" aria-label="Zirwos Indicate"><use href="#z-word" width="100%" height="100%"/></svg><div class="byz"><span>by</span><svg class="zrobow" width="105" height="13" role="img" aria-label="Zirwos Robotics"><use href="#z-robow" width="100%" height="100%"/></svg></div></div>
       <h1 id="paneTitle">Overview</h1>
       <span class="pill off" id="topPill" style="display:none"></span>
       <div class="sp"></div>
