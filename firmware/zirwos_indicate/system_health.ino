@@ -82,7 +82,11 @@ void sysLoop() {
   static uint32_t lowSince = 0, lastCheck = 0;
   if (millis() - lastCheck < 5000) return;
   lastCheck = millis();
-  if (heap_caps_get_free_size(MALLOC_CAP_INTERNAL) >= 12000) { lowSince = 0; return; }
+  // Low is normal with Bluetooth on. Each use of it leaves about 2 KB behind, and it needs 80 KB to
+  // start again, so after several uses a quiet restart gets the memory back before that runs out.
+  static bool bleUsed = false;
+  if (bleReady) bleUsed = true;
+  if (bleReady || heap_caps_get_free_size(MALLOC_CAP_INTERNAL) >= (bleUsed ? 84000u : 12000u)) { lowSince = 0; return; }
   if (!lowSince) lowSince = millis() | 1;
   else if (millis() - lowSince > 60000UL && millis() - lastTouchMs > 60000UL && !setupOn && otaState == OTA_IDLE) {
     emit("{\"event\":\"health\",\"state\":\"restart\",\"why\":\"low memory\"}");

@@ -2,314 +2,565 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0a0f1c">
 <title>Zirwos Indicate</title>
 <style>
-:root{--navy:#0b1730;--ink:#0b1730;--muted:#5a6785;--line:#e3e8f2;--bg:#f4f6fb;--card:#fff;--blue:#1c82ff;--blue2:#1466d6;
---busy:#d42a20;--away:#ffb800;--avail:#22c55e;--ooo:#7c3aed;--ok:#11733a;--okbg:#e3f7ea;--warn:#8a5a00;--warnbg:#fff4d6;--off:#4a5878;--offbg:#eef1f7}
+:root{
+  --bg:#070b16;--bg2:#0b1222;--panel:#0f172a;--panel2:#131c33;--line:#1e2a45;--line2:#2a3858;
+  --ink:#e8eefc;--ink2:#a9b6d3;--mute:#6f7f9f;--blue:#3b8bff;--blue2:#6aa8ff;--blueBg:rgba(59,139,255,.14);
+  --busy:#ff4d43;--away:#ffb21e;--available:#2bd36b;--ooo:#9b6bff;--none:#5b6a89;
+  --okc:#38d47a;--okbg:rgba(56,212,122,.13);--warnc:#ffbf47;--warnbg:rgba(255,191,71,.13);--errc:#ff6b61;--errbg:rgba(255,107,97,.13);
+  --offc:#8a98b7;--offbg:rgba(138,152,183,.12);
+  --shadow:0 1px 0 rgba(255,255,255,.03) inset,0 10px 30px -12px rgba(0,0,0,.6);
+  --r:16px;--r2:11px;--side:236px;
+  --lamp:var(--none);
+}
+:root[data-theme=light]{
+  --bg:#f3f5fa;--bg2:#eaeef6;--panel:#ffffff;--panel2:#f7f9fd;--line:#e2e7f1;--line2:#cfd7e6;
+  --ink:#0b1730;--ink2:#3d4a66;--mute:#6b7896;--blue:#1c74f0;--blue2:#1462d1;--blueBg:rgba(28,116,240,.09);
+  --okc:#13804a;--okbg:#e2f6ea;--warnc:#8a5a00;--warnbg:#fff3d4;--errc:#b3261e;--errbg:#fde8e6;--offc:#4f5d7c;--offbg:#eef1f7;
+  --shadow:0 1px 2px rgba(11,23,48,.05),0 8px 24px -14px rgba(11,23,48,.18);
+}
+@media (prefers-color-scheme:light){:root:not([data-theme=dark]){
+  --bg:#f3f5fa;--bg2:#eaeef6;--panel:#ffffff;--panel2:#f7f9fd;--line:#e2e7f1;--line2:#cfd7e6;
+  --ink:#0b1730;--ink2:#3d4a66;--mute:#6b7896;--blue:#1c74f0;--blue2:#1462d1;--blueBg:rgba(28,116,240,.09);
+  --okc:#13804a;--okbg:#e2f6ea;--warnc:#8a5a00;--warnbg:#fff3d4;--errc:#b3261e;--errbg:#fde8e6;--offc:#4f5d7c;--offbg:#eef1f7;
+  --shadow:0 1px 2px rgba(11,23,48,.05),0 8px 24px -14px rgba(11,23,48,.18);
+}}
 *{box-sizing:border-box}
-body{margin:0;font:15px/1.45 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+html,body{height:100%}
+body{margin:0;font:14.5px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;font-feature-settings:"cv11","ss01"}
 button,input,select{font:inherit;color:inherit}
-a{color:var(--blue2)}
+a{color:var(--blue2);text-decoration:none}a:hover{text-decoration:underline}
 .hidden{display:none!important}
-header{background:var(--navy);color:#fff;padding:14px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.14em;font-size:14px}
-.brand svg{display:block}
-.dev{font-size:13px;color:#b9c6e4;display:flex;align-items:center;gap:8px}
-.dot{width:8px;height:8px;border-radius:50%;background:#7a8aab;display:inline-block}
-.dot.on{background:var(--avail)}.dot.stale{background:var(--away)}
-header .sp{flex:1}
-header button{background:transparent;border:1px solid #33456e;color:#dfe7f8;border-radius:8px;padding:6px 12px;cursor:pointer}
-nav{display:flex;gap:4px;padding:0 20px;background:#fff;border-bottom:1px solid var(--line);overflow-x:auto}
-nav button{border:0;background:none;padding:13px 14px;cursor:pointer;color:var(--muted);border-bottom:2px solid transparent;font-weight:600;white-space:nowrap}
-nav button.sel{color:var(--ink);border-bottom-color:var(--blue)}
-main{max-width:920px;margin:0 auto;padding:22px 18px 80px}
-h2{font-size:20px;margin:0 0 4px}
-.sub{color:var(--muted);margin:0 0 18px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
-.card h3{margin:0 0 4px;font-size:16px}
-.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-@media (max-width:720px){.grid2{grid-template-columns:1fr}}
-.btn{border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px 14px;cursor:pointer;font-weight:600}
-.btn:hover{border-color:#c4cee3}
+.num{font-variant-numeric:tabular-nums}
+code,.mono{font-family:ui-monospace,SFMono-Regular,"Cascadia Mono",Consolas,monospace;font-size:12.5px}
+::selection{background:var(--blue);color:#fff}
+
+/* ---------- shell */
+.shell{display:grid;grid-template-columns:var(--side) 1fr;min-height:100vh}
+.side{position:sticky;top:0;height:100vh;padding:18px 12px;border-right:1px solid var(--line);background:var(--bg2);display:flex;flex-direction:column;gap:4px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:750;letter-spacing:.16em;font-size:12.5px;padding:4px 10px 18px}
+.brand small{display:block;letter-spacing:.02em;font-weight:500;color:var(--mute);font-size:11.5px;margin-top:1px}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav button{display:flex;align-items:center;gap:11px;border:0;background:none;padding:9px 11px;border-radius:10px;cursor:pointer;color:var(--ink2);font-weight:560;text-align:left;transition:background .15s,color .15s}
+.nav button svg{width:18px;height:18px;flex:none;opacity:.8}
+.nav button:hover{background:var(--panel);color:var(--ink)}
+.nav button.sel{background:var(--blueBg);color:var(--ink)}
+.nav button.sel svg{color:var(--blue2);opacity:1}
+.nav .badge{margin-left:auto;min-width:8px;height:8px;border-radius:50%;background:var(--blue)}
+.side .foot{margin-top:auto;display:flex;flex-direction:column;gap:8px}
+.devchip{display:flex;align-items:center;gap:10px;padding:10px 11px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.devchip b{display:block;font-size:13px}
+.devchip span{font-size:12px;color:var(--mute)}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--none);flex:none;position:relative}
+.dot.on{background:var(--okc);box-shadow:0 0 0 0 var(--okc);animation:ping 2.4s infinite}
+.dot.stale{background:var(--warnc)}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(56,212,122,.55)}70%{box-shadow:0 0 0 7px rgba(56,212,122,0)}100%{box-shadow:0 0 0 0 rgba(56,212,122,0)}}
+.iconrow{display:flex;gap:6px}
+.ib{border:1px solid var(--line);background:var(--panel);border-radius:10px;height:34px;min-width:34px;padding:0 10px;display:inline-flex;align-items:center;justify-content:center;gap:7px;cursor:pointer;color:var(--ink2);font-weight:560;font-size:13px}
+.ib:hover{color:var(--ink);border-color:var(--line2)}
+.ib svg{width:16px;height:16px}
+.ib.spin svg{animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.mainwrap{min-width:0}
+.top{position:sticky;top:0;z-index:4;display:flex;align-items:center;gap:12px;padding:14px 28px;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid transparent}
+.top.scrolled{border-bottom-color:var(--line)}
+.top h1{margin:0;font-size:17px;font-weight:700;letter-spacing:-.01em}
+.top .sp{flex:1}
+.mtabs{display:none}
+main{max-width:1060px;padding:8px 28px 120px}
+.pane-sub{color:var(--mute);margin:-2px 0 18px;max-width:720px}
+
+/* ---------- cards */
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g-hero{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:var(--shadow);min-width:0}
+.card+.card,.grid+.card,.card+.grid,.grid+.grid{margin-top:16px}
+.card h3{margin:0;font-size:15px;font-weight:680;letter-spacing:-.005em;display:flex;align-items:center;gap:8px}
+.card .desc{color:var(--mute);font-size:13px;margin:4px 0 14px}
+.chead{display:flex;align-items:flex-start;gap:12px;margin-bottom:14px}
+.chead>div:first-child{flex:1;min-width:0}
+.chead .desc{margin-bottom:0}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.sep{height:1px;background:var(--line);margin:16px 0}
+.muted{color:var(--mute)}.small{font-size:13px}.tiny{font-size:12px}
+
+/* ---------- controls */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line2);background:var(--panel2);border-radius:10px;padding:8px 14px;cursor:pointer;font-weight:600;font-size:13.5px;transition:border-color .15s,background .15s,transform .05s;white-space:nowrap}
+.btn:hover{border-color:var(--mute)}
+.btn:active{transform:translateY(1px)}
 .btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}
-.btn.pri:hover{background:var(--blue2)}
-.btn.danger{color:#a3241b;border-color:#f1c9c5}
-.btn:disabled{opacity:.5;cursor:default}
-label.f{display:block;font-size:13px;color:var(--muted);margin:12px 0 5px;font-weight:600}
-input[type=text],input[type=password],input[type=time],select{width:100%;border:1px solid #cfd7e6;border-radius:9px;padding:9px 11px;background:#fff}
-input:focus,select:focus,button:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
-.now{border-radius:14px;padding:22px;color:#fff;display:flex;gap:18px;align-items:center;margin-bottom:16px;background:var(--off)}
-.now .big{font-size:30px;font-weight:800;line-height:1.1}
-.now .meta{opacity:.9;font-size:14px}
-.now.busy{background:var(--busy)}.now.away{background:var(--away);color:#2b1d00}.now.available{background:var(--avail);color:#05240f}.now.ooo{background:var(--ooo)}
-.lamp{width:54px;height:54px;border-radius:50%;background:rgba(255,255,255,.25);flex:none;box-shadow:inset 0 0 0 4px rgba(255,255,255,.35)}
-.st-btns{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-@media (max-width:560px){.st-btns{grid-template-columns:repeat(2,1fr)}}
-.st{border:0;border-radius:11px;padding:14px 8px;font-weight:700;cursor:pointer;color:#fff}
-.st.busy{background:var(--busy)}.st.away{background:var(--away);color:#2b1d00}.st.available{background:var(--avail);color:#05240f}.st.ooo{background:var(--ooo)}
-.pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700}
-.pill.ok{background:var(--okbg);color:var(--ok)}.pill.warn{background:var(--warnbg);color:var(--warn)}.pill.off{background:var(--offbg);color:var(--off)}
-.src{display:flex;gap:14px;align-items:flex-start}
-.badge{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:800;flex:none;font-size:14px}
-.src .body{flex:1;min-width:0}
-.kv{display:grid;grid-template-columns:130px 1fr;gap:6px 12px;font-size:14px;margin-top:10px}
-.kv div:nth-child(odd){color:var(--muted)}
-code,.mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:13px}
-.url{display:flex;gap:8px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:6px 6px 6px 10px;margin-top:8px}
-.url code{flex:1;overflow:auto;white-space:nowrap}
-.url .btn{padding:4px 10px;font-size:13px}
-pre{background:var(--navy);color:#dfe7f8;border-radius:10px;padding:12px;overflow:auto;font-size:12.5px;margin:8px 0 0}
-.switch{position:relative;width:44px;height:26px;flex:none}
-.switch input{opacity:0;width:0;height:0}
-.switch span{position:absolute;inset:0;background:#cfd7e6;border-radius:999px;cursor:pointer;transition:.15s}
-.switch span:before{content:"";position:absolute;width:20px;height:20px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.15s}
+.btn.pri:hover{background:var(--blue2);border-color:var(--blue2)}
+.btn.ghost{background:transparent}
+.btn.danger{color:var(--errc);border-color:color-mix(in srgb,var(--errc) 40%,transparent);background:var(--errbg)}
+.btn.sm{padding:5px 10px;font-size:12.5px;border-radius:8px}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.btn.busy{pointer-events:none;opacity:.75}
+.btn.busy:before{content:"";width:13px;height:13px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:spin .7s linear infinite}
+label.f{display:block;font-size:12.5px;color:var(--ink2);margin:14px 0 6px;font-weight:600}
+input[type=text],input[type=password],input[type=time],input[type=url],select{width:100%;border:1px solid var(--line2);border-radius:10px;padding:9px 12px;background:var(--bg2);transition:border-color .15s,box-shadow .15s}
+select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--mute) 50%),linear-gradient(135deg,var(--mute) 50%,transparent 50%);background-position:calc(100% - 17px) 55%,calc(100% - 12px) 55%;background-size:5px 5px;background-repeat:no-repeat;padding-right:32px}
+input:focus,select:focus{outline:0;border-color:var(--blue);box-shadow:0 0 0 3px var(--blueBg)}
+button:focus-visible,.nav button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+input[type=color]{width:100%;height:38px;border:1px solid var(--line2);border-radius:10px;background:var(--bg2);padding:3px;cursor:pointer}
+input[type=color]::-webkit-color-swatch-wrapper{padding:0}input[type=color]::-webkit-color-swatch{border:0;border-radius:7px}
+input[type=range]{width:100%;accent-color:var(--blue)}
+.seg{display:inline-flex;background:var(--bg2);border:1px solid var(--line2);border-radius:11px;padding:3px;gap:2px;flex-wrap:wrap}
+.seg button{border:0;background:none;padding:6px 12px;border-radius:8px;cursor:pointer;font-weight:600;font-size:13px;color:var(--ink2)}
+.seg button:hover{color:var(--ink)}
+.seg button.sel{background:var(--panel);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.25),0 0 0 1px var(--line2)}
+.seg.full{display:flex}.seg.full button{flex:1}
+.switch{position:relative;width:42px;height:24px;flex:none;display:inline-block}
+.switch input{opacity:0;width:0;height:0;position:absolute}
+.switch span{position:absolute;inset:0;background:var(--line2);border-radius:999px;cursor:pointer;transition:.2s}
+.switch span:before{content:"";position:absolute;width:18px;height:18px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s cubic-bezier(.3,1.4,.6,1);box-shadow:0 1px 3px rgba(0,0,0,.3)}
 .switch input:checked+span{background:var(--blue)}
 .switch input:checked+span:before{transform:translateX(18px)}
-.order li{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;margin-bottom:8px;background:#fff}
-.order{list-style:none;padding:0;margin:10px 0 0}
-.order .n{width:24px;height:24px;border-radius:50%;background:var(--bg);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px}
-.order .name{flex:1;font-weight:600}
-.order .btn{padding:3px 9px}
-.fixed{color:var(--muted);font-size:14px;padding:4px 2px}
+.switch input:focus-visible+span{outline:2px solid var(--blue);outline-offset:2px}
+.opt{display:flex;align-items:center;gap:14px;padding:13px 0;border-top:1px solid var(--line)}
+.opt:first-child{border-top:0;padding-top:2px}
+.opt>div{flex:1;min-width:0}
+.opt b{font-weight:600;display:block}
+.opt p{margin:1px 0 0;color:var(--mute);font-size:12.5px}
 .days{display:flex;gap:6px;flex-wrap:wrap}
-.days label{border:1px solid #cfd7e6;border-radius:8px;padding:6px 10px;cursor:pointer;user-select:none;font-weight:600;font-size:13px}
+.days label{border:1px solid var(--line2);border-radius:9px;min-width:46px;text-align:center;padding:6px 8px;cursor:pointer;user-select:none;font-weight:600;font-size:12.5px;color:var(--ink2);transition:.15s}
 .days input{display:none}
-.days input:checked+b{color:var(--blue2)}
-.days label:has(input:checked){border-color:var(--blue);background:#eaf3ff}
-.list{font-size:14px;margin:8px 0 0;padding:0;list-style:none}
-.list li{padding:7px 0;border-top:1px solid var(--line);display:flex;gap:10px}
-.list li:first-child{border-top:0}
-.list .t{color:var(--muted);width:92px;flex:none}
-.savebar{position:fixed;left:0;right:0;bottom:0;background:var(--navy);color:#fff;padding:12px 18px;display:flex;gap:12px;align-items:center;justify-content:center;z-index:5}
-.toast{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 16px;border-radius:10px;z-index:9;font-weight:600;box-shadow:0 6px 24px rgba(11,23,48,.25)}
-.toast.err{background:#a3241b}
-.login{max-width:380px;margin:9vh auto;padding:0 18px}
-.login .card{padding:26px}
-.modal{position:fixed;inset:0;background:rgba(11,23,48,.5);display:flex;align-items:center;justify-content:center;padding:18px;z-index:8}
-.modal .card{max-width:520px;width:100%;margin:0}
-.keybox{background:var(--bg);border:1px dashed #9fb0d0;border-radius:10px;padding:12px;word-break:break-all;margin:10px 0}
-.muted{color:var(--muted)}
-.small{font-size:13px}
-.err{color:#a3241b}
+.days label:has(input:checked){border-color:var(--blue);background:var(--blueBg);color:var(--ink)}
+.dim{opacity:.45;pointer-events:none;filter:saturate(.6)}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:2px 9px;font-size:11.5px;font-weight:650;white-space:nowrap}
+.pill:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.pill.ok{background:var(--okbg);color:var(--okc)}.pill.warn{background:var(--warnbg);color:var(--warnc)}.pill.off{background:var(--offbg);color:var(--offc)}.pill.err{background:var(--errbg);color:var(--errc)}
+.pill.plain:before{display:none}
+kbd{font-family:inherit;font-size:10.5px;font-weight:700;border:1px solid currentColor;border-bottom-width:2px;border-radius:5px;padding:0 4px;opacity:.55}
+
+/* ---------- hero */
+.hero{position:relative;overflow:hidden;padding:26px;display:flex;gap:24px;align-items:center;min-height:190px}
+.hero:before{content:"";position:absolute;inset:-40%;background:radial-gradient(closest-side,color-mix(in srgb,var(--lamp) 34%,transparent),transparent 70%);transform:translate(-28%,-6%);transition:background .6s;pointer-events:none}
+.lampwrap{position:relative;flex:none;width:112px;height:112px}
+.lamp{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 34% 30%,color-mix(in srgb,#fff 55%,var(--lamp)) 0,var(--lamp) 38%,color-mix(in srgb,#000 35%,var(--lamp)) 100%);box-shadow:0 0 0 6px color-mix(in srgb,var(--lamp) 18%,transparent),0 0 46px 6px color-mix(in srgb,var(--lamp) 55%,transparent);transition:background .6s,box-shadow .6s}
+.lamp.breathe{animation:breathe 3.2s ease-in-out infinite}
+.lamp.idle{box-shadow:0 0 0 6px color-mix(in srgb,var(--lamp) 12%,transparent)}
+@keyframes breathe{50%{box-shadow:0 0 0 9px color-mix(in srgb,var(--lamp) 14%,transparent),0 0 70px 14px color-mix(in srgb,var(--lamp) 62%,transparent)}}
+.hero .txt{position:relative;min-width:0;flex:1}
+.eyebrow{font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.hero .word{font-size:40px;line-height:1.05;font-weight:780;letter-spacing:-.025em;margin:6px 0 8px}
+.hero .meta{color:var(--ink2);display:flex;gap:6px 14px;flex-wrap:wrap;font-size:13.5px}
+.hero .meta span{display:inline-flex;align-items:center;gap:6px}
+.hero .note{margin-top:10px;display:inline-block;background:color-mix(in srgb,var(--lamp) 16%,transparent);border:1px solid color-mix(in srgb,var(--lamp) 32%,transparent);padding:4px 11px;border-radius:999px;font-weight:600;font-size:13px}
+.mtg{display:flex;flex-direction:column;gap:10px;justify-content:center}
+.mtg .t{font-size:17px;font-weight:680;line-height:1.3;word-break:break-word}
+.prog{height:6px;border-radius:99px;background:var(--line);overflow:hidden}
+.prog i{display:block;height:100%;background:var(--lamp);border-radius:99px;transition:width 1s linear}
+.big-n{font-size:30px;font-weight:760;letter-spacing:-.02em}
+
+.stgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.stb{position:relative;border:1px solid var(--line2);background:var(--panel2);border-radius:13px;padding:14px 12px 12px;cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:10px;transition:border-color .15s,transform .08s,background .15s}
+.stb:hover{border-color:var(--c);background:color-mix(in srgb,var(--c) 8%,var(--panel2))}
+.stb:active{transform:scale(.98)}
+.stb i{width:14px;height:14px;border-radius:50%;background:var(--c);box-shadow:0 0 12px var(--c)}
+.stb b{font-size:14px}
+.stb kbd{position:absolute;top:10px;right:10px}
+.stb.cur{border-color:var(--c);background:color-mix(in srgb,var(--c) 12%,var(--panel2))}
+.holdbar{display:flex;align-items:center;gap:12px;margin-top:14px;padding:11px 13px;border-radius:12px;background:var(--bg2);border:1px solid var(--line)}
+.holdbar .prog{flex:1;max-width:160px}
+
+.mini{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.mini button{border:1px solid var(--line);background:var(--panel);border-radius:13px;padding:12px 13px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:6px;box-shadow:var(--shadow)}
+.mini button:hover{border-color:var(--line2)}
+.mini b{font-size:13px}
+
+.tl{list-style:none;margin:0;padding:0;position:relative}
+.tl li{display:grid;grid-template-columns:78px 14px 1fr;gap:10px;align-items:start;padding:7px 0}
+.tl .tm{color:var(--mute);font-size:12.5px;text-align:right;padding-top:1px}
+.tl .nd{width:10px;height:10px;border-radius:50%;margin-top:5px;border:2px solid var(--line2);background:var(--panel)}
+.tl li.now .nd{border-color:var(--lamp);background:var(--lamp);box-shadow:0 0 10px var(--lamp)}
+.tl li.past{opacity:.5}
+.tl .ti{font-weight:600;font-size:13.5px;word-break:break-word}
+.tl .sb{color:var(--mute);font-size:12px}
+.empty{color:var(--mute);font-size:13px;padding:18px;text-align:center;border:1px dashed var(--line2);border-radius:12px}
+
+/* ---------- sources */
+.src{display:flex;gap:16px;align-items:flex-start}
+.sic{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:800;flex:none;font-size:14px}
+.src .body{flex:1;min-width:0}
+.kv{display:grid;grid-template-columns:140px 1fr;gap:8px 14px;font-size:13.5px}
+.kv>div:nth-child(odd){color:var(--mute)}
+.kv>div{min-width:0;overflow-wrap:anywhere}
+.url{display:flex;gap:8px;align-items:center;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:5px 5px 5px 12px;margin-top:12px}
+.url code{flex:1;overflow:auto;white-space:nowrap;scrollbar-width:none;color:var(--ink2)}
+details summary{cursor:pointer;color:var(--mute);font-size:12.5px;margin-top:10px;list-style:none;display:inline-flex;align-items:center;gap:6px}
+details summary::-webkit-details-marker{display:none}
+details summary:before{content:"›";display:inline-block;transition:transform .15s;font-size:15px}
+details[open] summary:before{transform:rotate(90deg)}
+pre{background:#060a14;color:#cfe0ff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;overflow:auto;font-size:12px;margin:8px 0 0;line-height:1.55}
+
+/* ---------- rules */
+.ladder{list-style:none;margin:0;padding:0;counter-reset:l}
+.ladder li{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px;background:var(--panel2);counter-increment:l}
+.ladder li:before{content:counter(l);width:24px;height:24px;border-radius:50%;background:var(--bg2);border:1px solid var(--line2);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;flex:none}
+.ladder li.fixed{background:transparent;border-style:dashed;color:var(--ink2)}
+.ladder li .nm{flex:1;font-weight:600;min-width:0}
+.ladder li.fixed .nm{font-weight:500}
+.ladder li[draggable=true]{cursor:grab}
+.ladder li.drag{opacity:.4}
+.ladder li.over{border-color:var(--blue)}
+.ladder .grip{color:var(--mute);letter-spacing:-2px;font-weight:800}
+
+/* ---------- device */
+.lamps{display:flex;gap:18px;justify-content:center;padding:16px;border-radius:14px;background:#05070d;border:1px solid var(--line)}
+.lamps i{width:38px;height:38px;border-radius:50%;transition:.25s}
+.shows{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.shows button{border:1px solid var(--line2);background:var(--panel2);border-radius:12px;padding:12px;cursor:pointer;text-align:left;font-weight:600;font-size:13px;display:flex;align-items:center;gap:9px}
+.shows button:hover{border-color:var(--blue)}
+.shows button span{font-size:18px}
+
+/* ---------- software */
+.ver{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.ver .v{font-size:28px;font-weight:760;letter-spacing:-.02em}
+.ver .arrow{color:var(--mute);font-size:20px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.stat{border:1px solid var(--line);background:var(--panel2);border-radius:13px;padding:12px 14px}
+.stat .l{font-size:11.5px;color:var(--mute);font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+.stat .n{font-size:18px;font-weight:700;margin-top:3px;display:flex;align-items:center;gap:8px}
+.bars{display:inline-flex;gap:2px;align-items:flex-end;height:14px}
+.bars i{width:4px;background:var(--line2);border-radius:1px}
+.bars i.on{background:var(--okc)}
+.log{list-style:none;margin:0;padding:0}
+.log li{display:flex;gap:12px;padding:9px 0;border-top:1px solid var(--line);font-size:13.5px}
+.log li:first-child{border-top:0}
+.log .t{color:var(--mute);width:84px;flex:none;font-size:12.5px;padding-top:1px}
+.log .x{flex:1;min-width:0;overflow-wrap:anywhere}
+
+.keybox{background:var(--bg2);border:1px dashed var(--line2);border-radius:10px;padding:12px;word-break:break-all;margin:12px 0}
+.danger-zone{border-color:color-mix(in srgb,var(--errc) 30%,var(--line))}
+
+/* ---------- overlays */
+.savebar{position:fixed;left:50%;bottom:22px;transform:translate(-50%,0);background:var(--panel);border:1px solid var(--line2);color:var(--ink);padding:8px 8px 8px 18px;border-radius:14px;display:flex;gap:10px;align-items:center;z-index:6;box-shadow:0 18px 50px -10px rgba(0,0,0,.55);animation:rise .22s cubic-bezier(.2,1.2,.5,1)}
+.savebar span{font-weight:600;font-size:13.5px;margin-right:6px;display:flex;align-items:center;gap:8px}
+.savebar span:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--warnc)}
+@keyframes rise{from{transform:translate(-50%,20px);opacity:0}}
+.toasts{position:fixed;top:16px;right:16px;display:flex;flex-direction:column;gap:8px;z-index:9;pointer-events:none}
+.toast{background:var(--panel);border:1px solid var(--line2);color:var(--ink);padding:10px 14px 10px 12px;border-radius:12px;font-weight:560;font-size:13.5px;box-shadow:0 12px 34px -10px rgba(0,0,0,.5);display:flex;align-items:center;gap:10px;max-width:380px;animation:tin .25s cubic-bezier(.2,1.2,.5,1);pointer-events:auto}
+.toast:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--okc);flex:none}
+.toast.err:before{background:var(--errc)}
+.toast.out{opacity:0;transform:translateX(12px);transition:.25s}
+@keyframes tin{from{opacity:0;transform:translateX(16px)}}
+.modal{position:fixed;inset:0;background:rgba(3,6,14,.62);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:18px;z-index:8;animation:fade .15s}
+@keyframes fade{from{opacity:0}}
+.modal .card{max-width:500px;width:100%;margin:0;animation:rise2 .2s cubic-bezier(.2,1.2,.5,1)}
+@keyframes rise2{from{transform:translateY(12px);opacity:0}}
+.banner{display:flex;gap:10px;align-items:center;padding:10px 14px;border-radius:12px;background:var(--warnbg);color:var(--warnc);font-weight:600;font-size:13px;margin-bottom:16px}
+
+/* ---------- login */
+.login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:18px;background:radial-gradient(60% 50% at 50% 0%,var(--blueBg),transparent)}
+.login .card{width:100%;max-width:380px;padding:30px}
+.login h2{margin:18px 0 4px;font-size:22px;letter-spacing:-.02em}
+.err{color:var(--errc)}
+
+.skel{background:linear-gradient(90deg,var(--line) 0,var(--line2) 50%,var(--line) 100%);background-size:200% 100%;animation:sk 1.2s infinite;border-radius:8px;color:transparent!important}
+@keyframes sk{to{background-position:-200% 0}}
+.pane{animation:pin .25s ease}
+@keyframes pin{from{transform:translateY(4px)}}
+
+#holdSeg button{padding:6px 10px}
+@media (max-width:1180px){#holdRow{grid-template-columns:1fr!important}}
+@media (max-width:980px){.g-hero{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:820px){
+  .shell{grid-template-columns:1fr}
+  .side{display:none}
+  .top{padding:12px 16px;flex-wrap:wrap}
+  .mtabs{display:flex;gap:4px;overflow-x:auto;width:100%;scrollbar-width:none;margin:2px -4px 0;padding:0 4px}
+  .mtabs button{border:1px solid var(--line);background:var(--panel);border-radius:99px;padding:6px 13px;font-weight:600;font-size:13px;white-space:nowrap;color:var(--ink2);cursor:pointer}
+  .mtabs button.sel{background:var(--blue);border-color:var(--blue);color:#fff}
+  main{padding:8px 14px 120px}
+  .g2,.g3{grid-template-columns:1fr}
+  .stgrid,.mini{grid-template-columns:repeat(2,1fr)}
+  .hero{flex-direction:column;align-items:flex-start;padding:22px}
+  .hero .word{font-size:34px}
+  .lampwrap{width:84px;height:84px}
+  .kv{grid-template-columns:110px 1fr}
+  .toasts{left:16px;right:16px;top:auto;bottom:90px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-status" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5" fill="currentColor"/></symbol>
+  <symbol id="i-sources" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3v4M15 3v4M7 7h10v4a5 5 0 0 1-10 0V7zM12 16v5"/></symbol>
+  <symbol id="i-rules" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></symbol>
+  <symbol id="i-knock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 21V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17M3 21h18"/><circle cx="14.5" cy="12.5" r="1" fill="currentColor"/></symbol>
+  <symbol id="i-device" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></symbol>
+  <symbol id="i-software" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></symbol>
+  <symbol id="i-setup" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M15 8l2 2"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></symbol>
+  <symbol id="i-theme" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l5-5-5-5M15 12H3"/></symbol>
+  <symbol id="i-logo" viewBox="0 0 22 22"><g fill="#3b8bff"><circle cx="11" cy="4" r="2"/><circle cx="11" cy="9" r="2"/><circle cx="6" cy="14" r="2"/><circle cx="11" cy="14" r="2"/><circle cx="16" cy="14" r="2"/></g><g fill="#7f9cd6"><circle cx="2" cy="19" r="1.6"/><circle cx="6.5" cy="19" r="1.6"/><circle cx="11" cy="19" r="1.6"/><circle cx="15.5" cy="19" r="1.6"/><circle cx="20" cy="19" r="1.6"/></g></symbol>
+</svg>
+
+<!-- ============================================================ LOGIN -->
 <div id="login" class="login hidden">
   <div class="card">
-    <div class="brand" style="color:var(--navy);margin-bottom:14px"><span id="logo1"></span>ZIRWOS INDICATE</div>
-    <h2>Sign in</h2>
-    <p class="sub">Use the app password you chose for this relay.</p>
+    <div class="brand" style="padding:0"><svg width="26" height="26"><use href="#i-logo"/></svg><div>ZIRWOS INDICATE<small>Relay control</small></div></div>
+    <h2>Welcome back</h2>
+    <p class="muted small" style="margin:0 0 6px">Sign in with the app password you chose for this relay.</p>
     <form id="loginForm">
       <label class="f" for="pw">Password</label>
       <input id="pw" type="password" autocomplete="current-password" required>
-      <p id="loginErr" class="err small"></p>
-      <button class="btn pri" style="width:100%">Sign in</button>
+      <p id="loginErr" class="err small" style="min-height:20px;margin:8px 0"></p>
+      <button class="btn pri" id="loginBtn" style="width:100%;padding:10px">Sign in</button>
     </form>
   </div>
 </div>
 
-<div id="app" class="hidden">
-  <header>
-    <div class="brand"><span id="logo2"></span>INDICATE</div>
-    <div class="dev"><span id="devDot" class="dot"></span><span id="devLine">…</span></div>
-    <div class="sp"></div>
-    <button id="refreshBtn" title="Refresh">Refresh</button>
-    <button id="logoutBtn">Sign out</button>
-  </header>
-  <nav id="tabs">
-    <button data-tab="status" class="sel">Status</button>
-    <button data-tab="sources">Sources</button>
-    <button data-tab="rules">Rules</button>
-    <button data-tab="device">Device</button>
-  </nav>
-  <main>
-    <!-- STATUS -->
-    <section data-pane="status">
-      <div id="nowCard" class="now"><div class="lamp"></div><div><div class="big" id="nowWord">…</div><div class="meta" id="nowMeta"></div></div></div>
-      <div class="card">
-        <h3>Set your status</h3>
-        <p class="muted small" style="margin:0 0 12px">Overrides every source until the hold ends, then the light goes back to automatic.</p>
-        <div class="st-btns">
-          <button class="st busy" data-st="busy">Busy</button>
-          <button class="st away" data-st="away">Away</button>
-          <button class="st available" data-st="available">Available</button>
-          <button class="st ooo" data-st="ooo">Out of office</button>
-        </div>
-        <div class="grid2" style="margin-top:4px">
-          <div><label class="f" for="holdSel">Hold for</label>
-            <select id="holdSel"><option value="30">30 minutes</option><option value="60">1 hour</option><option value="120">2 hours</option><option value="240">4 hours</option><option value="480">8 hours</option><option value="720">12 hours</option><option value="1440">1 day</option><option value="2880">2 days</option><option value="4320">3 days</option><option value="10080">1 week</option><option value="20160">2 weeks</option></select></div>
-          <div><label class="f" for="noteIn">Note (shows under Away or Out of office)</label><input id="noteIn" type="text" maxlength="40" placeholder="Back at 2 pm"></div>
-        </div>
-        <div class="row" style="margin-top:14px"><button class="btn" id="clearBtn">Back to automatic</button><span id="holdInfo" class="muted small"></span></div>
+<!-- ============================================================ APP -->
+<div id="app" class="shell hidden">
+  <aside class="side">
+    <div class="brand"><svg width="24" height="24"><use href="#i-logo"/></svg><div>INDICATE<small>Zirwos relay</small></div></div>
+    <nav class="nav" id="nav"></nav>
+    <div class="foot">
+      <div class="devchip"><span class="dot" id="devDot"></span><div style="min-width:0"><b id="devName">…</b><span id="devLine">Connecting…</span></div></div>
+      <div class="iconrow">
+        <button class="ib" id="themeBtn" title="Theme: follow system"><svg><use href="#i-theme"/></svg><span id="themeLbl">Auto</span></button>
+        <button class="ib" id="logoutBtn" title="Sign out" style="margin-left:auto"><svg><use href="#i-out"/></svg></button>
       </div>
-      <div class="grid2">
-        <div class="card"><h3>Meetings</h3><ul class="list" id="mtgList"></ul></div>
-        <div class="card"><h3>Try it</h3><p class="muted small" style="margin:0 0 10px">Sends a notification card to the screen within about 10 seconds.</p>
-          <input id="testText" type="text" maxlength="80" value="Hello from the web app">
-          <div class="row" style="margin-top:10px"><button class="btn" id="testBtn">Send test notification</button></div></div>
-      </div>
-    </section>
+    </div>
+  </aside>
 
-    <!-- SOURCES -->
-    <section data-pane="sources" class="hidden">
-      <h2>Sources</h2>
-      <p class="sub">Everything that can change your light. Each source pushes to your relay; a source that goes quiet is ignored rather than trusted. Turn one off here and the light stops listening to it at once.</p>
-      <div id="srcList"></div>
-      <div class="card">
-        <h3>Your keys</h3>
-        <p class="muted small" style="margin:4px 0 0">Sources send the <b>ingest key</b> in the <code>x-zirwos-key</code> header (or <code>?key=</code>). The relay only keeps a fingerprint of each key, so it can't show them again: they're in <span class="mono">SECRETS-do-not-share.json</span> on your PC and on the device under Menu → Secrets. Replace them on the Device tab.</p>
-      </div>
-    </section>
+  <div class="mainwrap">
+    <header class="top" id="top">
+      <h1 id="paneTitle">Overview</h1>
+      <span class="pill off" id="topPill" style="display:none"></span>
+      <div class="sp"></div>
+      <span class="muted tiny num" id="syncLbl"></span>
+      <button class="ib" id="refreshBtn" title="Refresh (R)"><svg><use href="#i-refresh"/></svg></button>
+      <div class="mtabs" id="mtabs"></div>
+    </header>
 
-    <!-- RULES -->
-    <section data-pane="rules" class="hidden">
-      <h2>Rules</h2>
-      <p class="sub">How the relay turns your sources into one colour.</p>
-      <div class="card">
-        <h3>Who wins</h3>
-        <p class="muted small" style="margin:0">When sources disagree, the higher one sets the light.</p>
-        <div class="fixed">1. A status you set here or from a webhook, while it holds</div>
-        <div class="fixed">2. Out of office from Teams or your calendar</div>
-        <div class="fixed" id="hoursRank">3. Outside work hours</div>
-        <ol class="order" id="orderList"></ol>
-      </div>
-      <div class="card">
-        <h3>Teams and calendar</h3>
-        <div class="grid2">
-          <div><label class="f" for="rAway">Teams Away or Be right back shows as</label>
-            <select id="rAway"><option value="away">Away (yellow)</option><option value="available">Available (green)</option></select></div>
-          <div><label class="f" for="rOffline">When Teams says Offline</label>
-            <select id="rOffline"><option value="calendar">Follow the calendar</option><option value="away">Show Away</option></select></div>
-          <div><label class="f" for="rTent">Tentative meetings count as</label>
-            <select id="rTent"><option value="busy">Busy</option><option value="free">Free</option></select></div>
-          <div><label class="f" for="rHold">A webhook status holds for</label>
-            <select id="rHold"><option value="15">15 minutes</option><option value="30">30 minutes</option><option value="60">1 hour</option><option value="120">2 hours</option><option value="240">4 hours</option></select></div>
-        </div>
-      </div>
-      <div class="card">
-        <div class="row"><div style="flex:1"><h3>Work hours</h3><p class="muted small" style="margin:0">Outside these hours the light shows a fixed status instead of following Teams, Slack or the calendar. This is separate from the Indicate's own office hours (lamps off, screensaver), which are on the Device tab.</p></div>
-          <label class="switch"><input type="checkbox" id="wOn"><span></span></label></div>
-        <div id="wBox">
-          <label class="f">Days</label>
-          <div class="days" id="wDays"></div>
-          <div class="grid2">
-            <div><label class="f" for="wStart">Start</label><input type="time" id="wStart"></div>
-            <div><label class="f" for="wEnd">End</label><input type="time" id="wEnd"></div>
-            <div><label class="f" for="wOut">Outside work hours show</label>
-              <select id="wOut"><option value="away">Away</option><option value="ooo">Out of office</option><option value="available">Available</option></select></div>
-            <div><label class="f" for="wNote">Note</label><input type="text" id="wNote" maxlength="30"></div>
+    <main>
+      <div id="offBanner" class="banner hidden"></div>
+
+      <!-- ===================== OVERVIEW -->
+      <section data-pane="overview" class="pane">
+        <div class="grid g-hero">
+          <div class="card hero" id="hero">
+            <div class="lampwrap"><div class="lamp idle" id="lamp"></div></div>
+            <div class="txt">
+              <div class="eyebrow" id="heroEyebrow">The light shows</div>
+              <div class="word" id="nowWord"><span class="skel">Loading</span></div>
+              <div class="meta" id="nowMeta"></div>
+              <div id="nowNote"></div>
+            </div>
           </div>
-          <p class="muted small">Uses the time zone on the Device tab.</p>
+          <div class="card mtg" id="mtgCard"></div>
         </div>
-      </div>
-    </section>
 
-    <!-- DEVICE -->
-    <section data-pane="device" class="hidden">
-      <h2>Device</h2>
-      <p class="sub">Your name and time zone reach the screen within a minute. Wi-Fi is set on the device (Menu → Wi-Fi) or over USB with <span class="mono">indicate-setup.ps1</span>.</p>
-      <div class="card">
-        <div class="grid2">
-          <div><label class="f" for="dOwner">Your name (on the Knock screen)</label><input type="text" id="dOwner" maxlength="23"></div>
-          <div><label class="f" for="dTz">Time zone</label><select id="dTz"></select></div>
+        <div class="card">
+          <div class="chead"><div><h3>Set your status</h3><p class="desc">Overrides every source until the hold ends, then the light goes back to automatic.</p></div></div>
+          <div class="stgrid" id="stGrid"></div>
+          <div class="grid" style="grid-template-columns:auto minmax(0,1fr);gap:0 16px;align-items:end;margin-top:4px" id="holdRow">
+            <div><label class="f">Hold for</label><div class="seg" id="holdSeg"></div></div>
+            <div><label class="f" for="noteIn">Note <span class="muted" style="font-weight:500">(shows under Away or Out of office)</span></label><input id="noteIn" type="text" maxlength="40" placeholder="Back at 2 pm"></div>
+          </div>
+          <div class="holdbar"><span id="holdInfo" class="small" style="flex:1">No hold right now</span><div class="prog hidden" id="holdProg"><i></i></div><button class="btn sm" id="clearBtn">Back to automatic <kbd>0</kbd></button></div>
         </div>
-      </div>
-      <div class="card" id="cKnock">
-        <h3>Where a knock goes</h3>
-        <p class="muted small" style="margin:0 0 10px">Pick any combination. Paste each destination's address once and press Save. The relay keeps it and never shows it again. Knocks always show in the list below too.</p>
-        <div class="row"><div style="flex:1"><b>Teams message</b><p class="muted small" style="margin:0" id="kTeamsNote"></p></div><label class="switch"><input type="checkbox" id="kTeams"><span></span></label></div>
-        <div class="row kaddr" data-k="teams"><input type="text" class="kin" placeholder="Paste the Workflows address" autocomplete="off" style="flex:1"><button class="btn ksave" type="button">Save</button><button class="btn kdel hidden" type="button">Remove</button></div>
-        <div class="row" style="margin-top:12px"><div style="flex:1"><b>Slack message</b><p class="muted small" style="margin:0" id="kSlackNote"></p></div><label class="switch"><input type="checkbox" id="kSlack"><span></span></label></div>
-        <div class="row kaddr" data-k="slack"><input type="text" class="kin" placeholder="https://hooks.slack.com/services/..." autocomplete="off" style="flex:1"><button class="btn ksave" type="button">Save</button><button class="btn kdel hidden" type="button">Remove</button></div>
-        <div class="row" style="margin-top:12px"><div style="flex:1"><b>Phone notification (ntfy)</b><p class="muted small" style="margin:0" id="kPhoneNote"></p></div><label class="switch"><input type="checkbox" id="kPhone"><span></span></label></div>
-        <div class="row kaddr" data-k="phone"><input type="text" class="kin" placeholder="https://ntfy.sh/your-private-topic" autocomplete="off" style="flex:1"><button class="btn ksave" type="button">Save</button><button class="btn kdel hidden" type="button">Remove</button></div>
-        <p style="margin:12px 0 0"><button class="btn" id="knockBtn2" type="button">Send a test knock</button></p>
-      </div>
-      <div class="card" id="cDev">
-        <h3>On the device</h3>
-        <p class="muted small" style="margin:0 0 4px">Same options as the Indicate's Settings menu. Changes reach the screen within about 10 seconds.</p>
-        <p class="muted small" style="margin:0 0 12px" id="devNote"></p>
-        <label class="f" for="vBright">LED brightness <b id="vBrightN"></b></label>
-        <input type="range" id="vBright" min="5" max="100" step="1" style="width:100%">
-        <label class="f" style="margin-top:14px">Lamp colours</label>
-        <div class="grid2" style="grid-template-columns:repeat(3,1fr);gap:12px">
-          <div><span class="muted small">Busy (red)</span><br><input type="color" id="vcRed"></div>
-          <div><span class="muted small">Away (amber)</span><br><input type="color" id="vcAmber"></div>
-          <div><span class="muted small">Available (green)</span><br><input type="color" id="vcGreen"></div>
+
+        <div class="mini" id="miniSrc" style="margin-top:16px"></div>
+
+        <div class="grid g2">
+          <div class="card"><div class="chead"><div><h3>Today</h3><p class="desc" id="agendaSub">From your Outlook calendar</p></div></div><ul class="tl" id="agenda"></ul></div>
+          <div class="card">
+            <div class="chead"><div><h3>Send to the screen</h3><p class="desc">A notification card appears on the Indicate within about 10 seconds.</p></div></div>
+            <label class="f" for="testFrom" style="margin-top:0">From</label><input id="testFrom" type="text" maxlength="24" value="Web app">
+            <label class="f" for="testText">Message</label><input id="testText" type="text" maxlength="80" value="Hello from the web app">
+            <div class="row" style="margin-top:14px"><button class="btn pri" id="testBtn">Send notification</button><span class="muted tiny" id="testCount"></span></div>
+          </div>
         </div>
-        <p style="margin:8px 0 0"><button class="btn" id="vcReset" type="button">Reset colours</button></p>
-        <div class="row" style="margin-top:16px"><div style="flex:1"><b>Office hours on the device</b><p class="muted small" style="margin:0">Inside them the status screen stays on. After them the lamps go off and the screensaver runs.</p></div>
-          <label class="switch"><input type="checkbox" id="vhOn"><span></span></label></div>
-        <div id="vhBox">
-          <div class="days" id="vhDays"></div>
-          <div class="grid2"><div><label class="f" for="vhStart">Start</label><input type="time" id="vhStart"></div><div><label class="f" for="vhEnd">End</label><input type="time" id="vhEnd"></div></div>
+      </section>
+
+      <!-- ===================== SOURCES -->
+      <section data-pane="sources" class="pane hidden">
+        <p class="pane-sub">Everything that can change your light. Each source pushes to the relay; one that goes quiet is ignored rather than trusted. Switch a source off and the light stops listening to it at once (press Save).</p>
+        <div id="srcList"></div>
+        <div class="card">
+          <h3>Keys for these addresses</h3>
+          <p class="desc" style="margin-bottom:0">Sources send the <b>ingest key</b> in the <code>x-zirwos-key</code> header (or <code>?key=</code>). The relay keeps only a fingerprint of each key, so it can't show them again. They're in <span class="mono">SECRETS-do-not-share.json</span> on your PC and on the device under Menu → Secrets.</p>
         </div>
-        <div class="row" style="margin-top:16px"><div style="flex:1"><b>Rotate the screensaver</b><p class="muted small" style="margin:0">Logo, clock and weather when offline or after office hours.</p></div>
-          <label class="switch"><input type="checkbox" id="vRot"><span></span></label></div>
-        <div class="row" style="margin-top:12px"><div style="flex:1"><b>Visitor lock</b><p class="muted small" style="margin:0">On: a tap only shows "Hold to change status".</p></div>
-          <label class="switch"><input type="checkbox" id="vLock"><span></span></label></div>
-        <div class="row" style="margin-top:12px"><div style="flex:1"><b>Holiday light shows</b><p class="muted small" style="margin:0">Needs firmware 2.1.0.</p></div>
-          <label class="switch"><input type="checkbox" id="vFx"><span></span></label></div>
-        <div class="row" style="margin-top:12px"><div style="flex:1"><b>Show meeting titles</b><p class="muted small" style="margin:0">Off hides meeting names on the screen.</p></div>
-          <label class="switch"><input type="checkbox" id="vTitles"><span></span></label></div>
-      </div>
-      <div class="card">
-        <h3>Light shows</h3>
-        <p class="muted small" style="margin:0 0 10px">Play one on the Indicate now. On holidays it also plays by itself for a few seconds every 5 minutes while you're Available.</p>
-        <div class="row"><select id="fxSel" style="width:auto;flex:1"><option value="all">All of them</option><option value="christmas">Christmas</option><option value="halloween">Halloween</option><option value="july4">Fourth of July</option><option value="newyear">New Year</option><option value="valentine">Valentine's Day</option><option value="stpatrick">St Patrick's Day</option><option value="easter">Easter</option><option value="thanksgiving">Thanksgiving</option><option value="rainbow">Rainbow</option></select><button class="btn" id="fxBtn" type="button">Play</button></div>
-      </div>
-      <div class="card">
-        <h3>Software</h3>
-        <p class="muted small" style="margin:0 0 10px" id="fwLine">â€¦</p>
-        <div class="row"><button class="btn pri" id="updBtn" type="button" disabled>Install update</button><button class="btn" id="rebootBtn" type="button">Restart the Indicate</button></div>
-      </div>
-      <div class="grid2">
-        <div class="card"><h3>Health</h3><div class="kv" id="health"></div></div>
-        <div class="card"><h3>From the device</h3><ul class="list" id="evList"></ul></div>
-      </div>
-      <div class="card">
-        <h3>Replace keys</h3>
-        <p class="muted small" style="margin:4px 0 12px">Use this if a key may have leaked. The old key stops working at once and the new one is shown one time only.</p>
-        <div class="kv" id="keyAges" style="margin-bottom:12px"></div>
-        <div class="row">
-          <button class="btn danger" data-rotate="ingest">New ingest key</button>
-          <button class="btn danger" data-rotate="device">New device key</button>
+      </section>
+
+      <!-- ===================== RULES -->
+      <section data-pane="rules" class="pane hidden">
+        <p class="pane-sub">How the relay turns your sources into one colour.</p>
+        <div class="grid g2">
+          <div class="card">
+            <div class="chead"><div><h3>Who wins</h3><p class="desc">When sources disagree, the higher one sets the light. Drag or use the arrows to reorder the last three.</p></div></div>
+            <ol class="ladder" id="ladder"></ol>
+          </div>
+          <div class="card">
+            <div class="chead"><div><h3>Teams and calendar</h3><p class="desc">Fine-tune how presence and meetings translate.</p></div></div>
+            <label class="f" style="margin-top:0">Teams Away or Be right back shows as</label>
+            <div class="seg full" data-seg="teamsAway"><button data-v="away">Away</button><button data-v="available">Available</button></div>
+            <label class="f">When Teams says Offline</label>
+            <div class="seg full" data-seg="teamsOffline"><button data-v="calendar">Follow the calendar</button><button data-v="away">Show Away</button></div>
+            <label class="f">Tentative meetings count as</label>
+            <div class="seg full" data-seg="tentative"><button data-v="busy">Busy</button><button data-v="free">Free</button></div>
+            <label class="f">A webhook status holds for</label>
+            <div class="seg full" data-seg="holdMinutes" data-num="1"><button data-v="15">15 min</button><button data-v="30">30 min</button><button data-v="60">1 h</button><button data-v="120">2 h</button><button data-v="240">4 h</button></div>
+          </div>
         </div>
-      </div>
-      <div class="card">
-        <h3>Other ways to set it up</h3>
-        <p class="muted small" style="margin:4px 0 0">These keep working whether or not the relay is reachable:</p>
-        <ul class="small" style="margin:8px 0 0;padding-left:18px">
-          <li><b>On the device:</b> Menu → Wi-Fi, Menu → Secrets (PIN), Menu → Visitor lock. Hold the colour to pick a status.</li>
-          <li><b>Over USB:</b> <span class="mono">indicate-setup.ps1</span> in <span class="mono">zirwos\indicate-relay</span> sets Wi-Fi, the relay address and keys. Any one-line JSON command from PROTOCOL.md also works over USB serial.</li>
-          <li><b>Bluetooth:</b> hold anywhere for 3 s to open setup and pair with the code on screen.</li>
-        </ul>
-      </div>
-    </section>
-  </main>
+        <div class="card">
+          <div class="chead"><div><h3>Work hours</h3><p class="desc">Outside these hours the light shows a fixed status instead of following Teams, Slack or the calendar. Separate from the Indicate's own office hours (lamps off, screensaver) on the Device page.</p></div><label class="switch"><input type="checkbox" id="wOn"><span></span></label></div>
+          <div id="wBox">
+            <label class="f" style="margin-top:0">Days</label>
+            <div class="days" id="wDays"></div>
+            <div class="grid g3" style="gap:12px">
+              <div><label class="f" for="wStart">Start</label><input type="time" id="wStart"></div>
+              <div><label class="f" for="wEnd">End</label><input type="time" id="wEnd"></div>
+              <div><label class="f" for="wNote">Note</label><input type="text" id="wNote" maxlength="30"></div>
+            </div>
+            <label class="f">Outside work hours show</label>
+            <div class="seg" data-seg="work.outside"><button data-v="away">Away</button><button data-v="ooo">Out of office</button><button data-v="available">Available</button></div>
+            <p class="muted tiny" style="margin:12px 0 0">Uses the time zone on the Device page.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== KNOCK -->
+      <section data-pane="knock" class="pane hidden">
+        <p class="pane-sub">When a visitor taps Knock on the screen, the relay forwards it to any combination of these. Paste each address once and press Save; the relay keeps it and never shows it again. Failed deliveries are retried after 30 s, 2, 5 and 15 minutes.</p>
+        <div class="card" id="knockCard"></div>
+        <div class="grid g2">
+          <div class="card">
+            <div class="chead"><div><h3>Test it</h3><p class="desc">Sends a test knock to every destination that is switched on and saved.</p></div></div>
+            <button class="btn pri" id="knockTest">Send a test knock</button>
+          </div>
+          <div class="card"><div class="chead"><div><h3>Recent knocks</h3><p class="desc">With what happened to each delivery.</p></div></div><ul class="log" id="knockLog"></ul></div>
+        </div>
+      </section>
+
+      <!-- ===================== DEVICE -->
+      <section data-pane="device" class="pane hidden">
+        <p class="pane-sub">Your name and time zone reach the screen within a minute. Wi-Fi is set on the device (Menu → Wi-Fi) or over USB.</p>
+        <div class="card">
+          <div class="grid g2" style="gap:14px">
+            <div><label class="f" for="dOwner" style="margin-top:0">Your name (on the Knock screen)</label><input type="text" id="dOwner" maxlength="23"></div>
+            <div><label class="f" for="dTz" style="margin-top:0">Time zone</label><select id="dTz"></select></div>
+          </div>
+        </div>
+        <div class="grid g2">
+          <div class="card">
+            <div class="chead"><div><h3>Lamps</h3><p class="desc" id="devNote"></p></div></div>
+            <div class="lamps" id="lampPrev"><i></i><i></i><i></i></div>
+            <label class="f">LED brightness <b id="vBrightN" class="num"></b></label>
+            <input type="range" id="vBright" min="5" max="100" step="1">
+            <label class="f">Lamp colours</label>
+            <div class="grid g3" style="gap:10px">
+              <div><span class="muted tiny">Busy</span><input type="color" id="vcRed"></div>
+              <div><span class="muted tiny">Away</span><input type="color" id="vcAmber"></div>
+              <div><span class="muted tiny">Available</span><input type="color" id="vcGreen"></div>
+            </div>
+            <button class="btn sm ghost" id="vcReset" style="margin-top:10px">Reset colours</button>
+          </div>
+          <div class="card">
+            <div class="chead"><div><h3>Behaviour</h3><p class="desc">Same options as the Indicate's Settings menu.</p></div></div>
+            <div class="opt"><div><b>Office hours on the device</b><p>Inside them the status screen stays on. After them the lamps go off and the screensaver runs.</p></div><label class="switch"><input type="checkbox" id="vhOn"><span></span></label></div>
+            <div id="vhBox" style="padding:0 0 12px">
+              <div class="days" id="vhDays"></div>
+              <div class="grid g2" style="gap:10px"><div><label class="f" for="vhStart">Start</label><input type="time" id="vhStart"></div><div><label class="f" for="vhEnd">End</label><input type="time" id="vhEnd"></div></div>
+            </div>
+            <div class="opt"><div><b>Rotate the screensaver</b><p>Logo, clock and weather when offline or after office hours.</p></div><label class="switch"><input type="checkbox" id="vRot"><span></span></label></div>
+            <div class="opt"><div><b>Visitor lock</b><p>On: a tap only shows "Hold to change status".</p></div><label class="switch"><input type="checkbox" id="vLock"><span></span></label></div>
+            <div class="opt"><div><b>Holiday light shows</b><p>Plays briefly on holidays while you're Available.</p></div><label class="switch"><input type="checkbox" id="vFx"><span></span></label></div>
+            <div class="opt"><div><b>Show meeting titles</b><p>Off hides meeting names on the screen.</p></div><label class="switch"><input type="checkbox" id="vTitles"><span></span></label></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="chead"><div><h3>Light shows</h3><p class="desc">Play one on the Indicate now. It starts within about 10 seconds.</p></div></div>
+          <div class="shows" id="shows"></div>
+        </div>
+      </section>
+
+      <!-- ===================== SOFTWARE -->
+      <section data-pane="software" class="pane hidden">
+        <div class="card">
+          <div class="chead"><div><h3>Firmware</h3><p class="desc" id="fwLine">…</p></div></div>
+          <div class="ver" id="verRow"></div>
+          <div class="row" style="margin-top:16px"><button class="btn pri" id="updBtn" disabled>Install update</button><button class="btn" id="rebootBtn">Restart the Indicate</button></div>
+        </div>
+        <div class="stats" id="stats" style="margin-top:16px"></div>
+        <div class="grid g2">
+          <div class="card"><div class="chead"><div><h3>Health</h3></div></div><div class="kv" id="health"></div></div>
+          <div class="card"><div class="chead"><div><h3>From the device</h3><p class="desc">Knocks, taps and status changes made on the Indicate.</p></div></div><ul class="log" id="evList"></ul></div>
+        </div>
+      </section>
+
+      <!-- ===================== SETUP -->
+      <section data-pane="setup" class="pane hidden">
+        <div class="grid g2">
+          <div class="card">
+            <div class="chead"><div><h3>Other ways to set it up</h3><p class="desc">These keep working whether or not the relay is reachable.</p></div></div>
+            <div class="opt"><div><b>On the device</b><p>Menu → Wi-Fi, Menu → Secrets (PIN), Menu → Visitor lock. Hold the colour to pick a status.</p></div></div>
+            <div class="opt"><div><b>In the browser, over USB or Bluetooth</b><p>The setup page sets Wi-Fi, the relay address and keys straight on the board.</p></div><a class="btn sm" href="/setup" target="_blank" rel="noopener">Open setup</a></div>
+            <div class="opt"><div><b>From your PC</b><p><span class="mono">indicate-setup.ps1</span> in <span class="mono">zirwos\indicate-relay</span>. Any one-line JSON command from PROTOCOL.md also works over USB serial.</p></div></div>
+            <div class="opt"><div><b>Bluetooth</b><p>Hold anywhere for 3 s to open setup and pair with the code on screen.</p></div></div>
+          </div>
+          <div class="card">
+            <div class="chead"><div><h3>Shortcuts</h3><p class="desc">Work anywhere on this page when you're not typing.</p></div></div>
+            <div class="kv">
+              <div><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> <kbd>4</kbd></div><div>Busy, Away, Available, Out of office</div>
+              <div><kbd>0</kbd></div><div>Back to automatic</div>
+              <div><kbd>R</kbd></div><div>Refresh</div>
+              <div><kbd>Ctrl</kbd> <kbd>S</kbd></div><div>Save changes</div>
+              <div><kbd>G</kbd> then a letter</div><div>Go to a page (o, s, r, k, d, f, u)</div>
+            </div>
+          </div>
+        </div>
+        <div class="card danger-zone">
+          <div class="chead"><div><h3>Replace keys</h3><p class="desc">Only if a key may have leaked. The old key stops working at once and the new one is shown one time only.</p></div></div>
+          <div class="kv" id="keyAges" style="margin-bottom:14px"></div>
+          <div class="row"><button class="btn danger" data-rotate="ingest">New ingest key…</button><button class="btn danger" data-rotate="device">New device key…</button></div>
+        </div>
+      </section>
+    </main>
+  </div>
 </div>
 
-<div id="saveBar" class="savebar hidden"><span>Unsaved changes</span><button class="btn" id="discardBtn" style="background:transparent;color:#fff;border-color:#33456e">Discard</button><button class="btn pri" id="saveBtn">Save</button></div>
+<div id="saveBar" class="savebar hidden"><span>Unsaved changes</span><button class="btn ghost sm" id="discardBtn">Discard</button><button class="btn pri sm" id="saveBtn">Save <kbd style="border-color:#fff">Ctrl S</kbd></button></div>
 <div id="modal" class="modal hidden"><div class="card" id="modalBody"></div></div>
+<div class="toasts" id="toasts"></div>
 
 <script>
 (() => {
-const DEVICE = new URLSearchParams(location.search).get("d") || localStorage.getItem("zi_dev") || "indicate-01";
-const RELAY = location.origin;
-const LOGO = '<svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><g fill="#1c82ff"><circle cx="11" cy="4" r="2"/><circle cx="11" cy="9" r="2"/><circle cx="6" cy="14" r="2"/><circle cx="11" cy="14" r="2"/><circle cx="16" cy="14" r="2"/></g><g fill="#7f9cd6"><circle cx="2" cy="19" r="1.6"/><circle cx="6.5" cy="19" r="1.6"/><circle cx="11" cy="19" r="1.6"/><circle cx="15.5" cy="19" r="1.6"/><circle cx="20" cy="19" r="1.6"/></g></svg>';
+"use strict";
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const RELAY = location.origin;
 const WORD = { busy: "Busy", away: "Away", available: "Available", ooo: "Out of office" };
 const SRCNAME = { teams: "Teams presence", slack: "Slack", calendar: "Outlook calendar" };
+const ACT = { call: "In a call", meeting: "In a meeting", presenting: "Presenting", focus: "Focusing" };
 const DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-$("#logo1").innerHTML = LOGO; $("#logo2").innerHTML = LOGO;
+const DEF_COL = { red: "#ff0000", amber: "#ffa000", green: "#00ff00" };
+const PANES = [
+  ["overview", "Overview", "i-status", "o"], ["sources", "Sources", "i-sources", "s"], ["rules", "Rules", "i-rules", "r"],
+  ["knock", "Knock", "i-knock", "k"], ["device", "Device", "i-device", "d"], ["software", "Software", "i-software", "f"], ["setup", "Setup & keys", "i-setup", "u"],
+];
+const HOLDS = [[30, "30 min"], [60, "1 h"], [120, "2 h"], [240, "4 h"], [480, "8 h"], [1440, "1 day"], [4320, "3 days"], [10080, "1 week"], [20160, "2 weeks"]];
+const SHOWS = [["all", "✨", "All of them"], ["christmas", "🎄", "Christmas"], ["halloween", "🎃", "Halloween"], ["july4", "🎆", "Fourth of July"], ["newyear", "🥂", "New Year"], ["valentine", "💘", "Valentine's"], ["stpatrick", "☘️", "St Patrick's"], ["easter", "🐣", "Easter"], ["thanksgiving", "🦃", "Thanksgiving"], ["rainbow", "🌈", "Rainbow"]];
 
-let data = null, cfg = null, saved = null, timer = null;
+let DEVICE = new URLSearchParams(location.search).get("d") || localStorage.getItem("zi_dev") || "";
+let data = null, cfg = null, saved = null, timer = null, ticker = null, skew = 0, lastOk = 0, fails = 0, hold = 60, loading = false;
+const nowS = () => Math.floor(Date.now() / 1000 + skew);
 
+// ------------------------------------------------------------ helpers
 async function api(path, body) {
   const r = await fetch("/v1/app/" + path, body === undefined ? { credentials: "same-origin" } :
     { method: "POST", credentials: "same-origin", headers: { "content-type": "application/json", "x-zirwos-app": "1" }, body: JSON.stringify(body) });
@@ -318,266 +569,450 @@ async function api(path, body) {
   if (!r.ok) throw new Error(j.error || ("HTTP " + r.status));
   return j;
 }
+const dapi = (op, body) => api(`d/${encodeURIComponent(DEVICE)}/${op}`, body);
 function toast(msg, err) {
   const t = document.createElement("div"); t.className = "toast" + (err ? " err" : ""); t.textContent = msg;
-  document.body.appendChild(t); setTimeout(() => t.remove(), err ? 5000 : 2600);
+  $("#toasts").appendChild(t);
+  setTimeout(() => { t.classList.add("out"); setTimeout(() => t.remove(), 260); }, err ? 5200 : 2800);
+}
+async function act(btn, fn) {           // spinner + disabled while a request runs
+  if (btn) btn.classList.add("busy");
+  try { return await fn(); } catch (er) { if (er.message !== "signed out") toast(er.message, true); } finally { if (btn) btn.classList.remove("busy"); }
 }
 function ago(t) {
   if (!t) return "never";
-  const s = Math.max(0, Math.floor(Date.now() / 1000) - t);
-  if (s < 60) return s + " s ago"; if (s < 3600) return Math.floor(s / 60) + " min ago";
-  if (s < 86400) return Math.floor(s / 3600) + " h ago"; return Math.floor(s / 86400) + " days ago";
+  const s = Math.max(0, nowS() - t);
+  if (s < 10) return "just now"; if (s < 60) return s + " s ago"; if (s < 3600) return Math.floor(s / 60) + " min ago";
+  if (s < 86400) return Math.floor(s / 3600) + " h ago"; const d = Math.floor(s / 86400); return d + (d === 1 ? " day ago" : " days ago");
 }
 const verNum = v => String(v || 0).split(".").reduce((t, x) => t * 1000 + (parseInt(x, 10) || 0), 0);
-const dur = s => s < 3600 ? Math.floor(s / 60) + " min" : s < 86400 ? Math.floor(s / 3600) + " h " + Math.floor(s % 3600 / 60) + " min" : Math.floor(s / 86400) + " days " + Math.floor(s % 86400 / 3600) + " h";
-function hhmm(t) { return new Date(t * 1000).toLocaleTimeString([], { timeZone: cfg?.tz, hour: "numeric", minute: "2-digit" }); }
-function dayhhmm(t) { return new Date(t * 1000).toLocaleString([], { timeZone: cfg?.tz, weekday: "short", hour: "numeric", minute: "2-digit" }); }
+const dur = s => { s = Math.max(0, s); return s < 60 ? s + " s" : s < 3600 ? Math.floor(s / 60) + " min" : s < 86400 ? Math.floor(s / 3600) + " h " + Math.floor(s % 3600 / 60) + " min" : Math.floor(s / 86400) + " d " + Math.floor(s % 86400 / 3600) + " h"; };
+const tzOpt = () => { try { new Intl.DateTimeFormat("en", { timeZone: cfg?.tz }); return cfg?.tz; } catch { return undefined; } };
+const hhmm = t => new Date(t * 1000).toLocaleTimeString([], { timeZone: tzOpt(), hour: "numeric", minute: "2-digit" });
+const dayhhmm = t => new Date(t * 1000).toLocaleString([], { timeZone: tzOpt(), weekday: "short", hour: "numeric", minute: "2-digit" });
+const ymd = t => new Intl.DateTimeFormat("sv-SE", { timeZone: tzOpt(), year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(t * 1000));
+const typing = () => { const a = document.activeElement; return a && (a.isContentEditable || /^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName)); };
 
-function showLogin() { clearInterval(timer); $("#app").classList.add("hidden"); $("#saveBar").classList.add("hidden"); $("#login").classList.remove("hidden"); setTimeout(() => $("#pw").focus(), 50); }
-async function showApp() { $("#login").classList.add("hidden"); $("#app").classList.remove("hidden"); await load(); clearInterval(timer); timer = setInterval(() => load(true), 15000); }
+// ------------------------------------------------------------ theme
+const THEMES = ["auto", "dark", "light"];
+function applyTheme(t) {
+  if (t === "auto") document.documentElement.removeAttribute("data-theme"); else document.documentElement.setAttribute("data-theme", t);
+  $("#themeLbl").textContent = t[0].toUpperCase() + t.slice(1);
+  $("#themeBtn").title = "Theme: " + (t === "auto" ? "follow system" : t);
+}
+applyTheme(localStorage.getItem("zi_theme") || "auto");
+$("#themeBtn").onclick = () => { const t = THEMES[(THEMES.indexOf(localStorage.getItem("zi_theme") || "auto") + 1) % 3]; localStorage.setItem("zi_theme", t); applyTheme(t); };
 
+// ------------------------------------------------------------ navigation
+const navHtml = cls => PANES.map(([id, name, ic]) => `<button data-tab="${id}" class="${cls || ""}"><svg><use href="#${ic}"/></svg><span>${name}</span><i class="badge hidden" data-badge="${id}"></i></button>`).join("");
+$("#nav").innerHTML = navHtml();
+$("#mtabs").innerHTML = PANES.map(([id, name]) => `<button data-tab="${id}">${name}</button>`).join("");
+function go(tab) {
+  if (!PANES.some(p => p[0] === tab)) tab = "overview";
+  $$("[data-tab]").forEach(x => x.classList.toggle("sel", x.dataset.tab === tab));
+  $$("[data-pane]").forEach(p => p.classList.toggle("hidden", p.dataset.pane !== tab));
+  $("#paneTitle").textContent = PANES.find(p => p[0] === tab)[1];
+  history.replaceState(null, "", location.search + "#" + tab);
+  window.scrollTo({ top: 0 });
+}
+document.addEventListener("click", e => { const b = e.target.closest("[data-tab]"); if (b) go(b.dataset.tab); });
+window.addEventListener("hashchange", () => go(location.hash.slice(1)));
+window.addEventListener("scroll", () => $("#top").classList.toggle("scrolled", scrollY > 4), { passive: true });
+
+// ------------------------------------------------------------ session
+function showLogin() { stopTimers(); $("#app").classList.add("hidden"); $("#saveBar").classList.add("hidden"); $("#login").classList.remove("hidden"); setTimeout(() => $("#pw").focus(), 50); }
+async function showApp(me) {
+  if (!DEVICE) DEVICE = (me && me.device) || "indicate-01";
+  $("#devName").textContent = DEVICE;
+  $("#login").classList.add("hidden"); $("#app").classList.remove("hidden");
+  await load(); startTimers();
+}
 $("#loginForm").addEventListener("submit", async e => {
   e.preventDefault(); $("#loginErr").textContent = "";
-  try { await api("login", { password: $("#pw").value }); $("#pw").value = ""; await showApp(); }
-  catch (er) { $("#loginErr").textContent = er.message; }
+  const b = $("#loginBtn"); b.classList.add("busy");
+  try { await api("login", { password: $("#pw").value }); $("#pw").value = ""; await showApp(await api("me")); }
+  catch (er) { $("#loginErr").textContent = er.message; $("#pw").select(); }
+  b.classList.remove("busy");
 });
-$("#logoutBtn").onclick = async () => { try { await api("logout", {}); } catch {} showLogin(); };
+$("#logoutBtn").onclick = async () => { if (dirty() && !confirm("Sign out and lose unsaved changes?")) return; try { await api("logout", {}); } catch {} cfg = saved = null; showLogin(); };
 $("#refreshBtn").onclick = () => load();
 
-$("#tabs").addEventListener("click", e => {
-  const b = e.target.closest("button[data-tab]"); if (!b) return;
-  $$("#tabs button").forEach(x => x.classList.toggle("sel", x === b));
-  $$("[data-pane]").forEach(p => p.classList.toggle("hidden", p.dataset.pane !== b.dataset.tab));
-  history.replaceState(null, "", "#" + b.dataset.tab);
-});
+// Poll every 15 s while the page is visible; back off while the relay is unreachable; refresh on return.
+function startTimers() {
+  stopTimers();
+  const next = () => { timer = setTimeout(async () => { if (!document.hidden) await load(true); next(); }, Math.min(120000, 15000 * 2 ** Math.min(fails, 3))); };
+  next(); ticker = setInterval(tick, 1000);
+}
+function stopTimers() { clearTimeout(timer); clearInterval(ticker); }
+document.addEventListener("visibilitychange", () => { if (!document.hidden && data && nowS() - lastOk > 10) load(true); });
 
 async function load(quiet) {
+  if (loading) return; loading = true;
+  $("#refreshBtn").classList.add("spin");
   try {
-    data = await api("d/" + encodeURIComponent(DEVICE) + "/overview");
+    data = await dapi("overview");
+    skew = data.now - Date.now() / 1000; lastOk = nowS(); fails = 0;
     localStorage.setItem("zi_dev", DEVICE);
     if (!dirty()) { saved = JSON.stringify(data.cfg); cfg = structuredClone(data.cfg); renderForms(); }
-    renderLive();
-  } catch (er) { if (!quiet && er.message !== "signed out") toast(er.message, true); }
+    renderLive(); $("#offBanner").classList.add("hidden");
+  } catch (er) {
+    fails++;
+    if (er.message !== "signed out") {
+      if (!quiet) toast(er.message, true);
+      if (data) { $("#offBanner").textContent = "Can't reach the relay right now. Showing what it last said; retrying automatically."; $("#offBanner").classList.remove("hidden"); }
+    }
+  } finally { loading = false; setTimeout(() => $("#refreshBtn").classList.remove("spin"), 300); }
 }
-const dirty = () => cfg && saved && JSON.stringify(cfg) !== saved;
+const dirty = () => !!(cfg && saved && JSON.stringify(cfg) !== saved);
 function markDirty() { $("#saveBar").classList.toggle("hidden", !dirty()); }
 
-// ---------- live parts (refresh every 15 s)
+// ------------------------------------------------------------ live (every poll) and tick (every second)
+function lampColor(s) {
+  const dv = devView(), c = dv.colors || {};
+  return s === "busy" ? (c.red && c.red !== DEF_COL.red ? c.red : "var(--busy)") : s === "away" ? (c.amber && c.amber !== DEF_COL.amber ? c.amber : "var(--away)")
+    : s === "available" ? (c.green && c.green !== DEF_COL.green ? c.green : "var(--available)") : s === "ooo" ? "var(--ooo)" : "var(--none)";
+}
 function renderLive() {
   const c = data.computed || {}, lp = data.lastPoll, now = data.now;
   const online = lp && now - lp.at < 40, stale = lp && !online && now - lp.at < 600;
   $("#devDot").className = "dot" + (online ? " on" : stale ? " stale" : "");
-  $("#devLine").textContent = `${DEVICE} · ${online ? "online" : lp ? "last seen " + ago(lp.at) : "never connected"}${lp?.fw ? " · firmware " + lp.fw : ""}`;
+  $("#devLine").innerHTML = online ? `Online${lp.fw ? " · " + esc(lp.fw) : ""}` : lp ? `Last seen <span data-ago="${lp.at}">${ago(lp.at)}</span>` : "Never connected";
+  const tp = $("#topPill");
+  tp.style.display = online ? "none" : ""; tp.className = "pill " + (stale ? "warn" : "off"); tp.textContent = lp ? "Indicate offline" : "Not connected yet";
 
+  // hero
   const s = c.status;
-  $("#nowCard").className = "now " + (s || "");
-  $("#nowWord").textContent = s ? WORD[s] : "No source yet";
-  let meta = s ? "From " + ({ Hours: "work hours" }[c.src] || c.src || "?") : "Nothing has reported in. The device shows demo data until a source does.";
-  if (c.note) meta += " · " + c.note;
-  if (c.meeting) meta += ` · ${c.meeting.title} until ${hhmm(c.meeting.end)}`;
-  else if (c.next) meta += ` · Next: ${c.next.title} at ${hhmm(c.next.start)}`;
-  $("#nowMeta").textContent = meta;
-
+  document.documentElement.style.setProperty("--lamp", lampColor(s));
+  $("#lamp").className = "lamp" + (s ? (s === "busy" && c.act ? " breathe" : "") : " idle");
+  $("#nowWord").textContent = s ? (s === "busy" && c.act ? ACT[c.act] || WORD[s] : WORD[s]) : "No source yet";
+  $("#heroEyebrow").textContent = s ? (s === "busy" && c.act ? "Busy" : "The light shows") : "Waiting";
+  const meta = [];
+  if (s) meta.push(`<span>via <b>${esc({ Hours: "work hours" }[c.src] || c.src || "?")}</b></span>`);
+  else meta.push(`<span>Nothing has reported in. The device shows demo data until a source does.</span>`);
+  if (c.act_since) meta.push(`<span>for <b data-for="${c.act_since}" class="num">${dur(now - c.act_since)}</b></span>`);
+  if (c.back) meta.push(`<span>Back <b>${esc(new Date(c.back + "T12:00:00").toLocaleDateString([], { weekday: "long", month: "short", day: "numeric" }))}</b></span>`);
+  else if (c.back_at) meta.push(`<span>Back at <b>${esc(hhmm(c.back_at))}</b></span>`);
   const m = data.sources.manual;
-  $("#holdInfo").textContent = m && m.until > now ? `${WORD[m.status]} from ${m.src} holds until ${hhmm(m.until)}` : "No hold right now";
-  $("#clearBtn").disabled = !(m && m.until > now);
+  if (m && m.until > now) meta.push(`<span>held until <b>${esc(hhmm(m.until))}</b></span>`);
+  $("#nowMeta").innerHTML = meta.join("");
+  $("#nowNote").innerHTML = c.note ? `<span class="note">${esc(c.note)}</span>` : "";
 
-  const up = data.sources.calendar?.upcoming || [];
-  $("#mtgList").innerHTML = up.length ? up.map(e => `<li><span class="t">${e.allDay ? "All day" : esc(dayhhmm(e.start))}</span><span>${esc(e.title)}${e.showAs && e.showAs !== "busy" ? ` <span class="pill off">${esc(e.showAs)}</span>` : ""}</span></li>`).join("")
-    : `<li class="muted">No calendar data yet. It arrives once your Power Automate calendar flow runs.</li>`;
+  // meeting card
+  let mh;
+  if (c.meeting) {
+    mh = `<div class="eyebrow">Now${c.meeting.via ? " · " + esc(c.meeting.via) : ""}</div><div class="t">${esc(c.meeting.title)}</div>
+      ${c.meeting.with ? `<div class="muted small">with ${esc(c.meeting.with)}</div>` : ""}
+      <div class="prog"><i data-prog="${c.meeting.start},${c.meeting.end}"></i></div>
+      <div class="row small muted" style="justify-content:space-between"><span>${esc(hhmm(c.meeting.start))} – ${esc(hhmm(c.meeting.end))}</span><span><b class="num" data-left="${c.meeting.end}"></b> left</span></div>`;
+  } else if (c.next) {
+    mh = `<div class="eyebrow">Next${c.next.via ? " · " + esc(c.next.via) : ""}</div><div class="t">${esc(c.next.title)}</div>
+      <div class="big-n num" data-left="${c.next.start}"></div><div class="muted small">until it starts at ${esc(hhmm(c.next.start))}</div>`;
+  } else {
+    mh = `<div class="eyebrow">Calendar</div><div class="t">${data.sources.calendar ? "Nothing else in the next 12 hours" : "No calendar yet"}</div>
+      <div class="muted small">${data.sources.calendar ? `Updated <span data-ago="${data.sources.calendar.at}">${ago(data.sources.calendar.at)}</span>` : "It arrives once your Power Automate calendar flow runs."}</div>`;
+  }
+  $("#mtgCard").innerHTML = mh;
 
-  renderSources();
+  // set status
+  $("#stGrid").innerHTML = ["busy", "away", "available", "ooo"].map((k, i) =>
+    `<button class="stb${m && m.until > now && m.status === k ? " cur" : ""}" data-st="${k}" style="--c:${k === "ooo" ? "var(--ooo)" : `var(--${k})`}"><i></i><b>${WORD[k]}</b><kbd>${i + 1}</kbd></button>`).join("");
+  const held = m && m.until > now;
+  $("#holdInfo").innerHTML = held ? `<b>${esc(WORD[m.status])}</b> from ${esc(m.src)}${m.note ? " · “" + esc(m.note) + "”" : ""} · <span class="num" data-left="${m.until}"></span> left` : `<span class="muted">No hold right now. The light follows your sources.</span>`;
+  $("#holdProg").classList.toggle("hidden", !held);
+  if (held) $("#holdProg i").dataset.prog = `${m.at},${m.until}`;
+  $("#clearBtn").disabled = !held;
 
-  const rssi = lp?.rssi ? +lp.rssi : null;
-  $("#health").innerHTML = [
-    ["Last check-in", lp ? ago(lp.at) : "never"],
-    ["Firmware", lp?.fw || "?"],
-    ["Wi-Fi signal", rssi ? `${rssi} dBm (${rssi > -60 ? "strong" : rssi > -72 ? "good" : "weak"})` : "?"],
-    ["Running for", lp?.up != null ? dur(lp.up) : "?"],
-    ["Last restart", lp?.reset ? lp.reset + (lp.safe ? " (safe mode)" : "") : "?"],
-    ["Lowest free memory", lp?.heap ? lp.heap + " KB" : "?"],
-    ["Last crash", data.crash ? `${ago(data.crash.at)}, firmware ${data.crash.fw}` : "none recorded"],
-    ["Relay", RELAY.replace(/^https?:\/\//, "")],
-  ].map(([k, v]) => `<div>${k}</div><div>${esc(v)}</div>`).join("");
-  $("#evList").innerHTML = data.events.length ? data.events.map(e => `<li><span class="t">${esc(ago(e.at))}</span><span>${esc(e.event || "event")}${e.status ? " · " + esc(e.status) : ""}${e.by ? " · by " + esc(e.by) : ""}${e.fwd ? " · " + esc(e.fwd) : ""}</span></li>`).join("")
-    : `<li class="muted">Nothing yet. Knocks and taps on the device show here.</li>`;
-  const f = data.firmware, canUpd = !!(f && lp?.fw && verNum(f.v) > verNum(lp.fw));
-  $("#fwLine").textContent = !lp ? "The board has not checked in yet." :
-    data.updating && canUpd ? `Installing ${f.v}. Leave the board plugged in; it restarts when done.` :
-    data.restarting ? "Restart requestedâ€¦" :
-    canUpd ? `Version ${f.v} is ready. The board runs ${lp.fw}.` : `The board runs ${lp.fw}. That is the newest version.`;
-  $("#updBtn").disabled = !canUpd || data.updating || !online;
-  $("#rebootBtn").disabled = !online || data.restarting || verNum(lp?.fw) < verNum("2.0.0");
+  renderMini(); renderAgenda(); renderSources(); renderKnockLog(); renderSoftware();
   $("#keyAges").innerHTML = `<div>Ingest key</div><div>${data.ingestAt ? "issued " + esc(ago(data.ingestAt)) : "?"}</div><div>Device key</div><div>${data.deviceAt ? "issued " + esc(ago(data.deviceAt)) : "?"}</div>`;
+  tick();
+}
+function tick() {
+  if (!data) return;
+  const n = nowS();
+  $$("[data-ago]").forEach(e => e.textContent = ago(+e.dataset.ago));
+  $$("[data-left]").forEach(e => e.textContent = dur(+e.dataset.left - n));
+  $$("[data-for]").forEach(e => e.textContent = dur(n - +e.dataset.for));
+  $$("[data-prog]").forEach(e => { const [a, b] = e.dataset.prog.split(",").map(Number); e.style.width = Math.max(0, Math.min(100, (n - a) / Math.max(1, b - a) * 100)) + "%"; });
+  if (lastOk) $("#syncLbl").textContent = n - lastOk < 20 ? "Live" : "Updated " + ago(lastOk);
 }
 
-function srcCard(id, badge, bg, fg, name, how, live, enabled, fields, ep, sample) {
-  const url = `${RELAY}/v1/d/${DEVICE}/${ep}`;
-  return `<div class="card"><div class="src">
-    <div class="badge" style="background:${bg};color:${fg}">${badge}</div>
-    <div class="body">
-      <div class="row"><h3 style="flex:1;margin:0">${name}</h3>${live}<label class="switch" title="Listen to this source"><input type="checkbox" data-src="${id}" ${enabled ? "checked" : ""}><span></span></label></div>
-      <div class="muted small">${how}</div>
-      <div class="kv">${fields.map(([k, v]) => `<div>${k}</div><div>${v}</div>`).join("")}</div>
-      <div class="url"><code>${esc(url)}</code><button class="btn" data-copy="${esc(url)}">Copy</button></div>
-      ${sample ? `<details><summary class="small muted" style="cursor:pointer;margin-top:8px">Example request</summary><pre>${esc(sample)}</pre></details>` : ""}
-    </div></div></div>`;
+function srcState(at, freshS, enabled) {
+  if (!enabled) return ["off", "Off"];
+  if (!at) return ["off", "Waiting"];
+  return data.now - at < freshS ? ["ok", "Live"] : ["warn", "Quiet"];
 }
-function livePill(at, freshS, enabled) {
-  if (!enabled) return `<span class="pill off">Off</span>`;
-  if (!at) return `<span class="pill off">Waiting</span>`;
-  const age = data.now - at;
-  return age < freshS ? `<span class="pill ok">Live · ${esc(ago(at))}</span>` : `<span class="pill warn">Quiet · ${esc(ago(at))}</span>`;
+function renderMini() {
+  const S = data.sources, on = cfg.sources;
+  const rows = [["teams", "Teams", S.teams?.at, 300, S.teams ? `${WORD[S.teams.status] || S.teams.status}` : "No push yet"],
+    ["calendar", "Calendar", S.calendar?.at, 1800, S.calendar ? `${S.calendar.count} events` : "No push yet"],
+    ["slack", "Slack", S.slack?.at, 7200, S.slack ? `${WORD[S.slack.status] || S.slack.status}` : "No push yet"],
+    ["webhook", "Webhooks", S.manual?.at, 43200, S.manual ? `Last: ${WORD[S.manual.status] || S.manual.status}` : "None yet"]];
+  $("#miniSrc").innerHTML = rows.map(([k, n, at, f, txt]) => { const [cl, w] = srcState(at, f, on[k]);
+    return `<button data-tab="sources"><div class="row" style="justify-content:space-between"><b>${n}</b><span class="pill ${cl}">${w}</span></div><span class="muted tiny">${esc(txt)}${at ? ` · <span data-ago="${at}">${ago(at)}</span>` : ""}</span></button>`; }).join("");
+}
+function renderAgenda() {
+  const now = data.now, c = data.computed || {};
+  let list = (c.agenda || []).filter(e => ymd(e.start) === ymd(now) || (e.start <= now && now < e.end));
+  let sub = "From your Outlook calendar";
+  if (!c.agenda && data.sources.calendar) { list = data.sources.calendar.upcoming.filter(e => !e.allDay); sub = "Coming up"; }
+  $("#agendaSub").textContent = sub;
+  $("#agenda").innerHTML = list.length ? list.map(e => {
+    const cls = e.end <= now ? "past" : e.start <= now ? "now" : "";
+    return `<li class="${cls}"><span class="tm num">${esc(hhmm(e.start))}</span><span class="nd"></span><span><div class="ti">${esc(e.title)}</div><div class="sb">${esc(hhmm(e.start))} – ${esc(hhmm(e.end))}${e.via ? " · " + esc(e.via) : ""}${e.showAs && e.showAs !== "busy" ? " · " + esc(e.showAs) : ""}</div></span></li>`;
+  }).join("") : `<div class="empty">${data.sources.calendar ? "Nothing on your calendar for the rest of today." : "No calendar data yet. It arrives once your Power Automate calendar flow runs."}</div>`;
+}
+
+// ------------------------------------------------------------ sources
+function srcCard(id, badge, bg, fg, name, how, at, freshS, enabled, fields, ep, sample) {
+  const url = `${RELAY}/v1/d/${DEVICE}/${ep}`, [cl, w] = srcState(at, freshS, enabled);
+  return `<div class="card"><div class="src">
+    <div class="sic" style="background:${bg};color:${fg}">${badge}</div>
+    <div class="body">
+      <div class="row" style="margin-bottom:2px"><h3 style="flex:1">${name}</h3><span class="pill ${cl}">${w}${at ? ` · <span data-ago="${at}">${ago(at)}</span>` : ""}</span><label class="switch" title="Listen to this source"><input type="checkbox" data-src="${id}" ${enabled ? "checked" : ""}><span></span></label></div>
+      <p class="desc">${how}</p>
+      <div class="kv">${fields.map(([k, v]) => `<div>${k}</div><div>${v}</div>`).join("")}</div>
+      <div class="url"><code>${esc(url)}</code><button class="btn sm" data-copy="${esc(url)}">Copy</button></div>
+      ${sample ? `<details><summary>Example request</summary><pre>${esc(sample)}</pre></details>` : ""}
+    </div></div></div>`;
 }
 function renderSources() {
   const S = data.sources, on = cfg.sources;
   const curl = (ep, b) => `curl -X POST "${RELAY}/v1/d/${DEVICE}/${ep}" \\\n  -H "x-zirwos-key: <ingest key>" -H "content-type: application/json" \\\n  -d '${b}'`;
+  const open = $$("#srcList details").map(d => d.open);
   $("#srcList").innerHTML =
-    srcCard("teams", "T", "#dfe6ff", "#2b3fa8", "Microsoft Teams presence", "Power Automate Flow B posts your presence every minute.",
-      livePill(S.teams?.at, 300, on.teams), on.teams,
-      [["Now", S.teams ? `${esc(S.teams.raw || "")}${S.teams.activity ? " / " + esc(S.teams.activity) : ""} → ${esc(WORD[S.teams.status] || S.teams.status)}` : "No push yet"],
+    srcCard("teams", "T", "rgba(91,107,255,.16)", "#8b97ff", "Microsoft Teams presence", "Power Automate posts your presence every minute.", S.teams?.at, 300, on.teams,
+      [["Now", S.teams ? `${esc(S.teams.raw || "")}${S.teams.activity ? " / " + esc(S.teams.activity) : ""} → <b>${esc(WORD[S.teams.status] || S.teams.status)}</b>` : "No push yet"],
        ["Ignored after", "5 min without a push"]], "teams", curl("teams", '{"availability":"Busy","activity":"InAMeeting"}')) +
-    srcCard("calendar", "O", "#e3f7ea", "#11733a", "Outlook calendar", "Power Automate Flow A posts the next day of meetings every 5 minutes. Drives the countdown and the meeting card.",
-      livePill(S.calendar?.at, 1800, on.calendar), on.calendar,
+    srcCard("calendar", "O", "rgba(43,211,107,.14)", "#3ddc84", "Outlook calendar", "Power Automate posts the next day of meetings every 5 minutes. Drives the countdown, the meeting card and the agenda.", S.calendar?.at, 1800, on.calendar,
       [["Holds", S.calendar ? `${S.calendar.count} event${S.calendar.count === 1 ? "" : "s"}${S.calendar.oof ? " · auto-reply on" : ""}` : "No push yet"],
        ["Skips", "Events marked Free or Working elsewhere, cancelled events"]], "calendar", null) +
-    srcCard("slack", "S", "#fff0c2", "#6b4a00", "Slack", "A Slack workflow or script posts presence and status text.",
-      livePill(S.slack?.at, 7200, on.slack), on.slack,
-      [["Now", S.slack ? `${esc(WORD[S.slack.status] || S.slack.status)}${S.slack.text ? " · " + esc(S.slack.text) : ""}` : "No push yet"],
+    srcCard("slack", "S", "rgba(255,178,30,.15)", "#ffc24d", "Slack", "A Slack workflow or script posts presence and status text.", S.slack?.at, 7200, on.slack,
+      [["Now", S.slack ? `<b>${esc(WORD[S.slack.status] || S.slack.status)}</b>${S.slack.text ? " · " + esc(S.slack.text) : ""}` : "No push yet"],
        ["Reads", "Away/active, status emoji and text (🌴 → Out of office, 📅 🎧 → Busy)"]], "slack", curl("slack", '{"presence":"active","status_text":"In a meeting","status_emoji":":spiral_calendar_pad:"}')) +
-    srcCard("webhook", "{ }", "#eef1f7", "#4a5878", "Webhooks and scripts", "Anything that can send an HTTP POST: Home Assistant, Stream Deck, CI, a shell script. Also used by Set your status above.",
-      livePill(S.manual?.at, 3600 * 12, on.webhook), on.webhook,
+    srcCard("webhook", "{ }", "rgba(138,152,183,.15)", "#a9b6d3", "Webhooks and scripts", "Anything that can send an HTTP POST: Home Assistant, Stream Deck, CI, a shell script. Also used by Set your status.", S.manual?.at, 43200, on.webhook,
       [["Accepts", "status, note, until, notify, weather"], ["Holds", `${cfg.holdMinutes} min unless the request sends <code>until</code>`]], "push",
       curl("push", '{"status":"busy","note":"Recording","src":"Script"}') + "\n\n" + curl("push", '{"notify":{"src":"CI","from":"main","text":"Build failed"}}'));
+  $$("#srcList details").forEach((d, i) => { if (open[i]) d.open = true; });
 }
-
-// ---------- settings forms
-function renderForms() {
-  $("#rAway").value = cfg.teamsAway; $("#rOffline").value = cfg.teamsOffline; $("#rTent").value = cfg.tentative;
-  if (![...$("#rHold").options].some(o => +o.value === cfg.holdMinutes)) $("#rHold").add(new Option(cfg.holdMinutes + " minutes", cfg.holdMinutes));
-  $("#rHold").value = String(cfg.holdMinutes);
-  $("#holdSel").value = [30, 60, 120, 240, 480, 720].includes(cfg.holdMinutes) ? String(cfg.holdMinutes) : "60";
-  renderOrder();
-  $("#wOn").checked = cfg.work.on; $("#wBox").style.opacity = cfg.work.on ? 1 : .5;
-  $("#wDays").innerHTML = [1, 2, 3, 4, 5, 6, 0].map(d => `<label><input type="checkbox" value="${d}" ${cfg.work.days.includes(d) ? "checked" : ""}><b>${DAYS[d]}</b></label>`).join("");
-  $("#wStart").value = cfg.work.start; $("#wEnd").value = cfg.work.end; $("#wOut").value = cfg.work.outside; $("#wNote").value = cfg.work.note;
-  $("#hoursRank").style.display = cfg.work.on ? "" : "none";
-  $("#dOwner").value = cfg.owner;
-  const tzs = data.tzList || [];
-  $("#dTz").innerHTML = tzs.map(([v, l]) => `<option value="${esc(v)}">${esc(l)}</option>`).join("");
-  $("#dTz").value = cfg.tz;
-  const kn = cfg.knock || {}, ks = data.knockSet || {};
-  for (const [id, k, sec] of [["#kTeams", "teams", "KNOCK_WEBHOOK"], ["#kSlack", "slack", "KNOCK_SLACK"], ["#kPhone", "phone", "KNOCK_NTFY"]]) {
-    $(id).checked = !!kn[k];
-    const s = ks[k] || {}, row = $(`.kaddr[data-k="${k}"]`);
-    $(id + "Note").textContent = s.set ? "Address saved" + (s.host ? " (" + s.host + ")" : "") + "." : "No address yet.";
-    row.querySelector(".kdel").classList.toggle("hidden", !s.saved); row.querySelector(".kin").value = "";
-  }
-  // What the board says it is set to, with any change you saved that it has not picked up yet on top.
-  const rep = data.devState?.settings || {}, pend = cfg.dev || {};
-  const dv = { ...rep, ...pend, colors: { ...rep.colors, ...pend.colors }, hours: { ...rep.hours, ...pend.hours } };
-  const dh = dv.hours, dc = dv.colors;
-  $("#devNote").textContent = !data.devState ? "The board has not reported its settings yet (that needs firmware 2.0.0), so these start at the factory defaults: only the things you change here are sent."
-    : pend.v ? "Saved. Waiting for the board to pick up your change."
-    : `This is what the board is set to (last change reported ${ago(data.devState.at)}). Changes made on the board show up here.`;
-  $("#vBright").value = dv.brightness ?? 100; $("#vBrightN").textContent = ($("#vBright").value) + "%";
-  $("#vcRed").value = dc.red || "#ff0000"; $("#vcAmber").value = dc.amber || "#ffa000"; $("#vcGreen").value = dc.green || "#00ff00";
-  $("#vhOn").checked = dh.on ?? true; $("#vhBox").style.opacity = $("#vhOn").checked ? 1 : .5;
-  const vd = dh.days || [1, 2, 3, 4, 5];
-  $("#vhDays").innerHTML = [1, 2, 3, 4, 5, 6, 0].map(d => `<label><input type="checkbox" value="${d}" ${vd.includes(d) ? "checked" : ""}><b>${DAYS[d]}</b></label>`).join("");
-  $("#vhStart").value = dh.start || "09:00"; $("#vhEnd").value = dh.end || "17:00";
-  $("#vRot").checked = dv.saver?.rotate ?? true; $("#vLock").checked = dv.lock ?? true; $("#vTitles").checked = dv.titles ?? true; $("#vFx").checked = dv.holidays ?? true;
-  markDirty();
-}
-for (const [id, k] of [["#kTeams", "teams"], ["#kSlack", "slack"], ["#kPhone", "phone"]]) $(id).addEventListener("input", e => { (cfg.knock = cfg.knock || {})[k] = e.target.checked; markDirty(); });
-$$(".kaddr").forEach(row => {
-  const k = row.dataset.k;
-  row.querySelector(".ksave").onclick = async () => { const v = row.querySelector(".kin").value.trim(); if (!v) { toast("Paste an address first", true); return; }
-    try { const r = await api(`d/${DEVICE}/knockaddr`, { dest: k, url: v }); data.knockSet = r.knockSet; renderForms(); toast("Saved"); } catch (er) { toast(er.message, true); } };
-  row.querySelector(".kdel").onclick = async () => { try { const r = await api(`d/${DEVICE}/knockaddr`, { dest: k, url: "" }); data.knockSet = r.knockSet; renderForms(); toast("Removed"); } catch (er) { toast(er.message, true); } };
-});
-const dev = () => (cfg.dev = cfg.dev || {});
-const devHours = () => (dev().hours = dev().hours || { on: $("#vhOn").checked, days: $$("#vhDays input:checked").map(i => +i.value).sort(), start: $("#vhStart").value, end: $("#vhEnd").value });
-$("#vBright").addEventListener("input", e => { dev().brightness = +e.target.value; $("#vBrightN").textContent = e.target.value + "%"; markDirty(); });
-for (const [id, k] of [["#vcRed", "red"], ["#vcAmber", "amber"], ["#vcGreen", "green"]]) $(id).addEventListener("input", e => { (dev().colors = dev().colors || {})[k] = e.target.value; markDirty(); });
-$("#vcReset").onclick = () => { dev().colors = { red: "#ff0000", amber: "#ffa000", green: "#00ff00" }; $("#vcRed").value = "#ff0000"; $("#vcAmber").value = "#ffa000"; $("#vcGreen").value = "#00ff00"; markDirty(); };
-$("#vhOn").addEventListener("input", e => { devHours().on = e.target.checked; $("#vhBox").style.opacity = e.target.checked ? 1 : .5; markDirty(); });
-$("#vhDays").addEventListener("change", () => { devHours().days = $$("#vhDays input:checked").map(i => +i.value).sort(); markDirty(); });
-$("#vhStart").addEventListener("input", e => { devHours().start = e.target.value; markDirty(); });
-$("#vhEnd").addEventListener("input", e => { devHours().end = e.target.value; markDirty(); });
-$("#vRot").addEventListener("input", e => { dev().saver = { rotate: e.target.checked }; markDirty(); });
-$("#vLock").addEventListener("input", e => { dev().lock = e.target.checked; markDirty(); });
-$("#vTitles").addEventListener("input", e => { dev().titles = e.target.checked; markDirty(); });
-$("#vFx").addEventListener("input", e => { dev().holidays = e.target.checked; markDirty(); });
-$("#fxBtn").onclick = async () => { try { await api(`d/${DEVICE}/fx`, { name: $("#fxSel").value }); toast("Playing within about 10 seconds. Watch the lamps."); } catch (er) { toast(er.message, true); } };
-function renderOrder() {
-  const base = cfg.work.on ? 4 : 3;
-  $("#orderList").innerHTML = cfg.order.map((s, i) => `<li><span class="n">${base + i}</span><span class="name">${SRCNAME[s]}${cfg.sources[s] ? "" : ' <span class="pill off">off</span>'}</span>
-    <button class="btn" data-mv="${i}" data-d="-1" ${i === 0 ? "disabled" : ""} aria-label="Move up">↑</button><button class="btn" data-mv="${i}" data-d="1" ${i === cfg.order.length - 1 ? "disabled" : ""} aria-label="Move down">↓</button></li>`).join("");
-}
-$("#orderList").addEventListener("click", e => {
-  const b = e.target.closest("[data-mv]"); if (!b) return;
-  const i = +b.dataset.mv, j = i + +b.dataset.d; [cfg.order[i], cfg.order[j]] = [cfg.order[j], cfg.order[i]];
-  renderOrder(); markDirty();
-});
-const bind = (sel, fn) => $(sel).addEventListener("input", e => { fn(e.target); markDirty(); });
-bind("#rAway", t => cfg.teamsAway = t.value); bind("#rOffline", t => cfg.teamsOffline = t.value); bind("#rTent", t => cfg.tentative = t.value);
-bind("#rHold", t => cfg.holdMinutes = +t.value);
-bind("#wOn", t => { cfg.work.on = t.checked; $("#wBox").style.opacity = t.checked ? 1 : .5; $("#hoursRank").style.display = t.checked ? "" : "none"; renderOrder(); });
-$("#wDays").addEventListener("change", () => { cfg.work.days = $$("#wDays input:checked").map(i => +i.value).sort(); markDirty(); });
-bind("#wStart", t => cfg.work.start = t.value); bind("#wEnd", t => cfg.work.end = t.value); bind("#wOut", t => cfg.work.outside = t.value); bind("#wNote", t => cfg.work.note = t.value);
-bind("#dOwner", t => cfg.owner = t.value); bind("#dTz", t => cfg.tz = t.value);
-$("#srcList").addEventListener("change", e => { const t = e.target.closest("[data-src]"); if (!t) return; cfg.sources[t.dataset.src] = t.checked; renderSources(); renderOrder(); markDirty(); });
+$("#srcList").addEventListener("change", e => { const t = e.target.closest("[data-src]"); if (!t) return; cfg.sources[t.dataset.src] = t.checked; renderSources(); renderMini(); renderLadder(); markDirty(); });
 document.addEventListener("click", async e => {
   const c = e.target.closest("[data-copy]"); if (!c) return;
-  try { await navigator.clipboard.writeText(c.dataset.copy); toast("Copied"); } catch { toast("Couldn't copy, select the text instead", true); }
+  try { await navigator.clipboard.writeText(c.dataset.copy); const o = c.textContent; c.textContent = "Copied"; setTimeout(() => c.textContent = o, 1400); } catch { toast("Couldn't copy, select the text instead", true); }
 });
 
-$("#saveBtn").onclick = async () => {
-  $("#saveBtn").disabled = true;
-  try {
-    const r = await api(`d/${DEVICE}/config`, { cfg });
-    cfg = structuredClone(r.cfg); delete cfg.at; saved = JSON.stringify(cfg); data.computed = r.computed;
+// ------------------------------------------------------------ knock
+const KN = [["teams", "Teams message", "Paste the Workflows address", "A Teams Workflows (or Power Automate) webhook posts an Adaptive Card."],
+  ["slack", "Slack message", "https://hooks.slack.com/services/…", "A Slack incoming webhook posts to the channel you picked."],
+  ["phone", "Phone notification", "https://ntfy.sh/your-private-topic", "Push to the free ntfy app. Use a long, private topic name."]];
+function renderKnock() {
+  const kn = cfg.knock || {}, ks = data.knockSet || {};
+  $("#knockCard").innerHTML = KN.map(([k, name, ph, how]) => { const s = ks[k] || {};
+    return `<div class="opt" style="flex-wrap:wrap"><div><b>${name} ${s.set ? `<span class="pill ok" style="margin-left:6px">Saved${s.host ? " · " + esc(s.host) : ""}</span>` : `<span class="pill off" style="margin-left:6px">No address</span>`}</b><p>${how}</p></div>
+      <label class="switch"><input type="checkbox" data-kn="${k}" ${kn[k] ? "checked" : ""}><span></span></label>
+      <form class="row kaddr" data-k="${k}" style="width:100%;flex-wrap:nowrap"><input type="url" class="kin" placeholder="${esc(ph)}" autocomplete="off" spellcheck="false"><button class="btn sm">Save</button>${s.saved ? `<button class="btn sm ghost kdel" type="button">Remove</button>` : ""}</form></div>`; }).join("");
+}
+$("#knockCard").addEventListener("change", e => { const t = e.target.closest("[data-kn]"); if (!t) return; (cfg.knock = cfg.knock || {})[t.dataset.kn] = t.checked; markDirty(); });
+$("#knockCard").addEventListener("submit", e => {
+  e.preventDefault(); const f = e.target.closest(".kaddr"), v = f.querySelector(".kin").value.trim();
+  if (!v) { toast("Paste an address first", true); return; }
+  act(f.querySelector("button"), async () => { const r = await dapi("knockaddr", { dest: f.dataset.k, url: v }); data.knockSet = r.knockSet; renderKnock(); toast("Address saved"); });
+});
+$("#knockCard").addEventListener("click", e => {
+  const b = e.target.closest(".kdel"); if (!b) return; const k = b.closest(".kaddr").dataset.k;
+  act(b, async () => { const r = await dapi("knockaddr", { dest: k, url: "" }); data.knockSet = r.knockSet; renderKnock(); toast("Address removed"); });
+});
+$("#knockTest").onclick = e => act(e.currentTarget, async () => { if (dirty()) toast("Save first: the test uses the saved switches", true); const r = await dapi("knocktest", {}); toast("Sent to " + (r.sent || []).join(", ") + ". Check it now."); });
+function evLine(e) { return `${esc(e.event || "event")}${e.status ? " · " + esc(e.status) : ""}${e.by ? " · by " + esc(e.by) : ""}${e.text ? " · “" + esc(e.text) + "”" : ""}`; }
+function renderKnockLog() {
+  const ks = (data.events || []).filter(e => String(e.event).toLowerCase() === "knock");
+  $("#knockLog").innerHTML = ks.length ? ks.map(e => { const ok = /^sent/.test(e.fwd || ""), pend = /retry/.test(e.fwd || "");
+    return `<li><span class="t" data-ago="${e.at}">${ago(e.at)}</span><span class="x">Knock${e.text ? " · “" + esc(e.text) + "”" : ""}${e.test ? " (test)" : ""}<br>${e.fwd ? `<span class="pill ${pend ? "warn" : ok ? "ok" : "err"}" style="margin-top:4px">${esc(e.fwd)}</span>` : ""}</span></li>`; }).join("")
+    : `<div class="empty">No knocks yet.</div>`;
+  $$("[data-badge=knock]").forEach(b => b.classList.toggle("hidden", !(ks[0] && data.now - ks[0].at < 600)));
+}
+
+// ------------------------------------------------------------ software
+function bars(rssi) { const n = rssi > -55 ? 4 : rssi > -65 ? 3 : rssi > -75 ? 2 : 1; return `<span class="bars">${[5, 8, 11, 14].map((h, i) => `<i style="height:${h}px" class="${i < n ? "on" : ""}"></i>`).join("")}</span>`; }
+function renderSoftware() {
+  const lp = data.lastPoll, now = data.now, online = lp && now - lp.at < 40;
+  const f = data.firmware, canUpd = !!(f && lp?.fw && verNum(f.v) > verNum(lp.fw));
+  $("#fwLine").textContent = !lp ? "The board has not checked in yet." :
+    data.updating && canUpd ? `Installing ${f.v}. Leave the board plugged in; it restarts when done.` :
+    data.restarting ? "Restart requested. The board restarts within a few seconds." :
+    canUpd ? `A new version is ready to install.` : `The board is up to date.`;
+  $("#verRow").innerHTML = `<div><div class="eyebrow">On the board</div><div class="v num">${esc(lp?.fw || "—")}</div></div>` +
+    (f ? `<div class="arrow">${canUpd ? "→" : "·"}</div><div><div class="eyebrow">Published</div><div class="v num">${esc(f.v)}</div><div class="muted tiny">${Math.round(f.size / 1024)} KB · <span data-ago="${f.at}">${ago(f.at)}</span></div></div>` : "") +
+    (canUpd ? `<span class="pill warn">Update available</span>` : lp ? `<span class="pill ok">Up to date</span>` : "");
+  $("#updBtn").disabled = !canUpd || data.updating || !online;
+  $("#updBtn").textContent = canUpd ? `Install ${f.v}` : "Install update";
+  $("#rebootBtn").disabled = !online || data.restarting || verNum(lp?.fw) < verNum("2.0.0");
+  $$("[data-badge=software]").forEach(b => b.classList.toggle("hidden", !canUpd));
+  const rssi = lp?.rssi ? +lp.rssi : null;
+  $("#stats").innerHTML = [
+    ["Status", lp ? `<span class="dot ${online ? "on" : "stale"}"></span>${online ? "Online" : "Offline"}` : "—"],
+    ["Wi-Fi", rssi ? `${bars(rssi)}<span class="num">${rssi} dBm</span>` : "—"],
+    ["Uptime", lp?.up != null && lp?.up ? `<span class="num">${dur(lp.up)}</span>` : "—"],
+    ["Free memory", lp?.heap ? `<span class="num">${lp.heap} KB</span>` : "—"],
+  ].map(([l, n]) => `<div class="stat"><div class="l">${l}</div><div class="n">${n}</div></div>`).join("");
+  $("#health").innerHTML = [
+    ["Last check-in", lp ? `<span data-ago="${lp.at}">${ago(lp.at)}</span>` : "never"],
+    ["Wi-Fi signal", rssi ? `${rssi} dBm (${rssi > -60 ? "strong" : rssi > -72 ? "good" : "weak"})` : "?"],
+    ["Last restart", lp?.reset ? esc(lp.reset) + (lp.safe ? ' <span class="pill err">safe mode</span>' : "") : "?"],
+    ["Last crash", data.crash ? `<span data-ago="${data.crash.at}">${ago(data.crash.at)}</span>, firmware ${esc(data.crash.fw)}` : "none recorded"],
+    ["Relay", esc(RELAY.replace(/^https?:\/\//, ""))],
+    ["Device ID", esc(DEVICE)],
+  ].map(([k, v]) => `<div>${k}</div><div>${v}</div>`).join("");
+  $("#evList").innerHTML = data.events.length ? data.events.map(e => `<li><span class="t" data-ago="${e.at}">${ago(e.at)}</span><span class="x">${evLine(e)}${e.fwd ? ` <span class="muted">· ${esc(e.fwd)}</span>` : ""}</span></li>`).join("")
+    : `<div class="empty">Nothing yet. Knocks and taps on the device show here.</div>`;
+}
+$("#updBtn").onclick = e => act(e.currentTarget, async () => { const r = await dapi("update", {}); toast("Installing " + r.v + ". About a minute."); load(true); });
+$("#rebootBtn").onclick = e => act(e.currentTarget, async () => { await dapi("restart", {}); toast("The Indicate restarts within a few seconds."); load(true); });
+
+// ------------------------------------------------------------ forms
+function devView() {   // what the board reports, with any change saved here that it hasn't picked up yet on top
+  const rep = data?.devState?.settings || {}, pend = cfg?.dev || {};
+  return { ...rep, ...pend, colors: { ...rep.colors, ...pend.colors }, hours: { ...rep.hours, ...pend.hours } };
+}
+const getPath = (o, p) => p.split(".").reduce((x, k) => x?.[k], o);
+const setPath = (o, p, v) => { const ks = p.split("."), last = ks.pop(); ks.reduce((x, k) => (x[k] = x[k] || {}), o)[last] = v; };
+const daysHtml = sel => [1, 2, 3, 4, 5, 6, 0].map(d => `<label><input type="checkbox" value="${d}" ${sel.includes(d) ? "checked" : ""}>${DAYS[d]}</label>`).join("");
+
+function renderForms() {
+  $$("[data-seg]").forEach(s => { const v = getPath(cfg, s.dataset.seg); $$(`[data-seg="${s.dataset.seg}"] button`).forEach(b => b.classList.toggle("sel", b.dataset.v === String(v))); });
+  if (![15, 30, 60, 120, 240].includes(cfg.holdMinutes)) { const sg = $('[data-seg="holdMinutes"]'); if (!sg.querySelector(`[data-v="${cfg.holdMinutes}"]`)) sg.insertAdjacentHTML("beforeend", `<button data-v="${cfg.holdMinutes}" class="sel">${cfg.holdMinutes} min</button>`); }
+  $("#wOn").checked = cfg.work.on; $("#wBox").classList.toggle("dim", !cfg.work.on);
+  $("#wDays").innerHTML = daysHtml(cfg.work.days);
+  $("#wStart").value = cfg.work.start; $("#wEnd").value = cfg.work.end; $("#wNote").value = cfg.work.note;
+  renderLadder();
+  $("#dOwner").value = cfg.owner;
+  $("#dTz").innerHTML = (data.tzList || []).map(([v, l]) => `<option value="${esc(v)}">${esc(l)}</option>`).join("");
+  $("#dTz").value = cfg.tz;
+  renderKnock();
+  const dv = devView(), dh = dv.hours, dc = dv.colors, pend = cfg.dev || {};
+  $("#devNote").textContent = !data.devState ? "The board hasn't reported its settings yet, so these start at the factory defaults; only what you change is sent."
+    : pend.v ? "Saved. Waiting for the board to pick up your change." : `What the board is set to (reported ${ago(data.devState.at)}). Changes made on the board show up here.`;
+  $("#vBright").value = dv.brightness ?? 100;
+  $("#vcRed").value = dc.red || DEF_COL.red; $("#vcAmber").value = dc.amber || DEF_COL.amber; $("#vcGreen").value = dc.green || DEF_COL.green;
+  $("#vhOn").checked = dh.on ?? true; $("#vhBox").classList.toggle("dim", !$("#vhOn").checked);
+  $("#vhDays").innerHTML = daysHtml(dh.days || [1, 2, 3, 4, 5]);
+  $("#vhStart").value = dh.start || "09:00"; $("#vhEnd").value = dh.end || "17:00";
+  $("#vRot").checked = dv.saver?.rotate ?? true; $("#vLock").checked = dv.lock ?? true; $("#vTitles").checked = dv.titles ?? true; $("#vFx").checked = dv.holidays ?? true;
+  lampPreview(); markDirty();
+}
+function lampPreview() {
+  const b = +$("#vBright").value; $("#vBrightN").textContent = b + "%";
+  const k = 0.25 + 0.75 * b / 100;
+  $$("#lampPrev i").forEach((el, i) => { const c = [$("#vcRed"), $("#vcAmber"), $("#vcGreen")][i].value; el.style.background = c; el.style.opacity = k; el.style.boxShadow = `0 0 ${10 + b / 3}px ${b / 12}px ${c}`; });
+}
+$$("[data-seg]").forEach(s => s.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  setPath(cfg, s.dataset.seg, s.dataset.num ? +b.dataset.v : b.dataset.v);
+  s.querySelectorAll("button").forEach(x => x.classList.toggle("sel", x === b));
+  if (s.dataset.seg === "holdMinutes") renderSources();
+  markDirty();
+}));
+const bind = (sel, fn) => $(sel).addEventListener("input", e => { fn(e.target); markDirty(); });
+bind("#wOn", t => { cfg.work.on = t.checked; $("#wBox").classList.toggle("dim", !t.checked); renderLadder(); });
+$("#wDays").addEventListener("change", () => { cfg.work.days = $$("#wDays input:checked").map(i => +i.value).sort(); markDirty(); });
+bind("#wStart", t => cfg.work.start = t.value); bind("#wEnd", t => cfg.work.end = t.value); bind("#wNote", t => cfg.work.note = t.value);
+bind("#dOwner", t => cfg.owner = t.value); bind("#dTz", t => cfg.tz = t.value);
+
+const dev = () => (cfg.dev = cfg.dev || {});
+const devHours = () => (dev().hours = dev().hours || { on: $("#vhOn").checked, days: $$("#vhDays input:checked").map(i => +i.value).sort(), start: $("#vhStart").value, end: $("#vhEnd").value });
+bind("#vBright", t => { dev().brightness = +t.value; lampPreview(); });
+for (const [id, k] of [["#vcRed", "red"], ["#vcAmber", "amber"], ["#vcGreen", "green"]]) bind(id, t => { (dev().colors = dev().colors || {})[k] = t.value; lampPreview(); });
+$("#vcReset").onclick = () => { dev().colors = { ...DEF_COL }; $("#vcRed").value = DEF_COL.red; $("#vcAmber").value = DEF_COL.amber; $("#vcGreen").value = DEF_COL.green; lampPreview(); markDirty(); };
+bind("#vhOn", t => { devHours().on = t.checked; $("#vhBox").classList.toggle("dim", !t.checked); });
+$("#vhDays").addEventListener("change", () => { devHours().days = $$("#vhDays input:checked").map(i => +i.value).sort(); markDirty(); });
+bind("#vhStart", t => devHours().start = t.value); bind("#vhEnd", t => devHours().end = t.value);
+bind("#vRot", t => dev().saver = { rotate: t.checked }); bind("#vLock", t => dev().lock = t.checked);
+bind("#vTitles", t => dev().titles = t.checked); bind("#vFx", t => dev().holidays = t.checked);
+
+$("#shows").innerHTML = SHOWS.map(([v, ic, n]) => `<button data-fx="${v}"><span>${ic}</span>${n}</button>`).join("");
+$("#shows").addEventListener("click", e => { const b = e.target.closest("[data-fx]"); if (!b) return; act(b, async () => { await dapi("fx", { name: b.dataset.fx }); toast("Playing within about 10 seconds. Watch the lamps."); }); });
+
+// priority ladder (drag or arrows)
+let dragI = null;
+function renderLadder() {
+  const fixed = ["A status you set here or from a webhook, while it holds", "Out of office from Teams or your calendar"];
+  if (cfg.work.on) fixed.push("Outside work hours");
+  $("#ladder").innerHTML = fixed.map(t => `<li class="fixed"><span class="nm">${t}</span><span class="muted tiny">fixed</span></li>`).join("") +
+    cfg.order.map((s, i) => `<li draggable="true" data-i="${i}"><span class="nm">${SRCNAME[s]}${cfg.sources[s] ? "" : ' <span class="pill off" style="margin-left:6px">off</span>'}</span>
+      <button class="btn sm ghost" data-mv="${i}" data-d="-1" ${i === 0 ? "disabled" : ""} aria-label="Move up">↑</button><button class="btn sm ghost" data-mv="${i}" data-d="1" ${i === cfg.order.length - 1 ? "disabled" : ""} aria-label="Move down">↓</button><span class="grip" aria-hidden="true">⋮⋮</span></li>`).join("");
+}
+function moveOrder(i, j) { if (i === j || j < 0 || j >= cfg.order.length) return; const [x] = cfg.order.splice(i, 1); cfg.order.splice(j, 0, x); renderLadder(); markDirty(); }
+$("#ladder").addEventListener("click", e => { const b = e.target.closest("[data-mv]"); if (b) moveOrder(+b.dataset.mv, +b.dataset.mv + +b.dataset.d); });
+$("#ladder").addEventListener("dragstart", e => { const li = e.target.closest("[data-i]"); if (!li) return; dragI = +li.dataset.i; li.classList.add("drag"); e.dataTransfer.effectAllowed = "move"; });
+$("#ladder").addEventListener("dragover", e => { const li = e.target.closest("[data-i]"); if (li && dragI != null) { e.preventDefault(); $$("#ladder li").forEach(x => x.classList.toggle("over", x === li)); } });
+$("#ladder").addEventListener("drop", e => { const li = e.target.closest("[data-i]"); if (li && dragI != null) { e.preventDefault(); moveOrder(dragI, +li.dataset.i); } dragI = null; });
+$("#ladder").addEventListener("dragend", () => { dragI = null; $$("#ladder li").forEach(x => x.classList.remove("over", "drag")); });
+
+// ------------------------------------------------------------ save / discard
+async function save() {
+  if (!dirty()) return;
+  await act($("#saveBtn"), async () => {
+    const r = await dapi("config", { cfg });
+    cfg = structuredClone(r.cfg); delete cfg.at; saved = JSON.stringify(cfg); data.cfg = structuredClone(cfg); data.computed = r.computed;
     renderForms(); renderLive(); toast("Saved. The light updates within 10 seconds.");
-  } catch (er) { toast(er.message, true); }
-  $("#saveBtn").disabled = false;
-};
-$("#discardBtn").onclick = () => { cfg = JSON.parse(saved); renderForms(); renderSources(); };
+  });
+}
+$("#saveBtn").onclick = save;
+$("#discardBtn").onclick = () => { cfg = JSON.parse(saved); renderForms(); renderSources(); renderMini(); };
 
-$$("[data-st]").forEach(b => b.onclick = async () => {
-  try {
-    const r = await api(`d/${DEVICE}/status`, { status: b.dataset.st, minutes: +$("#holdSel").value, note: $("#noteIn").value });
-    data.computed = r.computed; toast(`${WORD[b.dataset.st]} for ${$("#holdSel").selectedOptions[0].text}`); load(true);
-  } catch (er) { toast(er.message, true); }
-});
-$("#clearBtn").onclick = async () => { try { await api(`d/${DEVICE}/status`, { status: "clear" }); toast("Back to automatic"); load(true); } catch (er) { toast(er.message, true); } };
-$("#updBtn").onclick = async () => { try { const r = await api(`d/${DEVICE}/update`, {}); toast("Installing " + r.v + ". About a minute."); load(true); } catch (er) { toast(er.message, true); } };
-$("#rebootBtn").onclick = async () => { try { await api(`d/${DEVICE}/restart`, {}); toast("The Indicate restarts within a few seconds."); load(true); } catch (er) { toast(er.message, true); } };
-$("#knockBtn2").onclick = async () => { try { const r = await api(`d/${DEVICE}/knocktest`, {}); toast("Sent to " + (r.sent || []).join(", ") + ". Check it now."); } catch (er) { toast(er.message, true); } };
-$("#testBtn").onclick = async () => { try { await api(`d/${DEVICE}/notify`, { text: $("#testText").value, from: "Web app" }); toast("Sent. Watch the screen."); } catch (er) { toast(er.message, true); } };
+// ------------------------------------------------------------ status
+$("#holdSeg").innerHTML = HOLDS.map(([v, l]) => `<button data-v="${v}">${l}</button>`).join("");
+function setHold(v) { hold = v; $$("#holdSeg button").forEach(b => b.classList.toggle("sel", +b.dataset.v === v)); }
+setHold(+localStorage.getItem("zi_hold") || 60);
+$("#holdSeg").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { setHold(+b.dataset.v); localStorage.setItem("zi_hold", hold); } });
+async function setStatus(st, btn) {
+  await act(btn, async () => {
+    const r = await dapi("status", { status: st, minutes: hold, note: $("#noteIn").value });
+    data.computed = r.computed; toast(`${WORD[st]} for ${HOLDS.find(h => h[0] === hold)?.[1] || hold + " min"}`); await load(true);
+  });
+}
+$("#stGrid").addEventListener("click", e => { const b = e.target.closest("[data-st]"); if (b) setStatus(b.dataset.st, b); });
+async function clearHold() { await act($("#clearBtn"), async () => { await dapi("status", { status: "clear" }); toast("Back to automatic"); await load(true); }); }
+$("#clearBtn").onclick = clearHold;
+$("#testBtn").onclick = e => act(e.currentTarget, async () => { await dapi("notify", { text: $("#testText").value || "Test notification", from: $("#testFrom").value || "Web app" }); toast("Sent. Watch the screen."); });
 
-// ---------- key rotation
+// ------------------------------------------------------------ keys (type-to-confirm)
 function modal(html) { $("#modalBody").innerHTML = html; $("#modal").classList.remove("hidden"); }
 function closeModal() { $("#modal").classList.add("hidden"); $("#modalBody").innerHTML = ""; }
 $("#modal").addEventListener("click", e => { if (e.target.id === "modal" || e.target.closest("[data-close]")) closeModal(); });
 $$("[data-rotate]").forEach(b => b.onclick = () => {
   const w = b.dataset.rotate;
-  const what = w === "ingest"
-    ? "Power Automate flows, Slack workflows and scripts stop working until you paste the new key into each of them."
+  const what = w === "ingest" ? "Power Automate flows, Slack workflows and scripts stop working until you paste the new key into each of them."
     : "The device stops getting updates until you send it the new key over USB with indicate-setup.ps1 (update SECRETS-do-not-share.json first).";
-  modal(`<h3>Replace the ${w} key?</h3><p class="small">${what}</p><div class="row" style="justify-content:flex-end;margin-top:14px"><button class="btn" data-close>Cancel</button><button class="btn danger" id="doRotate">Replace it</button></div>`);
-  $("#doRotate").onclick = async () => {
-    try {
-      const r = await api(`d/${DEVICE}/rotate`, { which: w });
-      modal(`<h3>New ${w} key</h3><p class="small">Copy it now. It won't be shown again. Save it in <span class="mono">SECRETS-do-not-share.json</span>${w === "ingest" ? ", then update each flow and script" : ", then run indicate-setup.ps1 with the device plugged in"}.</p>
-        <div class="keybox mono" id="newKey">${esc(r.key)}</div><div class="row" style="justify-content:flex-end"><button class="btn" data-copy="${esc(r.key)}">Copy</button><button class="btn pri" data-close>Done</button></div>`);
-      load(true);
-    } catch (er) { closeModal(); toast(er.message, true); }
-  };
+  modal(`<h3>Replace the ${w} key?</h3><p class="small muted">${what}</p><label class="f">Type <b>replace</b> to confirm</label><input type="text" id="rotConfirm" autocomplete="off">
+    <div class="row" style="justify-content:flex-end;margin-top:16px"><button class="btn ghost" data-close>Cancel</button><button class="btn danger" id="doRotate" disabled>Replace it</button></div>`);
+  $("#rotConfirm").focus();
+  $("#rotConfirm").oninput = e => $("#doRotate").disabled = e.target.value.trim().toLowerCase() !== "replace";
+  $("#doRotate").onclick = () => act($("#doRotate"), async () => {
+    const r = await dapi("rotate", { which: w });
+    modal(`<h3>New ${w} key</h3><p class="small muted">Copy it now. It won't be shown again. Save it in <span class="mono">SECRETS-do-not-share.json</span>${w === "ingest" ? ", then update each flow and script" : ", then run indicate-setup.ps1 with the device plugged in"}.</p>
+      <div class="keybox mono">${esc(r.key)}</div><div class="row" style="justify-content:flex-end"><button class="btn" data-copy="${esc(r.key)}">Copy</button><button class="btn pri" data-close>Done</button></div>`);
+    load(true);
+  });
+});
+
+// ------------------------------------------------------------ keyboard
+let gMode = false;
+document.addEventListener("keydown", e => {
+  if (!data || $("#app").classList.contains("hidden")) return;
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "s") { e.preventDefault(); save(); return; }
+  if (e.key === "Escape" && !$("#modal").classList.contains("hidden")) { closeModal(); return; }
+  if (typing() || e.ctrlKey || e.metaKey || e.altKey || !$("#modal").classList.contains("hidden")) return;
+  const k = e.key.toLowerCase();
+  if (gMode) { gMode = false; const p = PANES.find(x => x[3] === k); if (p) go(p[0]); return; }
+  if (k === "g") { gMode = true; setTimeout(() => gMode = false, 1200); return; }
+  const st = { 1: "busy", 2: "away", 3: "available", 4: "ooo" }[k];
+  if (st) setStatus(st, $(`[data-st="${st}"]`));
+  else if (k === "0" && !$("#clearBtn").disabled) clearHold();
+  else if (k === "r") load();
 });
 
 window.addEventListener("beforeunload", e => { if (dirty()) { e.preventDefault(); e.returnValue = ""; } });
-const h = location.hash.slice(1); if (h) { const b = $(`#tabs button[data-tab="${h}"]`); if (b) b.click(); }
+go(({ status: "overview" })[location.hash.slice(1)] || location.hash.slice(1) || "overview");
 api("me").then(showApp).catch(() => showLogin());
 })();
 </script>

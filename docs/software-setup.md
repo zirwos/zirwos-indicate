@@ -122,7 +122,7 @@ cd relay
 node publish-firmware.js            # or: node publish-firmware.js path/to/zirwos_indicate.ino.bin
 ```
 
-Then press **Install update** in the config app (Device tab), or on the board (Settings > Software). If the new version can't reach your relay within 10 minutes, or crashes first, the board goes back to the previous one.
+Then press **Install update** in the config app (Software page), or on the board (Settings > Software). If the new version can't reach your relay within 10 minutes, or crashes first, the board goes back to the previous one.
 
 ## 3. Connect the Indicate
 
@@ -144,15 +144,19 @@ Now the Indicate can run from any USB-C charger. Go on to [connect your status s
 
 ## The config app
 
-Open `<your relay>/app` and sign in with `APP_PASSWORD`. In it you can:
+Open `<your relay>/app` and sign in with `APP_PASSWORD`. It works on a phone too, follows your system's light or dark theme, and refreshes itself every 15 seconds while it is open. Its pages:
 
-- set a status by hand
-- see what each source last sent
-- set office hours
-- choose where a knock goes
-- change the board's brightness, colours and lock
-- see the board's health
-- restart the board or install updates
+| Page | What it does |
+|---|---|
+| Overview | What the light shows and why, the meeting you're in (with a progress bar) or a countdown to the next one, today's agenda, a status you set by hand with how long it holds, and a test notification to the screen |
+| Sources | Each source's live state, its address to copy, and an example request. Switch a source off to stop listening to it. |
+| Rules | Which source wins when they disagree (drag to reorder), how Teams Away, Offline and tentative meetings count, and work hours |
+| Knock | Where a knock goes (Teams, Slack, phone), a test knock, and recent knocks with what happened to each delivery |
+| Device | Your name and time zone, lamp brightness and colours with a live preview, office hours, visitor lock, and light shows |
+| Software | Install an update, restart the board, Wi-Fi signal, uptime, memory, crashes, and what the board reported |
+| Setup & keys | Other ways to set the board up, keyboard shortcuts, and replacing a key (type `replace` to confirm) |
+
+Keyboard shortcuts: `1` to `4` set Busy, Away, Available or Out of office, `0` goes back to automatic, `R` refreshes, and `Ctrl+S` saves.
 
 ## Troubleshooting
 

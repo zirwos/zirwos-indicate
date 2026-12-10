@@ -1490,8 +1490,12 @@ class RxCb : public BLECharacteristicCallbacks {
     if (bleBuf.length() > 1024) bleBuf = "";
   }
 };
-void bleStart() {
+#define BLE_NEEDS_RAM 80000
+bool bleStart() {
   if (!bleReady) {
+    // Bluetooth takes about 70 KB of internal RAM. Short of it, BLEDevice::init() waits forever for a
+    // host task that never started and the watchdog reboots the board, so don't begin without room.
+    if (heap_caps_get_free_size(MALLOC_CAP_INTERNAL) < BLE_NEEDS_RAM) return false;
     BLEDevice::init(devName);
     bleServer = BLEDevice::createServer();
     bleServer->setCallbacks(new SrvCb());
@@ -1505,16 +1509,22 @@ void bleStart() {
     bleReady = true;
   }
   bleServer->getAdvertising()->start();
+  return true;
 }
-void bleStop() { if (bleReady) bleServer->getAdvertising()->stop(); }
+// Give the memory back. Not from a Bluetooth callback (it would stop its own task), so loop() calls this.
+void bleStop() {
+  if (!bleReady) return;
+  bleReady = false; bleAuthed = false; bleTx = nullptr; bleServer = nullptr;
+  BLEDevice::deinit(false);
+}
 
 void enterSetup() {
   setupOn = true; setupStart = millis();
   snprintf(pairCode, sizeof pairCode, "%06lu", (unsigned long)(esp_random() % 1000000));
-  bleStart();
+  if (!bleStart()) { setupOn = false; emit("{\"event\":\"setup\",\"state\":\"no memory\"}"); return; }
   emit("{\"event\":\"setup\",\"state\":\"open\"}");
 }
-void leaveSetup() { setupOn = false; bleStop(); emit("{\"event\":\"setup\",\"state\":\"closed\"}"); }
+void leaveSetup() { setupOn = false; emit("{\"event\":\"setup\",\"state\":\"closed\"}"); }
 void onSetupCancel(lv_event_t *e) { leaveSetup(); }
 
 void emit(const char *json) {
@@ -1663,6 +1673,7 @@ void handleLine(const char *line, bool fromBle) {
       emit("{\"event\":\"settings\",\"from\":\"relay\"}");
     }
   }
+  if (doc["setup"] == "close" && setupOn) leaveSetup();
   if (doc["demo"].is<bool>()) { demo = doc["demo"]; if (demo) loadDemo(); }
   if (doc["show"].is<const char *>()) {
     const char *names[V_NUM] = {"boot","status","countdown","focus","idle","notify","knock","setup","screensaver","sources","menu","wifi","secrets","settings","agenda"};
@@ -1810,10 +1821,10 @@ void setup() {
   lv_init();
   lv_tick_set_cb(tickCb);
   lv_display_t *disp = lv_display_create(SCREEN_W, SCREEN_H);
-  size_t bufBytes = SCREEN_W * 40 * sizeof(uint16_t);   // 40 lines: leaves internal RAM for TLS (relay)
+  size_t bufBytes = SCREEN_W * 20 * sizeof(uint16_t);   // one 20-line buffer: Bluetooth needs the internal RAM
   void *b1 = heap_caps_malloc(bufBytes, MALLOC_CAP_DMA | MALLOC_CAP_INTERNAL);
-  void *b2 = heap_caps_malloc(bufBytes, MALLOC_CAP_DMA | MALLOC_CAP_INTERNAL);
-  lv_display_set_buffers(disp, b1, b2, bufBytes, LV_DISPLAY_RENDER_MODE_PARTIAL);
+  lv_display_set_buffers(disp, b1, nullptr, bufBytes,   // the flush waits, so a second buffer adds nothing
+                          LV_DISPLAY_RENDER_MODE_PARTIAL);
   lv_display_set_flush_cb(disp, flushCb);
   lv_indev_t *indev = lv_indev_create();
   lv_indev_set_type(indev, LV_INDEV_TYPE_POINTER);
@@ -1855,6 +1866,7 @@ void loop() {
   otaLoop();     // ota.ino
   sysLoop();     // system_health.ino
   if (setupOn && millis() - setupStart > SETUP_TIMEOUT_MS) leaveSetup();
+  if (bleReady && !setupOn && !bleConnected) bleStop();   // setup closed: free Bluetooth's memory
   if (knockScreen && knockSent && millis() - knockSentAt > 8000 && millis() - knockResultMs > 6000 && relayKnockState != KN_SENDING) { knockScreen = false; }
   { static int lastKn = KN_NONE;                                // delivery result: refresh the knock screen
     if (relayKnockState != lastKn) { lastKn = relayKnockState; knockResultMs = millis(); if (knockScreen && knockSent) updateKnock(); } }

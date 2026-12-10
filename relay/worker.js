@@ -1,4 +1,4 @@
-import { sanitizeDev, handleApp, appOp, computeWithConfig, meetingOut, addAct, agendaOut, forwardKnock, oooBackOut } from "./app.js";   // configuration web app (/app)
+import { sanitizeDev, handleApp, appOp, computeWithConfig, COMPUTE_KEYS, meetingOut, addAct, agendaOut, forwardKnock, oooBackOut } from "./app.js";   // configuration web app (/app)
 // Zirwos Indicate relay (Cloudflare Worker + one Durable Object per device)
 //
 // Sources push in, the device polls out. Nothing here ever reaches into anyone's tenant:
@@ -276,18 +276,19 @@ export class Device {
       case "event": {
         const isKnock = !!body && String(body.event || "").toLowerCase() === "knock";
         const nid = isKnock && body.nid ? String(body.nid).slice(0, 16) : "";
+        const pre = await st.get(["knockNids", "knockRetry", "events", "knockSeq", "knocks"]);
         if (nid) {                                                   // the board re-sends until it hears back
-          const seen = (await st.get("knockNids")) || [];
-          if (seen.includes(nid)) return json({ ok: true, dup: true, fwd: (await st.get("knockRetry")) ? "pending" : "sent" });
+          const seen = pre.get("knockNids") || [];
+          if (seen.includes(nid)) return json({ ok: true, dup: true, fwd: pre.get("knockRetry") ? "pending" : "sent" });
           await st.put("knockNids", [nid, ...seen].slice(0, 20));
         }
-        const evs = (await st.get("events")) || [];
+        const evs = pre.get("events") || [];
         evs.unshift({ ...body, at: now });
         await st.put("events", evs.slice(0, 20));
         if (!isKnock) return json({ ok: true });
-        const seq = ((await st.get("knockSeq")) || 0) + 1;           // knock feed for GET /knocks
+        const seq = (pre.get("knockSeq") || 0) + 1;                  // knock feed for GET /knocks
         await st.put("knockSeq", seq);
-        const knocks = (await st.get("knocks")) || [];
+        const knocks = pre.get("knocks") || [];
         knocks.unshift({ id: seq, at: now, from: String(body.from || "").slice(0, 40), text: String(body.text || body.msg || "").slice(0, 120) });
         await st.put("knocks", knocks.slice(0, KNOCK_KEEP));
         if (body.test) return json({ ok: true, fwd: "test" });       // a "test": true knock only lands in the feed
@@ -310,26 +311,28 @@ export class Device {
         return json({ ok: true });
       }
       case "poll": {
+        // The board polls every few seconds, so this path reads everything in one round trip and writes as little as it can.
         const since = parseInt(url.searchParams.get("n") || "0", 10) || 0;
         const q = k => String(url.searchParams.get(k) || "").slice(0, 200);
         const fwv = q("fw").slice(0, 16);
-        await st.put("lastPoll", { at: now, fw: fwv, rssi: q("rssi"), up: +q("up") || 0, heap: +q("heap") || 0, reset: q("rr").slice(0, 20), safe: q("safe") === "1" });
+        const pre = await st.get([...COMPUTE_KEYS, "lastPoll", "crash", "cmd_reboot", "notes", "fw", "fw_go", "cmd_fx"]);
+        const lp = { at: now, fw: fwv, rssi: q("rssi"), up: +q("up") || 0, heap: +q("heap") || 0, reset: q("rr").slice(0, 20), safe: q("safe") === "1" };
+        const prevLp = pre.get("lastPoll");
+        // "Online" in the app means a check-in within 40 s; refreshing this every 20 s (or on a restart/version change) halves the writes.
+        if (!prevLp || now - prevLp.at >= 20 || prevLp.fw !== lp.fw || prevLp.reset !== lp.reset || prevLp.safe !== lp.safe || lp.up < prevLp.up) await st.put("lastPoll", lp);
         if (q("crash")) {                                            // kept until the next, different crash
-          const c = await st.get("crash");
+          const c = pre.get("crash");
           if (!c || c.text !== q("crash")) await st.put("crash", { at: now, fw: fwv, reset: q("rr").slice(0, 20), text: q("crash") });
         }
-        const cmd = await st.get("cmd_reboot");
-        if (cmd && (+q("rb") === cmd.id || now - cmd.at > 600)) await st.delete("cmd_reboot");
-        const out = await this.compute(st, now);
-        const notes = ((await st.get("notes")) || []).filter(n => n.id > since && now - n.at < 3600).reverse();
-        const fw = await st.get("fw");
-        if (fw && newer(fw.v, fwv)) {
-          const go = await st.get("fw_go");
-          out.fw = { v: fw.v, size: fw.size, sha: fw.sha, sig: fw.sig, go: !!go && go.v === fw.v && now - go.at < 900 };
-        } else if (fw && await st.get("fw_go")) await st.delete("fw_go");
-        const show = await st.get("cmd_fx");                        // "Play" pressed in the web app
+        let reboot = pre.get("cmd_reboot");
+        if (reboot && (+q("rb") === reboot.id || now - reboot.at > 600)) { await st.delete("cmd_reboot"); reboot = null; }
+        const out = await this.compute(st, now, pre);
+        const notes = (pre.get("notes") || []).filter(n => n.id > since && now - n.at < 3600).reverse();
+        const fw = pre.get("fw"), go = pre.get("fw_go");
+        if (fw && newer(fw.v, fwv)) out.fw = { v: fw.v, size: fw.size, sha: fw.sha, sig: fw.sig, go: !!go && go.v === fw.v && now - go.at < 900 };
+        else if (fw && go) await st.delete("fw_go");
+        const show = pre.get("cmd_fx");                              // "Play" pressed in the web app
         if (show && now - show.id < 60) out.fx = show;
-        const reboot = await st.get("cmd_reboot");
         if (reboot) out.reboot = reboot.id;
         const etag = '"' + (await sha256(JSON.stringify(out) + "|" + notes.map(n => n.id).join(","))).slice(0, 16) + '"';
         if (req.headers.get("if-none-match") === etag) return new Response(null, { status: 304, headers: { etag } });
@@ -386,10 +389,11 @@ export class Device {
   // What the device should show at time `now`. Highest wins:
   //   1. a /push status still inside its hold     2. Out of office (Teams, calendar all-day OOF, auto-reply)
   //   3. fresh Teams presence                     4. Slack status          5. calendar
-  async compute(st, now) {
-    const appCfg = await st.get("app_cfg");          // settings saved in the web app
-    if (appCfg) return computeWithConfig(st, now, appCfg);
-    const [manual, teams, slack, cal] = await Promise.all(["manual", "teams", "slack", "calendar"].map(k => st.get(k)));
+  async compute(st, now, pre) {
+    pre = pre || await st.get(COMPUTE_KEYS);         // one storage round trip for everything below
+    const appCfg = pre.get("app_cfg");               // settings saved in the web app
+    if (appCfg) return computeWithConfig(st, now, appCfg, pre);
+    const manual = pre.get("manual"), teams = pre.get("teams"), slack = pre.get("slack"), cal = pre.get("calendar");
     const out = { status: null, src: null, note: "", meeting: null, next: null };
 
     let curEv = null, nextEv = null, calStatus = null;
@@ -421,7 +425,7 @@ export class Device {
     if (!out.status) delete out.status, delete out.src;
     else out.demo = false;
     addAct(out, teamsFresh ? teams : null, curEv, manual && now < manual.until);
-    const wx = await st.get("x_weather"); if (wx) out.weather = wx;
+    const wx = pre.get("x_weather"); if (wx) out.weather = wx;
     oooBackOut(out, cal && now - cal.at < CALENDAR_FRESH_S ? cal : null, manual && now < manual.until ? manual : null, now, "America/Los_Angeles");
     return out;
   }
@@ -456,11 +460,17 @@ export default {
   },
 };
 
+let SETUP_ETAG = "";
 async function route(req, env) {
     const url = new URL(req.url);
     const p = url.pathname.replace(/\/+$/, "");
     if (req.method === "OPTIONS") return new Response(null, { status: 204 });
-    if ((p === "" || p === "/setup") && (req.method === "GET" || req.method === "HEAD")) return new Response(req.method === "HEAD" ? null : APP_HTML, { headers: APP_HEADERS });
+    if ((p === "" || p === "/setup") && (req.method === "GET" || req.method === "HEAD")) {
+      SETUP_ETAG = SETUP_ETAG || '"' + (await sha256(APP_HTML)).slice(0, 20) + '"';
+      const headers = { ...APP_HEADERS, etag: SETUP_ETAG };
+      if ((req.headers.get("if-none-match") || "").includes(SETUP_ETAG)) return new Response(null, { status: 304, headers });
+      return new Response(req.method === "HEAD" ? null : APP_HTML, { headers });
+    }
     if (p === "/health") return json({ ok: true, service: "zirwos-indicate-relay", v: 1 });
     if (p === "/app" || p.startsWith("/app/") || p.startsWith("/v1/app/")) return handleApp(req, env, url, p);
 

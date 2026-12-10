@@ -24,6 +24,8 @@ bool fxFrame();
 void fxPlay(int fx);
 void lightShowsOpen();       // settings_screen.ino
 
+extern bool bleReady;       // Bluetooth is on (setup open or a device connected)
+
 // ---- health (system_health.ino) ----
 extern bool safeMode;             // 3+ crashes shortly after boot: low power, relay delayed
 extern char crashInfo[200];       // short summary of the stored crash report, "" if the last restart was normal

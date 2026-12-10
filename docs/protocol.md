@@ -116,7 +116,7 @@ Relay (calendar not refreshing until a reboot): the device now asks for the full
 
 ## Added in 1.7.0
 
-- **Device settings from the relay web app** (Device tab > On the device). The relay answer carries {"settings":{"v":<version>,"brightness":..,"colors":{..},"hours":{..},"saver":{"rotate":..},"lock":..,"titles":..}} (sparse: only fields set in the web app, same names as the USB commands). The device applies it once per  (stored as pref rs_v) and emits {"event":"settings","from":"relay"}. A later change on the device sticks until the web app saves a new version.
+- **Device settings from the relay web app** (Device page > Lamps and Behaviour). The relay answer carries {"settings":{"v":<version>,"brightness":..,"colors":{..},"hours":{..},"saver":{"rotate":..},"lock":..,"titles":..}} (sparse: only fields set in the web app, same names as the USB commands). The device applies it once per  (stored as pref rs_v) and emits {"event":"settings","from":"relay"}. A later change on the device sticks until the web app saves a new version.
 
 
 ## Relay: knock to Teams
@@ -124,10 +124,10 @@ Relay (calendar not refreshing until a reboot): the device now asks for the full
 - A device `knock` event is forwarded to a Teams Power Automate webhook flow if the Worker secret `KNOCK_WEBHOOK` is set (`wrangler secret put KNOCK_WEBHOOK`), as an Adaptive Card; at most one per minute. The result shows next to the event under Device > From the device. Web app > Status > Try it has a test button.
 
 
-- Knock destinations are chosen in the web app (Device > Where a knock goes): Teams (secret KNOCK_WEBHOOK), Slack incoming webhook (KNOCK_SLACK), phone push via ntfy (KNOCK_NTFY). Any combination; each needs its Worker secret.
+- Knock destinations are chosen in the web app (Knock page): Teams (secret KNOCK_WEBHOOK), Slack incoming webhook (KNOCK_SLACK), phone push via ntfy (KNOCK_NTFY). Any combination; each needs its Worker secret.
 
 
-- Knock addresses are pasted into the web app (Device > Where a knock goes) and stored in the Device object (app_knock_urls, never returned to the browser). The Worker secrets KNOCK_WEBHOOK / KNOCK_SLACK / KNOCK_NTFY remain as a fallback.
+- Knock addresses are pasted into the web app (Knock page) and stored in the Device object (app_knock_urls, never returned to the browser). The Worker secrets KNOCK_WEBHOOK / KNOCK_SLACK / KNOCK_NTFY remain as a fallback.
 
 
 ## Added in 1.8.0
@@ -140,7 +140,7 @@ Relay (calendar not refreshing until a reboot): the device now asks for the full
 **Knock.** The board posts `{"event":"knock","at":..,"nid":".."}` to `POST /v1/d/:id/event` (device key) and retries for 15 min.
 `nid` stops duplicates. The answer's `fwd` is `sent`, `pending` (the relay retries after 30 s, 2, 5 and 15 min) or `none`.
 
-**Updates.** Build, then `node publish-firmware.js` in `indicate-relay`, then press Install update (web app, Device tab, or board Settings > Software).
+**Updates.** Build, then `node publish-firmware.js` in `indicate-relay`, then press Install update (web app, Software page, or board Settings > Software).
 The file is signed with `OTA-SIGNING-KEY-do-not-share.pem` (back it up; never share it). A new version has 10 minutes to reach the relay,
 otherwise (or if it crashes first) the board returns to the previous one. Poll answers carry `fw {v,size,sha,sig,go}`; the file is `GET /v1/d/:id/fw?v=`.
 

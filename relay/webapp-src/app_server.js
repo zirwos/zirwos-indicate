@@ -257,10 +257,14 @@ export function addAct(out, teams, curEv, held) {
   if (teams && a && teams.actAt) out.act_since = teams.actAt;
 }
 
-export async function computeWithConfig(st, now, cfgIn) {
+// Everything compute() reads, fetched in one storage round trip (st.get([...]) returns a Map).
+export const COMPUTE_KEYS = ["app_cfg", "manual", "teams", "slack", "calendar", "x_weather"];
+
+export async function computeWithConfig(st, now, cfgIn, pre) {
   const cfg = sanitizeCfg(cfgIn);
   const PRESENCE_FRESH_S = 5 * 60, CALENDAR_FRESH_S = 26 * 3600;
-  const [manual, teams, slack, cal] = await Promise.all(["manual", "teams", "slack", "calendar"].map(k => st.get(k)));
+  pre = pre || await st.get(COMPUTE_KEYS);
+  const manual = pre.get("manual"), teams = pre.get("teams"), slack = pre.get("slack"), cal = pre.get("calendar");
   const out = { status: null, src: null, note: "", meeting: null, next: null };
   const on = cfg.sources;
 
@@ -307,7 +311,7 @@ export async function computeWithConfig(st, now, cfgIn) {
   if (!out.status) delete out.status, delete out.src;
   else out.demo = false;
   addAct(out, teamsStatus && out.src === "Teams" ? teams : null, curEv, manualOk || out.src === "Hours");
-  const wx = await st.get("x_weather"); if (wx) out.weather = wx;
+  const wx = pre.get("x_weather"); if (wx) out.weather = wx;
   oooBackOut(out, on.calendar && cal && now - cal.at < CALENDAR_FRESH_S ? cal : null, manualOk ? manual : null, now, cfg.tz);
   // On-device settings ride along on every answer; the device applies them once per version (dev.v).
   if (cfg.dev && cfg.dev.v) out.settings = cfg.dev;
@@ -331,8 +335,8 @@ const KNOCK_SECRET = { teams: "KNOCK_WEBHOOK", slack: "KNOCK_SLACK", phone: "KNO
 // a Worker secret of the name above still works as a fallback.
 const KNOCK_HOSTS = { teams: /(^|\.)(logic\.azure\.com|powerplatform\.com|office\.com|webhook\.office\.com)$/i, slack: /^hooks\.slack\.com$/i, phone: null };
 const knockUrl = (env, urls, k) => urls[k] || env[KNOCK_SECRET[k]] || "";
-export async function knockSet(env, st) {
-  const urls = (await st.get("app_knock_urls")) || {};
+export async function knockSet(env, st, preUrls) {
+  const urls = preUrls || (await st.get("app_knock_urls")) || {};
   return Object.fromEntries(Object.keys(KNOCK_SECRET).map(k => {
     const u = knockUrl(env, urls, k); let host = "";
     try { host = new URL(u).hostname; } catch {}
@@ -396,17 +400,18 @@ export async function appOp(dev, req, op, now) {
 
   switch (op) {
     case "app_overview": {
-      const get = k => st.get(k);
-      const [teams, slack, cal, manual, lastPoll, events, notes] = await Promise.all(
-        ["teams", "slack", "calendar", "manual", "lastPoll", "events", "notes"].map(get));
-      const computed = await dev.compute(st, now);
+      // One storage round trip for the whole page (it is fetched every 15 s while the app is open).
+      const pre = await st.get([...COMPUTE_KEYS, "lastPoll", "events", "notes", "dev_state", "crash", "fw", "fw_go", "cmd_reboot", "app_knock_urls"]);
+      const teams = pre.get("teams"), slack = pre.get("slack"), cal = pre.get("calendar"), manual = pre.get("manual");
+      const events = pre.get("events"), notes = pre.get("notes"), f = pre.get("fw");
+      const computed = await dev.compute(st, now, pre);
       return json({
         now, cfg, configured: !!prev, keysAt: keys.at || 0, ingestAt: keys.ingestAt || keys.at || 0, deviceAt: keys.deviceAt || keys.at || 0,
-        computed, lastPoll: lastPoll || null,
-        devState: (await st.get("dev_state")) || null,
-        crash: (await st.get("crash")) || null,
-        firmware: (await st.get("fw").then(f => f && { v: f.v, size: f.size, at: f.at })) || null,
-        updating: !!(await st.get("fw_go")), restarting: !!(await st.get("cmd_reboot")),
+        computed, lastPoll: pre.get("lastPoll") || null,
+        devState: pre.get("dev_state") || null,
+        crash: pre.get("crash") || null,
+        firmware: f ? { v: f.v, size: f.size, at: f.at } : null,
+        updating: !!pre.get("fw_go"), restarting: !!pre.get("cmd_reboot"),
         sources: {
           teams: teams ? { status: teams.status, raw: teams.raw, activity: teams.activity, at: teams.at } : null,
           slack: slack ? { status: slack.status, text: slack.text, at: slack.at } : null,
@@ -416,7 +421,7 @@ export async function appOp(dev, req, op, now) {
         events: (events || []).slice(0, 10),
         notes: (notes || []).slice(0, 5),
         tzList: TZ_LIST.map(t => [t[0], t[1]]),
-        knockSet: await knockSet(dev.env, st),
+        knockSet: await knockSet(dev.env, st, pre.get("app_knock_urls")),
       });
     }
     case "app_config": {
@@ -494,15 +499,18 @@ export async function appOp(dev, req, op, now) {
 }
 
 // ------------------------------------------------------------------ public routes
+let UI_ETAG = "";
 export async function handleApp(req, env, url, p) {
   if (p === "/app" || p === "/app/index.html") {
-    if (req.method !== "GET") return json({ error: "use GET" }, 405);
-    return new Response(UI_HTML, {
-      headers: {
-        "content-type": "text/html; charset=utf-8", ...SEC_HEADERS,
-        "content-security-policy": "default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
-      },
-    });
+    if (req.method !== "GET" && req.method !== "HEAD") return json({ error: "use GET" }, 405);
+    // The page only changes on deploy: a content hash lets the browser revalidate with a 304 instead of re-downloading it.
+    UI_ETAG = UI_ETAG || '"' + (await sha256hex(UI_HTML)).slice(0, 20) + '"';
+    const headers = {
+      "content-type": "text/html; charset=utf-8", ...SEC_HEADERS, "cache-control": "no-cache", etag: UI_ETAG,
+      "content-security-policy": "default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
+    };
+    if ((req.headers.get("if-none-match") || "").includes(UI_ETAG)) return new Response(null, { status: 304, headers });
+    return new Response(req.method === "HEAD" ? null : UI_HTML, { headers });
   }
   if (!p.startsWith("/v1/app/")) return json({ error: "not found" }, 404);
   if (!env.APP_PASSWORD) return json({ error: "The app has no password yet. Set it with: npx wrangler secret put APP_PASSWORD" }, 503);
