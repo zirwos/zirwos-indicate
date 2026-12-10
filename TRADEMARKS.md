@@ -12,4 +12,4 @@ Please don't, without permission:
 - sell units, kits or modified designs under the Zirwos name or with the Zirwos logo
 - use the name or logo in a way that suggests your version is official or endorsed
 
-If you sell or publish your own version, remove the engraved logo from `P4-side-panel-logo` (the STEP file is in `hardware/cad/parts/`) and from the firmware's boot screen (`wordmark.c`), and give it your own name.
+If you sell or publish your own version, remove the engraved logo from `P4-side-panel-logo` (the STEP file is in `hardware/cad/parts/`) and from the firmware's boot screen (`wordmark.c`), swap the logo files in `relay/webapp-src/brand/` (the relay's web pages), and give it your own name.

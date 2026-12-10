@@ -513,7 +513,7 @@ export async function handleApp(req, env, url, p) {
     UI_ETAG = UI_ETAG || '"' + (await sha256hex(UI_HTML)).slice(0, 20) + '"';
     const headers = {
       "content-type": "text/html; charset=utf-8", ...SEC_HEADERS, "cache-control": "no-cache", etag: UI_ETAG,
-      "content-security-policy": "default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
+      "content-security-policy": "default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
     };
     if ((req.headers.get("if-none-match") || "").includes(UI_ETAG)) return new Response(null, { status: 304, headers });
     return new Response(req.method === "HEAD" ? null : UI_HTML, { headers });

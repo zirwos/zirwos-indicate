@@ -1,6 +1,22 @@
 const fs = require('fs'), path = require('path');
 const dir = __dirname;
-const html = fs.readFileSync(path.join(dir, 'ui.html'), 'utf8');
+const html = brandHtml(fs.readFileSync(path.join(dir, 'ui.html'), 'utf8'));
+
+// Zirwos brand assets from webapp-src/brand: two SVG symbols, two PNG logos and the favicon.
+function brandHtml(s) {
+  const rd = f => fs.readFileSync(path.join(dir, 'brand', f));
+  const svgBody = f => rd(f).toString('utf8').replace(/<\?xml[^>]*>|<title>[^<]*<\/title>/g, '').match(/<svg[^>]*>([\s\S]*)<\/svg>/)[1].trim();
+  const vb = f => rd(f).toString('utf8').match(/viewBox="([^"]+)"/)[1];
+  const markBody = svgBody('zirwos-mark.svg');
+  const sym = {
+    Z_MARK_SYMBOL: '<symbol id="i-logo" viewBox="' + vb('zirwos-mark.svg') + '"><g fill="currentColor">' + markBody + '</g></symbol>',
+    Z_WORD_SYMBOL: '<symbol id="z-word" viewBox="' + vb('indicate-wordmark.svg') + '"><g fill="currentColor">' + svgBody('indicate-wordmark.svg').replace(/ fill="[^"]*"/g, '') + '</g></symbol>',
+    Z_LOGO_ON_DARK: 'data:image/png;base64,' + rd('zirwos-logo-on-dark.png').toString('base64'),
+    Z_LOGO_ON_LIGHT: 'data:image/png;base64,' + rd('zirwos-logo-on-light.png').toString('base64'),
+    Z_FAVICON: 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="' + vb('zirwos-mark.svg') + '" fill="#0B1F3A"><style>@media (prefers-color-scheme:dark){g{fill:#eef4ff}}</style><g>' + markBody + '</g></svg>'),
+  };
+  return s.replace(/\{\{(Z_[A-Z_]+)\}\}/g, (m, k) => { if (!(k in sym)) throw new Error('unknown brand slot ' + k); return sym[k]; });
+}
 const srv = fs.readFileSync(path.join(dir, 'app_server.js'), 'utf8')
   .replace('import { UI_HTML } from "./app_ui.js";', () => 'const UI_HTML = ' + JSON.stringify(html) + ';');
 const out = path.join(dir, '..', 'app.js');
