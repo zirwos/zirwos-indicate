@@ -76,6 +76,12 @@ St undoPrev = AVAIL;
 uint32_t undoUntil = 0;
 char srcLabel[16] = "Ready";
 char awayNote[40] = "Back in about 15 min";
+// 2.1.3: the two lines under Out of office, set over USB or from the relay web app
+// ({"ooo_msg":{"label":"..","text":".."}}, {"ooo_msg":"reset"}). Saved as prefs ooo_l / ooo_t.
+#define OOO_LABEL_DEFAULT "Auto-reply is on"
+#define OOO_TEXT_DEFAULT  "Urgent? Use Slack"
+char oooLabel[40] = OOO_LABEL_DEFAULT;
+char oooText[48] = OOO_TEXT_DEFAULT;
 char oooBack[40] = "Back soon";
 char backDate[12] = ""; time_t backAt = 0;   // when the out-of-office ends (relay: "back" date or "back_at" time)
 extern uint8_t hoursDays;
@@ -1005,7 +1011,7 @@ void updateStatus() {
       snprintf(buf, sizeof buf, "Back by %s", e); setTxt(sDv, buf);
     } else { setTxt(sDl, "Away"); setTxt(sDv, awayNote); }
   } else if (s == OOO) {
-    setTxt(sDl, "Auto-reply is on"); setTxt(sDv, "Urgent? Use Slack");
+    setTxt(sDl, oooLabel); setTxt(sDv, oooText);
   } else if (nextMtg.valid && nextMtg.start > n) {
     setTxt(sDl, "Next on calendar");
     char e[16]; fmtClock(nextMtg.start, e, sizeof e);
@@ -1807,6 +1813,8 @@ void setup() {
   fxBegin();    // effects.ino
   strlcpy(tzStr, prefs.getString("tz", DEFAULT_TZ).c_str(), sizeof tzStr);
   strlcpy(owner, prefs.getString("owner", DEFAULT_OWNER).c_str(), sizeof owner);
+  strlcpy(oooLabel, prefs.getString("ooo_l", OOO_LABEL_DEFAULT).c_str(), sizeof oooLabel);
+  strlcpy(oooText, prefs.getString("ooo_t", OOO_TEXT_DEFAULT).c_str(), sizeof oooText);
   visitorLock = prefs.getBool("lock", true);
   showTitles = prefs.getBool("titles", true);
   settingsBegin();   // settings_screen.ino: brightness, lamp colours, office hours

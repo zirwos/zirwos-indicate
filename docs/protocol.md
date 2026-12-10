@@ -152,3 +152,8 @@ Three crashes shortly after boot start safe mode: dim lamps and screen, lower Wi
 **Settings sync.** The board posts `{applied, settings}` to `POST /v1/d/:id/state` (device key) at boot and on every change. The web app shows those values; a web change is sent until the board reports it applied.
 
 **Light shows (2.1.0).** `{"fx":"all"}` or a name (christmas, halloween, july4, newyear, valentine, stpatrick, easter, thanksgiving, rainbow) or `off`. `{"holidays":false}` turns the automatic holiday shows off. On the board: Menu > Light shows.
+
+
+## 2.1.3: Out of office message
+
+`{"ooo_msg":{"label":"Auto-reply is on","text":"Urgent? Use Slack"}}` sets the two lines under Out of office (an empty string hides a line). `{"ooo_msg":"reset"}` restores the defaults. They are saved on the board, shown in `{"get":"settings"}`, and can be set from the relay web app (Device > Out of office message).

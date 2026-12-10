@@ -386,6 +386,7 @@ static void settingsReport() {
   snprintf(t, sizeof t, "%02d:%02d", hoursEnd / 60, hoursEnd % 60); hr["end"] = t;
   hr["now"] = inOfficeHours();
   s["saver_rotate"] = saverRotate;
+  s["ooo_msg"]["label"] = oooLabel; s["ooo_msg"]["text"] = oooText;
   s["clock"] = ntpSynced ? "ntp" : timeValid ? "set" : "unset";
   s["tz"] = tzStr;
   time_t n = nowT(); struct tm tm; localtime_r(&n, &tm); char lt[24]; strftime(lt, sizeof lt, "%Y-%m-%d %H:%M:%S", &tm); s["local"] = lt;
@@ -406,6 +407,13 @@ void settingsCommand(JsonDocument &doc) {
   }
   if (doc["saver"].is<JsonObject>() && doc["saver"]["rotate"].is<bool>()) { saverRotate = doc["saver"]["rotate"]; prefs.putBool("sv_rot", saverRotate); changed = true; }
   if (doc["holidays"].is<bool>()) { fxSetHolidays(doc["holidays"]); changed = true; }
+  if (doc["ooo_msg"].is<const char *>() && !strcmp(doc["ooo_msg"], "reset")) {
+    strlcpy(oooLabel, OOO_LABEL_DEFAULT, sizeof oooLabel); strlcpy(oooText, OOO_TEXT_DEFAULT, sizeof oooText);
+    prefs.remove("ooo_l"); prefs.remove("ooo_t"); changed = true;
+  } else if (doc["ooo_msg"].is<JsonObject>()) {   // an empty string hides that line
+    if (doc["ooo_msg"]["label"].is<const char *>()) { strlcpy(oooLabel, doc["ooo_msg"]["label"], sizeof oooLabel); prefs.putString("ooo_l", oooLabel); changed = true; }
+    if (doc["ooo_msg"]["text"].is<const char *>()) { strlcpy(oooText, doc["ooo_msg"]["text"], sizeof oooText); prefs.putString("ooo_t", oooText); changed = true; }
+  }
   if (doc["hours"].is<JsonObject>()) {
     JsonObject h = doc["hours"];
     if (h["on"].is<bool>()) hoursOn = h["on"];
@@ -437,6 +445,7 @@ String settingsSnapshot() {
   s["lock"] = visitorLock;
   s["titles"] = showTitles;
   s["holidays"] = holidaysOn;
+  s["ooo_msg"]["label"] = String(oooLabel); s["ooo_msg"]["text"] = String(oooText);
   String out; serializeJson(d, out);
   return out;
 }
