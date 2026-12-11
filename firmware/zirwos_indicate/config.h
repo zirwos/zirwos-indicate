@@ -2,7 +2,7 @@
 // Board: Waveshare ESP32-S3-Touch-LCD-2.8 (V2: CST3530 touch at I2C 0x58)
 #pragma once
 
-#define FW_VERSION      "2.1.3"
+#define FW_VERSION      "2.2.0"
 
 // ---- Pins (Waveshare schematic, confirmed on the bench) ----
 #define PIN_LED         18
