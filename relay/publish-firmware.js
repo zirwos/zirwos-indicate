@@ -30,6 +30,9 @@ function writeHeader(privatePem) {
   const secrets = JSON.parse(fs.readFileSync(path.join(__dirname, "SECRETS-do-not-share.json"), "utf8").replace(/^﻿/, ""));
   const version = /#define\s+FW_VERSION\s+"([\d.]+)"/.exec(fs.readFileSync(path.join(fwDir, "zirwos_indicate", "config.h"), "utf8"))[1];
   const binArg = process.argv.slice(2).find(a => !a.startsWith("--"));
+  const binPath = binArg || path.join(fwDir, "build", "zirwos_indicate.ino.bin");
+  if (!fs.existsSync(binPath)) throw new Error("no firmware file at " + binPath + ": compile first, or give the path to the .bin");
+  const bin = fs.readFileSync(binPath);
   if (!bin.includes(Buffer.from(version))) throw new Error("the built file does not contain version " + version + ": compile first");
   const sha = crypto.createHash("sha256").update(bin).digest("hex");
   const sig = crypto.sign("sha256", Buffer.from(`zirwos-fw|${version}|${sha}`), fs.readFileSync(keyFile, "utf8")).toString("hex");

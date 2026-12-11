@@ -1,6 +1,6 @@
 # Zirwos Indicate - local setup over USB (run on your home PC, never on the work PC)
 #
-#   Right-click > Run with PowerShell, or:  powershell -ExecutionPolicy Bypass -File .\indicate-setup.ps1
+#   Right-click > Run with PowerShell, or:  powershell -ExecutionPolicy Bypass -File .\indicate-setup.ps1   (add -Port COM5 to pick the port)
 #
 # 1. Wi-Fi: asks for your network name and password here on your PC and sends them straight to the
 #    Indicate over USB. Nothing is saved on the PC or sent anywhere else.
@@ -18,6 +18,14 @@ function Send-Line($sp, $obj) {
   Start-Sleep -Milliseconds 600
   $out = $sp.ReadExisting()
   return $out
+}
+
+if (-not $Port) {
+  # No -Port given: use the only serial port if there is one, otherwise ask.
+  $ports = @([System.IO.Ports.SerialPort]::GetPortNames() | Sort-Object -Unique)
+  if ($ports.Count -eq 1) { $Port = $ports[0]; Write-Host "Using $Port" }
+  elseif ($ports.Count -eq 0) { Write-Host "No serial port found. Plug the Indicate in with a USB data cable and try again." -ForegroundColor Red; exit 1 }
+  else { $Port = Read-Host ("Which port is the Indicate? (" + ($ports -join ", ") + ")") }
 }
 
 $sp = New-Object System.IO.Ports.SerialPort $Port, 115200, None, 8, One
