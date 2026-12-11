@@ -26,8 +26,7 @@ No, only 2.4 GHz. Most routers broadcast both. Guest networks with a sign-in web
 Not built in yet. Anything that can send a web request can use the [`/push` address](8-connect-status-sources.md#webhooks-and-scripts), for example a Google Apps Script. Contributions welcome.
 
 **Can I put the screen on the left?**
-<!-- ROTATION: update when the 180° setting ships. -->
-The parts support it (the wing goes in upside down), but the picture also has to turn 180°. That setting is being added to the firmware; until then, build with the screen on the right.
+Yes. The wing goes in upside down, then turn on **Menu > Settings > Rotate screen 180°** on the Indicate (or **Device** in the settings app). It's off by default and needs firmware 2.2.0 or newer.
 
 **Can I have more than one Indicate?**
 Yes. Create keys for each device ID (`indicate-01`, `indicate-02`...) on the setup page. The settings app manages one device at a time (set by the `APP_DEVICE` secret).
@@ -64,6 +63,7 @@ The designs are open source, but "Zirwos" and the logo are trademarks. Read [TRA
 
 | Problem | Try this |
 |---|---|
+| The picture or touch is upside down | Turn **Rotate screen 180°** on (or off) in **Menu > Settings**. |
 | The screen shows demo screens | Turn demo mode off on the setup page (step 4), or send `{"demo":false}` over USB. It also turns off by itself when the first real status arrives. |
 | **Menu > Sources** says Wi-Fi isn't connected | Only 2.4 GHz networks work. Check the password and send Wi-Fi again, or use **Menu > Wi-Fi**. |
 | The setup page can't find the Indicate | Use Chrome or Edge, not Safari or Firefox. Close anything else using the USB port. |

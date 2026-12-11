@@ -11,6 +11,5 @@ Thanks for helping. Issues and pull requests are welcome for the firmware, the r
 
 Ideas that would help:
 
-- A firmware setting to turn the display and touch 180°, for the screen on the left (in progress)
 - Google Calendar and Google Meet sources
 - A 5 V barrel-jack variant of the enclosure

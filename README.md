@@ -86,8 +86,7 @@ There is one set of parts. The display wing slides into either side of the body,
 
 ![Screen on the left](hardware/renders/05-screen-on-left.png)
 
-<!-- ROTATION: update this note when the 180° rotation setting ships in the firmware. -->
-> **Screen on the left:** the picture needs turning 180°. A rotation setting is being added to the firmware; until it's released, a left-side screen shows upside down, so build with the screen on the right for now.
+> **Screen on the left:** turn on **Menu > Settings > Rotate screen 180°** on the Indicate (or **Device** in the settings app) so the picture and touch are the right way up. Needs firmware 2.2.0 or newer.
 
 ## License
 

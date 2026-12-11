@@ -41,7 +41,7 @@ Seat the three LED boards in the black LED carrier (P6): **red at the top, amber
 The wing (with the screen) slides into one side of the housing, and the logo panel (P4) fills the other side.
 
 - **Screen on the right:** use the wing the way it's printed.
-- **Screen on the left:** turn the wing upside down. <!-- ROTATION: update when the 180° setting ships. --> The picture then needs turning 180° in the firmware. That setting is still being added, so for now build with the screen on the right.
+- **Screen on the left:** turn the wing upside down. Once the Indicate is running, turn on **Menu > Settings > Rotate screen 180°** (or **Device** in the settings app) so the picture and touch are the right way up. This needs firmware 2.2.0 or newer.
 
 Slide the wing in from the front, pushing the cable through the window in the inner wall. Slide the logo panel into the other side.
 
