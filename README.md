@@ -1,6 +1,8 @@
 # Zirwos Indicate
 
-**A little traffic light for your desk that tells people whether you're free.**
+**An open-source smart status light for your desk, glass office wall or cubicle.** Three traffic-signal lamps show at a glance whether you're busy, away, available or out of office, and a 2.8 in touchscreen beside them shows the details. Your status comes live from Microsoft Teams, your Outlook calendar, Slack or any webhook.
+
+The whole project is open source: a 3D-printable body that needs no supports, about $45 of off-the-shelf parts, ESP32-S3 firmware with signed updates over Wi-Fi, and a relay you host yourself on Cloudflare's free plan.
 
 ![Zirwos Indicate, front three-quarter view](hardware/renders/01-front-three-quarter.png)
 
@@ -11,7 +13,7 @@
 | 🟢 Green | **Available.** Come on over. |
 | 🟣 Purple-pink | **Out of office.** The screen says when you're back. |
 
-The colour follows your **Microsoft Teams** status and **Outlook** calendar, **Slack**, or anything that can send a web request. A 2.8 in touchscreen beside the lights shows what you're in and for how long, a countdown to your next meeting, today's agenda, a focus timer and a clock. Visitors can tap **Knock**, and you get a message in Teams, Slack or on your phone.
+The touchscreen shows what you're in and for how long, a countdown to your next meeting, today's agenda, a focus timer and a clock. Visitors can tap **Knock**, and you get a message in Teams, Slack or on your phone.
 
 It runs over Wi-Fi from any USB-C phone charger. **It never plugs into your work computer**, and nothing reaches into your company's systems from outside.
 
