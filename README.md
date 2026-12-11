@@ -86,7 +86,7 @@ There is one set of parts. The display wing slides into either side of the body,
 
 ![Screen on the left](hardware/renders/05-screen-on-left.png)
 
-> **Screen on the left:** turn on **Menu > Settings > Rotate screen 180°** on the Indicate (or **Device** in the settings app) so the picture and touch are the right way up. Needs firmware 2.2.0 or newer.
+> **Screen on the left:** turn on **Menu > Settings > Rotate screen 180°** (at the bottom of Settings) on the Indicate (or **Device** in the settings app) so the picture and touch are the right way up. Needs firmware 2.2.0 or newer.
 
 ## License
 

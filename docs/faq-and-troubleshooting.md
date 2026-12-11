@@ -26,7 +26,7 @@ No, only 2.4 GHz. Most routers broadcast both. Guest networks with a sign-in web
 Not built in yet. Anything that can send a web request can use the [`/push` address](8-connect-status-sources.md#webhooks-and-scripts), for example a Google Apps Script. Contributions welcome.
 
 **Can I put the screen on the left?**
-Yes. The wing goes in upside down, then turn on **Menu > Settings > Rotate screen 180°** on the Indicate (or **Device** in the settings app). It's off by default and needs firmware 2.2.0 or newer.
+Yes. The wing goes in upside down, then turn on **Menu > Settings > Rotate screen 180°** (at the bottom of Settings) on the Indicate (or **Device** in the settings app). It's off by default and needs firmware 2.2.0 or newer.
 
 **Can I have more than one Indicate?**
 Yes. Create keys for each device ID (`indicate-01`, `indicate-02`...) on the setup page. The settings app manages one device at a time (set by the `APP_DEVICE` secret).
