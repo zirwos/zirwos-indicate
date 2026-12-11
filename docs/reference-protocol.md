@@ -2,7 +2,7 @@
 
 [← All guides](README.md)
 
-This page is for scripts, tinkering and contributors. **You don't need it to build or use an Indicate.** It lists every JSON command the Indicate understands, as of firmware 2.1.3. The "Since" column shows the firmware version that added each one.
+This page is for scripts, tinkering and contributors. **You don't need it to build or use an Indicate.** It lists every JSON command the Indicate understands, as of firmware 2.2.0. The "Since" column shows the firmware version that added each one.
 
 ## How commands are sent
 
@@ -63,7 +63,7 @@ All of these are saved on the Indicate.
 | `{"saver":{"rotate":true\|false}}` | When on (default), the screensaver cycles logo, clock and weather (9 s each) while offline or after hours | 1.6 |
 | `{"fx":"all"}` or a name | Plays a light show: `christmas`, `halloween`, `july4`, `newyear`, `valentine`, `stpatrick`, `easter`, `thanksgiving`, `rainbow`, or `off` | 2.1 |
 | `{"holidays":false}` | Turns the automatic holiday light shows off | 2.1 |
-<!-- ROTATION-CMD: add the 180° rotation command row here once its key is confirmed (Menu > Settings > Rotate screen 180°, firmware 2.2.0, off by default, picture and touch together). -->
+| `{"flip":true\|false}` | Turns the picture and touch 180°, for the screen on the left (off by default, saved). Shown as `flip` in `{"get":"settings"}`. Not yet tested on a built Indicate. | 2.2 |
 
 **Office hours** need a real clock. Inside office hours the status screen stays on (no screensaver, idle clock or dimming). After hours the lamps are off and the screensaver runs 1 min after the last touch, even while Busy; a tap wakes the screen. With office hours off, or no clock yet, the backlight dims after 10 min without a touch and the screensaver comes after 15 min (not while Busy).
 

@@ -163,6 +163,7 @@ export function sanitizeDev(i, prev) {
   if (typeof i.lock === "boolean") d.lock = i.lock;
   if (typeof i.titles === "boolean") d.titles = i.titles;
   if (typeof i.holidays === "boolean") d.holidays = i.holidays;
+  if (typeof i.flip === "boolean") d.flip = i.flip;   // screen turned 180 degrees (firmware 2.2.0+)
   if (i.ooo_msg && typeof i.ooo_msg === "object") {   // the two lines under Out of office (firmware 2.1.3+)
     const clean = (s, n) => String(s).replace(/[\u0000-\u001f\u007f]/g, "").trim().slice(0, n);
     const o = (d.ooo_msg = d.ooo_msg || {});

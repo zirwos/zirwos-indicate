@@ -59,7 +59,17 @@ void setLampColor(int i, uint32_t c, bool save) {
   lampColor[i] = c & 0xffffff; applyLampColors();
   if (save) prefs.putUInt(LAMP_KEY[i], lampColor[i]);
 }
+// Turn the picture 180 degrees. The panel is rotated by the display driver; the touch is flipped in touchRead().
+void setScreenFlip(bool on) {
+  if (on == screenFlip) return;
+  screenFlip = on; prefs.putBool("flip", on);
+  gfx->setRotation(on ? 2 : 0);
+  lv_obj_invalidate(lv_screen_active()); lv_obj_invalidate(lv_layer_top());
+}
+
 void settingsBegin() {
+  screenFlip = prefs.getBool("flip", false);
+  if (screenFlip) gfx->setRotation(2);
   ledPct = constrain((int)prefs.getUChar("led_pct", LED_PCT_DEFAULT), LED_PCT_MIN, 100);
   for (int i = 0; i < 3; i++) lampColor[i] = prefs.getUInt(LAMP_KEY[i], LAMP_DEFAULT[i]) & 0xffffff;
   applyLampColors();
@@ -146,6 +156,13 @@ static void onLampTab(lv_event_t *e) { stLamp = (int)(intptr_t)lv_obj_get_user_d
 static void onResetLamp(lv_event_t *e) { setLampColor(stLamp, LAMP_DEFAULT[stLamp], true); emit("{\"event\":\"color\",\"reset\":\"one\"}"); stPending = SP_COLOR; }
 static void onResetAll(lv_event_t *e) { for (int i = 0; i < 3; i++) setLampColor(i, LAMP_DEFAULT[i], true); emit("{\"event\":\"color\",\"reset\":\"all\"}"); stPending = SP_COLOR; }
 static void onInstall(lv_event_t *e) { otaRequest(); }
+// Not a page rebuild: the button stays under the finger while the screen turns.
+static void onFlipToggle(lv_event_t *e) {
+  setScreenFlip(!screenFlip);
+  lv_obj_t *b = (lv_obj_t *)lv_event_get_current_target(e);
+  lv_obj_set_style_bg_color(b, lv_color_hex(screenFlip ? C_BLUE : C_CHIP), 0);
+  setTxt(lv_obj_get_child(b, 0), screenFlip ? "On" : "Off");
+}
 static void onFxToggle(lv_event_t *e) { fxSetHolidays(!holidaysOn); stPending = SP_SHOWS; }
 static void onFxShow(lv_event_t *e) { fxPlay((int)(intptr_t)lv_obj_get_user_data((lv_obj_t *)lv_event_get_current_target(e))); }
 static void onSaverToggle(lv_event_t *e) { saverRotate = !saverRotate; prefs.putBool("sv_rot", saverRotate); stPending = SP_HOME; }
@@ -247,10 +264,14 @@ static void stShow(int p) {
       else snprintf(buf, sizeof buf, "%s", otaMsg[0] ? otaMsg : "Up to date");
       lv_obj_t *f2 = mkLabel(fw, &lv_font_montserrat_12, C_MUTED, buf); lv_obj_set_pos(f2, 12, 29); fitLine(f2, otaOfferVer[0] ? 140 : 196);
       if (otaOfferVer[0]) mkButton(fw, 158, 11, 52, 28, C_BLUE, 0, 14, "Install", C_WHITE, onInstall);
+      // Rotate the screen 180 degrees (a wing mounted on the left). Takes effect at once; the touch turns with it.
+      lv_obj_t *rt = mkBox(stBody, 0, 338, 220, 50, C_CARD, 11);
+      lv_obj_t *r1 = mkLabel(rt, &lv_font_montserrat_14, C_WHITE, "Rotate screen"); lv_obj_set_pos(r1, 12, 8);
+      lv_obj_t *r2 = mkLabel(rt, &lv_font_montserrat_12, C_MUTED, "Turn the picture 180 degrees"); lv_obj_set_pos(r2, 12, 29); fitLine(r2, 140);
+      mkButton(rt, 158, 11, 52, 28, screenFlip ? C_BLUE : C_CHIP, 0, 14, screenFlip ? "On" : "Off", C_WHITE, onFlipToggle);
       break;
     }
-    case SP_HOURS: {
-      lv_obj_t *t = mkLabel(stBody, &lv_font_montserrat_14, C_WHITE, "Use office hours");
+    case SP_HOURS: {      lv_obj_t *t = mkLabel(stBody, &lv_font_montserrat_14, C_WHITE, "Use office hours");
       lv_obj_set_pos(t, 0, 6);
       mkButton(stBody, 166, 0, 54, 28, hoursOn ? C_BLUE : C_CHIP, 0, 14, hoursOn ? "On" : "Off", C_WHITE, onHoursToggle);
       lv_obj_t *dl = mkLabel(stBody, &lv_font_montserrat_12, C_MUTED, "Days"); lv_obj_set_pos(dl, 0, 38);
@@ -394,6 +415,7 @@ static void settingsReport() {
 }
 
 // {"brightness":60}  {"colors":{"red":"#ff2000","amber":"#ffa000","green":"#00ff40"}}  {"colors":"reset"}
+// {"flip":true} turns the screen 180 degrees (persists)
 // {"hours":{"on":true,"days":[1,2,3,4,5],"start":"09:00","end":"17:00"}}  {"get":"settings"}
 void settingsCommand(JsonDocument &doc) {
   bool changed = false;
@@ -406,6 +428,7 @@ void settingsCommand(JsonDocument &doc) {
     }
   }
   if (doc["saver"].is<JsonObject>() && doc["saver"]["rotate"].is<bool>()) { saverRotate = doc["saver"]["rotate"]; prefs.putBool("sv_rot", saverRotate); changed = true; }
+  if (doc["flip"].is<bool>()) { setScreenFlip(doc["flip"]); changed = true; }
   if (doc["holidays"].is<bool>()) { fxSetHolidays(doc["holidays"]); changed = true; }
   if (doc["ooo_msg"].is<const char *>() && !strcmp(doc["ooo_msg"], "reset")) {
     strlcpy(oooLabel, OOO_LABEL_DEFAULT, sizeof oooLabel); strlcpy(oooText, OOO_TEXT_DEFAULT, sizeof oooText);
@@ -445,6 +468,7 @@ String settingsSnapshot() {
   s["lock"] = visitorLock;
   s["titles"] = showTitles;
   s["holidays"] = holidaysOn;
+  s["flip"] = screenFlip;
   s["ooo_msg"]["label"] = String(oooLabel); s["ooo_msg"]["text"] = String(oooText);
   String out; serializeJson(d, out);
   return out;

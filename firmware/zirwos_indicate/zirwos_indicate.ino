@@ -199,6 +199,7 @@ bool pressActive = false, pressConsumed = false, longFired = false;
 uint32_t pressStart = 0; int pressX = 0, pressY = 0;
 bool suppressClick = false;
 int lastX = 0, lastY = 0;
+bool screenFlip = false;   // screen turned 180 degrees (left-hinge wing); settings_screen.ino
 uint32_t lastPoll = 0; bool lastDown = false;
 
 void enterSetup();
@@ -210,7 +211,7 @@ void touchRead(lv_indev_t *indev, lv_indev_data_t *data) {
     lastPoll = millis();
     int x, y;
     lastDown = readTouch(x, y);
-    if (lastDown) { lastX = x; lastY = y; }
+    if (lastDown) { lastX = screenFlip ? SCREEN_W - 1 - x : x; lastY = screenFlip ? SCREEN_H - 1 - y : y; }
   }
   bool down = lastDown;
   if (down && !pressActive) {                         // new press

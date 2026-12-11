@@ -46,7 +46,7 @@ On holidays, while you're Available, the lamps may play a short light show. Turn
 | Visitor lock | On or off (see above) |
 | Titles | Show or hide meeting titles and who you're meeting with |
 | Secrets | Shows your ingest key behind a PIN |
-| **Settings** | Lamp brightness and colours, office hours, rotating screensaver, clock, and **Software** (version and updates) |
+| **Settings** | Lamp brightness and colours, office hours, rotating screensaver, clock, **Software** (version and updates), and **Rotate screen** for a screen on the left |
 | **Light shows** | Holiday light shows, on demand or automatic |
 
 ## Office hours
@@ -66,7 +66,7 @@ Open `<your relay address>/app` on your computer or phone and sign in with your 
 | Sources | Each source's live state, its address to copy, an example request, and an on/off switch |
 | Rules | Which source wins when they disagree (drag to reorder), how Teams Away, Offline and tentative meetings count, and work hours |
 | Knock | Where a knock goes (Teams, Slack, phone), a test knock, and recent knocks |
-| Device | Your name and time zone, lamp brightness and colours with a live preview, office hours, visitor lock, out-of-office message and light shows |
+| Device | Your name and time zone, lamp brightness and colours with a live preview, office hours, visitor lock, out-of-office message, light shows, and Rotate screen 180° |
 | Software | Install an update, restart the board, and check Wi-Fi signal, uptime, memory and crashes |
 | Setup & keys | Other ways to set the board up, and replacing a key |
 
