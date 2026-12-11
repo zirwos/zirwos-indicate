@@ -501,6 +501,7 @@ pre{background:#060a14;color:#cfe0ff;border:1px solid var(--line);border-radius:
             <div class="opt"><div><b>Rotate the screensaver</b><p>Logo, clock and weather when offline or after office hours.</p></div><label class="switch"><input type="checkbox" id="vRot"><span></span></label></div>
             <div class="opt"><div><b>Visitor lock</b><p>On: a tap only shows "Hold to change status".</p></div><label class="switch"><input type="checkbox" id="vLock"><span></span></label></div>
             <div class="opt"><div><b>Holiday light shows</b><p>Plays briefly on holidays while you're Available.</p></div><label class="switch"><input type="checkbox" id="vFx"><span></span></label></div>
+            <div class="opt"><div><b>Rotate screen 180&deg;</b><p>For a wing on the left-hand side. Turns the picture and the touch.</p></div><label class="switch"><input type="checkbox" id="vFlip"><span></span></label></div>
             <div class="opt"><div><b>Show meeting titles</b><p>Off hides meeting names on the screen.</p></div><label class="switch"><input type="checkbox" id="vTitles"><span></span></label></div>
           </div>
         </div>
@@ -925,7 +926,7 @@ function renderForms() {
   $("#vhOn").checked = dh.on ?? true; $("#vhBox").classList.toggle("dim", !$("#vhOn").checked);
   $("#vhDays").innerHTML = daysHtml(dh.days || [1, 2, 3, 4, 5]);
   $("#vhStart").value = dh.start || "09:00"; $("#vhEnd").value = dh.end || "17:00";
-  $("#vRot").checked = dv.saver?.rotate ?? true; $("#vLock").checked = dv.lock ?? true; $("#vTitles").checked = dv.titles ?? true; $("#vFx").checked = dv.holidays ?? true;
+  $("#vRot").checked = dv.saver?.rotate ?? true; $("#vLock").checked = dv.lock ?? true; $("#vTitles").checked = dv.titles ?? true; $("#vFx").checked = dv.holidays ?? true; $("#vFlip").checked = dv.flip ?? false;
   $("#voLabel").value = dv.ooo_msg?.label ?? OOO_DEF.label; $("#voText").value = dv.ooo_msg?.text ?? OOO_DEF.text;
   lampPreview(); markDirty();
 }
@@ -956,7 +957,7 @@ bind("#vhOn", t => { devHours().on = t.checked; $("#vhBox").classList.toggle("di
 $("#vhDays").addEventListener("change", () => { devHours().days = $$("#vhDays input:checked").map(i => +i.value).sort(); markDirty(); });
 bind("#vhStart", t => devHours().start = t.value); bind("#vhEnd", t => devHours().end = t.value);
 bind("#vRot", t => dev().saver = { rotate: t.checked }); bind("#vLock", t => dev().lock = t.checked);
-bind("#vTitles", t => dev().titles = t.checked); bind("#vFx", t => dev().holidays = t.checked);
+bind("#vTitles", t => dev().titles = t.checked); bind("#vFx", t => dev().holidays = t.checked); bind("#vFlip", t => dev().flip = t.checked);
 const OOO_DEF = { label: "Auto-reply is on", text: "Urgent? Use Slack" };
 const devOoo = () => (dev().ooo_msg = dev().ooo_msg || { label: $("#voLabel").value, text: $("#voText").value });
 bind("#voLabel", t => devOoo().label = t.value); bind("#voText", t => devOoo().text = t.value);
