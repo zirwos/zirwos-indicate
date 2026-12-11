@@ -29,7 +29,7 @@ You **don't** need to write code, and the cloud part runs on Cloudflare's free p
 
 | | |
 |---|---|
-| Parts cost | About **$45** per unit (the first one costs about $165 because parts come in packs; those packs cover about 10 units) |
+| Parts cost | About **$45** per unit |
 | Time | Roughly 6 to 8 h of printing (about 150 to 280 g of filament, depending on the mount), 1 h to build, 1 h of software setup |
 | Size | 56 x 68 x 152 mm body, 116 mm wide with the screen, 182 mm tall on the desk stand |
 | Mounting | Desk stand, clip for 1/4 in glass, cubicle-wall hook (60 mm or 3 in walls), or a tripod thread |
