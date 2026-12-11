@@ -56,7 +56,7 @@ There is one set of parts. The display wing slides into either side of the housi
 
 ![Screen on the left](hardware/renders/05-screen-on-left.png)
 
-> The firmware does not yet have a setting to turn the picture 180°, so a left-side screen currently shows upside down. Contributions welcome.
+Then turn on **Rotate screen 180°** (Menu, Settings, or the Device tab of the web app). The picture and the touch turn together, and the setting is kept across restarts.
 
 ## License
 
