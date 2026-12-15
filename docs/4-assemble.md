@@ -16,7 +16,7 @@
 ## 2. Housing: tripod nut and USB-C socket
 
 1. *(Optional)* Press the 1/4"-20 nut into its pocket in the floor of the housing (P1). This gives you a camera-tripod thread underneath.
-2. Screw the USB-C socket board onto its two posts with **2x M2.5 x 10**, with the socket pointing **down** through the floor. A rib above it takes the force when you plug a cable in.
+2. Screw the USB-C socket board onto its two posts with **2x M2.5 x 6**, with the socket pointing **down** through the floor. The LED carrier bosses sit in front of the screws, so use a 2 mm ball-end hex driver and tilt it slightly over them. A rib above it takes the force when you plug a cable in.
 
 ## 3. LED boards into the carrier
 

@@ -27,8 +27,8 @@ The easiest way is one **M2 / M2.5 / M3 socket-head screw assortment** from Amaz
 
 | ✓ | Part | Qty | What it holds |
 |---|---|---|---|
-| ☐ | M2.5 x **6** mm screw | 4 | The display board to its back cover, into the board's own standoffs. **Must be 6 mm:** a longer screw can crack the screen. |
-| ☐ | M2.5 x 10 mm screw (head 4.5 mm or smaller) | 8 | LED carrier (4), USB-C board (2), display back cover (2) |
+| ☐ | M2.5 x **6** mm screw | 6 | The display board to its back cover (4), into the board's own standoffs. **Must be 6 mm:** a longer screw can crack the screen. USB-C board (2): a longer screw comes out of the back. |
+| ☐ | M2.5 x 10 mm screw (head 4.5 mm or smaller) | 6 | LED carrier (4), display back cover (2) |
 | ☐ | M2 x 5 mm self-tapping pan-head screw | 2 | Front plate, from underneath |
 | ☐ | M3 x 15 mm screw | 2 or 3 | Desk stand (2), or the glass clip or cubicle hook (1) |
 | ☐ | 1/4"-20 hex nut (the camera-tripod size) | 1 | Optional: makes a tripod thread in the base |

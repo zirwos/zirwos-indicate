@@ -33,7 +33,7 @@ The display board (Waveshare ESP32-S3-Touch-LCD-2.8) isn't modelled here because
 
 | | |
 |---|---|
-| Body | 56 W x 68 D x 152 H mm |
+| Body | 56 W x 45 D x 152 H mm (68 mm deep before the screen was fixed open; see [the comparison](renders/10-depth-before-after-side.png)) |
 | Width with the screen | 116 mm |
 | Height on the desk stand | 182 mm |
 | Display window | 51 x 73.4 mm. The glass is held from behind and takes no screw load. |
