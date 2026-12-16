@@ -61,7 +61,7 @@ Hook the front plate's top tongue into the slot under the housing top, swing the
 
 ## 10. Fit the mount
 
-- **Desk stand:** stick the four rubber feet on the stand, then screw it to the bottom of the Indicate with **2x M3 x 15** from underneath.
+- **Desk stand:** stick the four rubber feet into the round dimples underneath. Plug the 90° USB-C cable into the Indicate, feed the plug down through the pocket in the stand and lay the cable in the channel underneath so it leaves at the back. Sit the Indicate in the recess on top and screw it on with **2x M3 x 15** from underneath.
 - **Glass clip or cubicle hook:** stick or slip on its TPU pad, then screw it to the boss on top of the Indicate with **1x M3 x 15**.
 
 ## First power-on

@@ -17,7 +17,7 @@ Everything here is easy to find on Amazon or at the big electronics shops. Price
 | ☐ | 330 Ω resistor, 1/4 W | 1 | Any resistor kit | | Protects the LED data line |
 | ☐ | 28 AWG silicone wire in red, black and yellow | about 1 m | Amazon | $0.30 | Silicone wire is soft and easy to route |
 | ☐ | 2 mm heat-shrink tube | about 10 cm | Amazon | | Covers the resistor and joints |
-| ☐ | 5 V / 2 A USB wall charger and a USB-C cable | 1 | Any | | Any phone charger works. **Never power it from a work computer.** On the desk stand, a cable with a 90° plug looks neatest. |
+| ☐ | 5 V / 2 A USB wall charger and a USB-C cable | 1 | Any | | Any phone charger works. **Never power it from a work computer.** **On the desk stand you need a cable with a 90° (right-angle) USB-C plug**: the plug turns inside the stand and the cable leaves out of the back. |
 
 **Optional extra protection** at the USB-C breakout: a 1.5 A resettable fuse (polyfuse) in the 5 V line, a 5 V TVS diode across 5 V and ground, and a 470 µF 10 V capacitor at the red lamp. The Indicate works without them.
 
@@ -40,7 +40,7 @@ Apart from the four display screws, every screw cuts its own thread into the pla
 
 | Filament | Used for | How much (estimate) |
 |---|---|---|
-| Matte PLA in your main colour (the original is dark navy, #0e1f3b) | The body, wing, panels, visors and mount | About 150 g, plus about 110 g if you print the desk stand |
+| Matte PLA in your main colour (the original is dark navy, #0e1f3b) | The body, wing, panels, visors and mount | About 150 g, plus about 75 g if you print the desk stand |
 | **Black** PLA | The LED carrier. Black stops the colours bleeding into each other. | About 10 g |
 | **White** PETG | The three lenses. White diffuses the LEDs into an even glow. | About 20 g |
 | TPU 95A (optional) | The soft pad on the glass clip or cubicle hook | Under 1 g |
