@@ -16,7 +16,7 @@
 ## 2. Housing: tripod nut and USB-C socket
 
 1. *(Optional)* Press the 1/4"-20 nut into its pocket in the floor of the housing (P1). This gives you a camera-tripod thread underneath.
-2. Screw the USB-C socket board onto its two posts with **2x M2.5 x 10**, with the socket pointing **down** through the floor. A rib above it takes the force when you plug a cable in.
+2. Screw the USB-C socket board onto its two posts with **2x M2.5 x 6**, with the socket pointing **down** through the floor. The LED carrier bosses sit in front of the screws, so use a 2 mm ball-end hex driver and tilt it slightly over them. A rib above it takes the force when you plug a cable in.
 
 ## 3. LED boards into the carrier
 
@@ -61,7 +61,7 @@ Hook the front plate's top tongue into the slot under the housing top, swing the
 
 ## 10. Fit the mount
 
-- **Desk stand:** stick the four rubber feet on the stand, then screw it to the bottom of the Indicate with **2x M3 x 15** from underneath.
+- **Desk stand:** stick the four rubber feet into the round dimples underneath. Plug the 90° USB-C cable into the Indicate, feed the plug down through the pocket in the stand and lay the cable in the channel underneath so it leaves at the back. Sit the Indicate in the recess on top and screw it on with **2x M3 x 15** from underneath.
 - **Glass clip or cubicle hook:** stick or slip on its TPU pad, then screw it to the boss on top of the Indicate with **1x M3 x 15**.
 
 ## First power-on
