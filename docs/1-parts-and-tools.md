@@ -17,19 +17,21 @@ Everything here is easy to find on Amazon or at the big electronics shops. Price
 | ☐ | 330 Ω resistor, 1/4 W | 1 | Any resistor kit | | Protects the LED data line |
 | ☐ | 28 AWG silicone wire in red, black and yellow | about 1 m | Amazon | $0.30 | Silicone wire is soft and easy to route |
 | ☐ | 2 mm heat-shrink tube | about 10 cm | Amazon | | Covers the resistor and joints |
-| ☐ | 5 V / 2 A USB wall charger and a USB-C cable | 1 | Any | | Any phone charger works. **Never power it from a work computer.** **On the desk stand you need a cable with a 90° (right-angle) USB-C plug**: the plug turns inside the stand and the cable leaves out of the back. |
+| ☐ | 5 V / 2 A USB wall charger and a USB-C cable | 1 | Any | | Any phone charger works. **Never power it from a work computer.** **On the desk stand you need a cable with a 90° (right-angle) USB-C plug**: the plug turns inside the stand and the cable leaves out of the back. Get the kind where the cable leaves from the **flat side** of the plug (often sold as "up/down angle"), with a plug body no wider than 13 mm. |
 
 **Optional extra protection** at the USB-C breakout: a 1.5 A resettable fuse (polyfuse) in the 5 V line, a 5 V TVS diode across 5 V and ground, and a 470 µF 10 V capacitor at the red lamp. The Indicate works without them.
 
 ## Screws and small hardware
 
-The easiest way is one **M2 / M2.5 / M3 socket-head screw assortment** from Amazon, plus the few items below.
+The easiest way is one **M2 / M2.5 / M3 socket-head screw assortment** and one small **countersunk (flat-head) assortment** from Amazon, plus the few items below.
 
 | ✓ | Part | Qty | What it holds |
 |---|---|---|---|
 | ☐ | M2.5 x **6** mm screw | 6 | The display board to its back cover (4), into the board's own standoffs. **Must be 6 mm:** a longer screw can crack the screen. USB-C board (2): a longer screw comes out of the back. |
-| ☐ | M2.5 x 10 mm screw (head 4.5 mm or smaller) | 6 | LED carrier (4), display back cover (2) |
-| ☐ | M2 x 5 mm self-tapping pan-head screw | 2 | Front plate, from underneath |
+| ☐ | M2.5 x 10 mm socket-head screw (head 4.5 mm or smaller) | 4 | LED carrier |
+| ☐ | M2.5 x 10 mm **countersunk** (flat-head) screw | 2 | Display back cover. The heads sit flush with the back. |
+| ☐ | M2 x 6 mm **countersunk** (flat-head) screw | 2 | Front plate, from underneath. The heads sit flush with the base. |
+| ☐ | Cable tie, 2.5 mm wide, about 100 mm long | 1 | Holds the USB-C wires to the back wall so a tug never reaches the solder joints |
 | ☐ | M3 x 15 mm screw | 2 or 3 | Desk stand (2), or the glass clip or cubicle hook (1) |
 | ☐ | 1/4"-20 hex nut (the camera-tripod size) | 1 | Optional: makes a tripod thread in the base |
 | ☐ | Self-adhesive rubber feet, about 12.7 x 3.5 mm | 4 | Desk stand |

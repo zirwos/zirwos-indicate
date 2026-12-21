@@ -15,7 +15,7 @@
 
 ## 2. Housing: tripod nut and USB-C socket
 
-1. *(Optional)* Press the 1/4"-20 nut into its pocket in the floor of the housing (P1). This gives you a camera-tripod thread underneath.
+1. *(Optional)* Press the 1/4"-20 nut into its pocket in the floor of the housing (P1). This gives you a camera-tripod thread underneath. Three small ribs in the pocket grip the nut so it can't rattle. If it's too tight to push in, put a 1/4"-20 bolt up through the hole from below and tighten it to pull the nut down.
 2. Screw the USB-C socket board onto its two posts with **2x M2.5 x 6**, with the socket pointing **down** through the floor. The LED carrier bosses sit in front of the screws, so use a 2 mm ball-end hex driver and tilt it slightly over them. A rib above it takes the force when you plug a cable in.
 
 ## 3. LED boards into the carrier
@@ -34,7 +34,7 @@ Seat the three LED boards in the black LED carrier (P6): **red at the top, amber
 
 1. Push the board into the wing (P2) from behind, until the glass sits **flush** with the front opening.
 2. Lay the 12-pin cable flat behind the board and feed it through the side channel into the hollow part of the wing that slides into the housing.
-3. Fit the cover and drive **2x M2.5 x 10** into the wing.
+3. Fit the cover and drive **2x M2.5 x 10 countersunk** screws into the wing. Their heads sit flush with the cover.
 
 ## 6. Pick a side for the screen
 
@@ -49,6 +49,8 @@ Slide the wing in from the front, pushing the cable through the window in the in
 
 Inside the housing, join the display cable to the USB-C socket and to the LED chain, following the table in [step 3](3-wire-the-electronics.md#connection-list). Twist the white and green USB data wires together. Leave about **40 mm of slack** so nothing pulls when you close it up. Cover every joint in heat-shrink.
 
+Then thread a 2.5 mm cable tie through the small loop on the back wall, just above the USB-C board, and tie the USB-C wires to it. A tug on the cable then pulls on the loop, not on the solder joints. Trim the tail.
+
 ![Wires inside the housing](../hardware/renders/06-inside-wiring.png)
 
 ## 8. LED carrier into the housing
@@ -57,11 +59,11 @@ Screw the carrier into the housing with **4x M2.5 x 10**. Check that no wire is 
 
 ## 9. Close the front
 
-Hook the front plate's top tongue into the slot under the housing top, swing the plate down, and fit **2x M2 x 5** from underneath. The front plate also locks the wing and the logo panel in place.
+Hook the front plate's top tongue into the slot under the housing top, swing the plate down, and fit **2x M2 x 6 countersunk** screws from underneath. Their heads sit flush with the base. The front plate also locks the wing and the logo panel in place: its back edges are angled to match the wing, so the wing can't be pulled forward.
 
 ## 10. Fit the mount
 
-- **Desk stand:** stick the four rubber feet into the round dimples underneath. Plug the 90° USB-C cable into the Indicate, feed the plug down through the pocket in the stand and lay the cable in the channel underneath so it leaves at the back. Sit the Indicate in the recess on top and screw it on with **2x M3 x 15** from underneath.
+- **Desk stand:** stick the four rubber feet into the round dimples underneath. Plug the 90° USB-C cable into the Indicate with the cable pointing to the back, feed the plug down through the pocket in the stand and lay the cable in the channel underneath so it leaves at the back. Sit the Indicate in the recess on top and screw it on with **2x M3 x 15** from underneath.
 - **Glass clip or cubicle hook:** stick or slip on its TPU pad, then screw it to the boss on top of the Indicate with **1x M3 x 15**.
 
 ## First power-on
