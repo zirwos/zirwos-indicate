@@ -24,6 +24,18 @@ These work for a 0.4 mm nozzle on any common printer:
 | X-Y hole compensation | 0 |
 | Supports | **Off** |
 
+## 0-fit-test: optional, print these first
+
+Three small slices of the real parts (about 15 g and an hour and a half in all). They tell you whether your printer's tolerances suit the slide-in fit before you spend 6 hours on the housing.
+
+| File | What it is | Goes on the bed |
+|---|---|---|
+| `T1-fit-test-housing-slice-PLA.stl` | The bottom of the side slots, with the slide rails | On its back |
+| `T2-fit-test-wing-slice-PLA.stl` | The part of the wing that slides into the slot | Glass face down |
+| `T3-fit-test-front-plate-slice-PLA.stl` | A strip of the front plate | Front face down |
+
+Slide T2 into either slot of T1 from the front, then lay T3 in the front recess. T2 should slide in by hand with no force and no wobble, and T3 should sit flat. If T2 is tight, set your slicer's X-Y contour compensation to -0.05 mm for all the body parts and print the test again. If it wobbles, your printer is fine for this design: the front plate takes up the play once it's fitted.
+
 ## 1-body: print all of these
 
 | File | What it is | Material | Goes on the bed |
@@ -54,7 +66,8 @@ The TPU pads are optional but stop the mount scratching or sliding.
 
 ## Good to know
 
-- **Short bridges are normal.** The roofs of screw holes, the tops of the side slots, and a 10 mm bridge over the cable channel in the display wing print in mid-air. Every ledge inside the housing is angled at 45° so it prints cleanly.
+- **Short bridges are normal.** The roofs of screw holes, the tops of the side slots, the cable-tie loop on the housing's back wall, a 10 mm bridge over the cable channel in the display wing and a 14 mm bridge over the cable channel in the desk stand print in mid-air. Every ledge inside the housing is angled at 45° so it prints cleanly.
+- **The engraved logo is printed face down**, so its letters are holes in the first three layers. A smooth or textured PEI sheet gives the crispest letters.
 - **The display back cover has thin "sacrificial" layers** (0.2 mm) over each screw hole, so the screw seats print flat. Poke through them with a small screwdriver before assembly.
 - **PLA or PETG?** PLA is easiest. Use PETG for the body if the light will sit in a sunny window.
 

@@ -1,5 +1,6 @@
 # Print files
 
+0. *(Optional, recommended)* Print the three small slices in [`0-fit-test/`](0-fit-test/) first, to check the slide-in fit on your printer.
 1. Print **everything** in [`1-body/`](1-body/).
 2. Print **one** folder from [`2-mounts/`](2-mounts/): `desk-stand`, `glass-clip-quarter-inch`, `cubicle-hook-60mm` or `cubicle-hook-76mm-3in`.
 
